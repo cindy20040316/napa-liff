@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>NAPA 麗寶店測拍導購原型</title>
+<title>NAPA 麗寶店 LINE 測拍導購</title>
 <script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Barlow+Condensed:wght@600;700&display=swap">
 <style>
@@ -191,6 +191,62 @@ h1{font-size:22px;line-height:1.3;margin:0;font-weight:900;text-wrap:balance}
 .club small{font-size:12px;color:var(--muted)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .notes b{color:var(--ball)}}
 :root[data-theme="dark"] .notes b{color:var(--ball)}
+.modes{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:4px}
+.modes button{font:inherit;font-size:12.5px;font-weight:700;border:0;background:none;color:var(--muted);border-radius:9px;padding:7px 2px;cursor:pointer;line-height:1.3}
+.modes button[aria-selected="true"]{background:var(--court);color:var(--court-ink)}
+.modes button:focus-visible{outline:3px solid var(--info);outline-offset:2px}
+.off75{display:flex;align-items:center;gap:12px;background:var(--ball);color:var(--ball-ink);border-radius:14px;padding:10px 14px}
+.off75 .n{font-family:var(--f-num);font-size:38px;font-weight:700;line-height:1;white-space:nowrap}
+.off75 .n small{font-family:var(--f-body);font-size:15px;font-weight:900;margin-left:2px}
+.off75 span{font-size:13px;line-height:1.45}
+.off75 span b{font-size:14.5px}
+.srccard{border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+.srccard small{color:var(--good);font-weight:700;font-size:12px}
+.srccard b{font-size:16px;line-height:1.4}
+.coupon{border:2px dashed var(--court);border-radius:14px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px}
+.coupon b{font-family:var(--f-num);font-size:22px;color:var(--good)}
+.rxm{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.rxm div{background:#16271d;color:#f3f8f1;border-radius:10px;padding:8px;display:flex;flex-direction:column}
+.rxm small{font-size:11px;color:#9fd0ae}
+.rxm b{font-family:var(--f-num);font-size:24px;line-height:1.1;color:var(--ball)}
+.rxm b span{font-size:12px;font-family:var(--f-body);font-weight:500;color:#f3f8f1}
+.games{display:flex;flex-direction:column;gap:8px}
+.games .opt .t small b{color:var(--good)}
+.score{border-radius:18px;overflow:hidden;border:2px solid var(--court)}
+.score .top{background:#16271d;color:#f3f8f1;padding:14px;display:flex;gap:12px;align-items:center}
+.score .top .tx{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}
+.score .top small{color:var(--ball);font-weight:700;font-size:11px;letter-spacing:.1em}
+.score .top .big{font-family:var(--f-num);font-size:52px;line-height:1;color:var(--ball)}
+.score .top .big span{font-family:var(--f-body);font-size:14px;color:#f3f8f1;margin-left:4px}
+.score .bot{padding:12px 14px;display:flex;flex-direction:column;gap:6px;font-size:14px}
+.lb{display:flex;flex-direction:column}
+.lbr{display:flex;align-items:center;gap:10px;padding:7px 4px;border-bottom:1px solid var(--line);font-size:14px}
+.lbr:last-child{border:0}
+.lbr .k{font-family:var(--f-num);font-size:18px;width:26px;text-align:center;color:var(--muted)}
+.lbr .nm{flex:1;min-width:0}
+.lbr .sc{font-family:var(--f-num);font-size:18px}
+.lbr.me{background:var(--soft);border-radius:8px;font-weight:700}
+.lbr.me .k{color:var(--good)}
+.status{background:var(--court);color:var(--court-ink);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:4px}
+.status .big{font-family:var(--f-num);font-size:36px;line-height:1;color:var(--ball)}
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl th,.tbl td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.tbl th:first-child,.tbl td:first-child{text-align:left;white-space:normal}
+.tbl th{font-size:11.5px;color:var(--muted);font-weight:700}
+.tbl td{font-family:var(--f-num);font-size:15px}
+.tbl td:first-child{font-family:var(--f-body);font-size:13px}
+.goal{display:flex;flex-direction:column;gap:4px}
+.goal .name{display:flex;justify-content:space-between;font-size:13.5px;font-weight:700}
+.goal .name span:last-child{font-family:var(--f-num);font-size:16px;font-weight:600}
+.entry{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.entry button{font:inherit;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;padding:10px 6px;cursor:pointer;display:flex;flex-direction:column;gap:2px;text-align:center;line-height:1.35}
+.entry button b{font-size:14px}.entry button small{font-size:11.5px;color:var(--muted)}
+.stores{display:flex;flex-wrap:wrap;gap:6px}
+.stores span{font-size:12.5px;border:1px solid var(--line);border-radius:99px;padding:2px 10px}
+.stores span.soon{color:var(--muted);border-style:dashed}
+.p2{font-size:10.5px;font-weight:700;border:1px solid var(--muted);color:var(--muted);border-radius:99px;padding:0 6px;margin-left:6px;vertical-align:1px}
+.warn{color:var(--warn);font-size:13px}
+.hide{display:none!important}
 @media (prefers-reduced-motion:reduce){.bar i,.prog i{transition:none}}
 </style>
 </head>
@@ -199,32 +255,33 @@ h1{font-size:22px;line-height:1.3;margin:0;font-weight:900;text-wrap:balance}
 <div class="wrap">
   <header>
     <span class="tag">原型示意</span>
-    <h1>NAPA 麗寶店 O2O 導購流程</h1>
-    <p class="sub">從甜區到結帳區：看影片掃碼、做球感測驗、預約測拍、AB 換拍、拿處方卡、結帳到購後服務，照著顧客的七個步驟操作一遍。測拍數據、場地與優惠皆為示意，不是 NAPA 官方系統。</p>
+    <h1>NAPA 麗寶店 LINE 測拍導購</h1>
+    <p class="sub">掃碼加好友、做球感測驗、預約免費 AI 測拍、拿球感處方卡，到店買拍一律 75 折。另有現場遊戲成績卡、合作球場體驗拍借用與後台數據。測拍數據、名次與數字皆為示意，不是 NAPA 官方系統。</p>
   </header>
   <div class="lbar" id="lbar"><i></i><span>連線 LINE 中…</span></div>
+  <div class="modes" role="tablist" id="modes" aria-label="功能"></div>
   <nav class="steps" id="steps" aria-label="步驟"></nav>
   <main class="screen" id="screen" aria-live="polite"></main>
   <section class="notes" id="notes"></section>
-  <div class="nav"><button class="btn ghost" id="prev">上一步</button><button class="btn" id="next">下一步</button></div>
-  <p class="foot">拍價依 NAPA 官網（2026/12/2 查詢）：Firstlight、Sunrise 初階 NT$2,500，ForeverGrace 中階 NT$5,000，TIMELESS A1、B1 高階 NT$9,000；門市售價與促銷以百眾為準。進階測拍 NT$199（到店付款，當日購拍全額折抵，加贈拍袋與基礎球）、非 NAPA 舊拍折抵 NT$300（簡報建議再提高）、NAPA 本店舊拍半價換新拍（限量 100 份）、學院派打團合作皆為提案假設，須經百眾確認。</p>
+  <div class="nav" id="navbar"><button class="btn ghost" id="prev">上一步</button><button class="btn" id="next">下一步</button></div>
+  <p class="foot">拍價依 NAPA 官網（2026/12/2 查詢）：Firstlight、Sunrise 初階 NT$2,500，ForeverGrace 中階 NT$5,000，TIMELESS A1、B1 高階 NT$9,000。麗寶店內 75 折、免費 AI 測拍、NAPA 本店舊拍半價換高階拍、其他品牌舊拍免費回收、集點與遊戲獎勵皆為提案內容，須經百眾確認；門市售價以百眾為準。</p>
 </div>
 
 <script>
-/* ===== LIFF 設定：在 LINE Developers 建立 LIFF app 後，把 LIFF ID 貼在這裡 ===== */
-const LIFF_ID='2012595083-WPWNGeSj';            // 例如 '2001234567-AbCdEfGh'
-const SHOP_URL='';           // 選填：處方卡分享出去後，朋友點擊要開的網址（通常就是 LIFF 連結 https://liff.line.me/LIFF_ID）
-/* ============================================================================ */
+/* ===== LIFF 設定 ===== */
+const LIFF_ID='2012595083-WPWNGeSj';
+const SHOP_URL='';
+/* 來源參數：QR code 連結加上 ?src=代碼（球場再加 &court=代碼），例如
+   https://liff.line.me/2012595083-WPWNGeSj?src=court&court=north */
 const L={ready:false,inClient:false,loggedIn:false,name:null,err:null};
 async function initLiff(){
   if(typeof liff==='undefined'){L.err='一般瀏覽器預覽';lbar();return;}
-  if(!LIFF_ID){L.err='尚未設定 LIFF ID';lbar();return;}
   try{
     await liff.init({liffId:LIFF_ID});
     L.ready=true;L.inClient=liff.isInClient();L.loggedIn=liff.isLoggedIn();
     if(L.loggedIn){const p=await liff.getProfile();L.name=p.displayName;}
   }catch(e){L.err='LIFF 初始化失敗：'+(e.message||e);}
-  lbar();render();
+  readParams();lbar();render();
 }
 function lbar(){
   const el=document.getElementById('lbar');if(!el)return;
@@ -241,23 +298,39 @@ const nick=()=>L.name?esc(L.name):'球友小綠';
 function canShare(){return L.ready&&L.loggedIn&&liff.isApiAvailable('shareTargetPicker');}
 function canSend(){return L.ready&&L.inClient;}
 let toastT;function toast(m){S.toast=m;render();clearTimeout(toastT);toastT=setTimeout(()=>{S.toast=null;render();},2600);}
-function shareLink(){return SHOP_URL||(LIFF_ID?`https://liff.line.me/${LIFF_ID}`:location.href);}
+function shareLink(){return SHOP_URL||`https://liff.line.me/${LIFF_ID}`;}
+const MAPS='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('NAPA 匹克球 麗寶');
+const PLACE='麗寶寵物區二樓 NAPA 專賣店／中央球場';
 
 /* ===== 資料 ===== */
+const MODES=[['flow','測拍導購'],['game','遊戲成績卡'],['borrow','體驗拍借用'],['admin','後台數據']];
 const STEPS=[
-  {n:'加好友',staff:'影片 QR 與店內立牌都導到同一個 LINE 帳號，顧客不用下載 App。',data:'加入時自動標記來源（哪支影片、哪個管道）；追蹤：來源管道 × 加好友數。'},
-  {n:'測驗',staff:'顧客到店前已有 3 支候選拍，店員不用從零介紹。',data:'5 題球感測驗；追蹤：測驗完成率、各題答案分布。'},
-  {n:'預約',staff:'依預約時段準備發球機與場地；NT$199 到店付款。',data:'追蹤：預約數 × 到店率。'},
-  {n:'換拍',staff:'只說「初階板面較硬、需要較大力量；中階以上較彈、出力輕鬆」，不說哪支比較好，讓顧客自己感受。',data:'第一階段：發球機供球，店員計數換算 1–5 分並手機錄影；第二階段：AI 辨識系統實測。'},
-  {n:'處方卡',staff:'用 1-1-1 解讀：先肯定優點，再點出舊拍限制，最後對應推薦型號；不做健康或療效宣稱。',data:'處方卡推送到 LINE；分享版只用暱稱，並先取得同意。'},
-  {n:'結帳',staff:'說明 NT$199 全額折抵與舊拍方案，不預設一定要買。',data:'追蹤：成交率、折抵金額、舊拍回收份數（限量 100 份）。'},
-  {n:'購後',staff:'現場免費代纏握把布、鉛片配重微調。',data:'購後 7 天自動推播；追蹤：回購與場地地圖使用。'}
+  {n:'加好友',staff:'每個 QR code 都帶來源代碼，顧客不用下載 App。',data:'加入時自動記錄來源（哪支影片、哪個球場）；追蹤：各來源加入人數。'},
+  {n:'測驗',staff:'到店前已有 3 支推薦拍，店員不用從零介紹。',data:'5 題球感測驗；追蹤：測驗完成率。'},
+  {n:'預約',staff:'週末科技日（週五晚上、週六、週日）備好發球機與 AI 測拍場地。',data:'免費 AI 測拍；追蹤：預約數 × 到店率。'},
+  {n:'測拍',staff:'只說「初階板面較硬、需要較大力量；中階以上較彈、出力輕鬆」，讓顧客自己感受。',data:'AI 辨識過網速度、離網高度、進界結果。'},
+  {n:'處方卡',staff:'先肯定一個優點，再點一個待改善，最後對應推薦型號；不做健康或療效宣稱。',data:'球感處方卡推送到 LINE；分享版只用暱稱，並先取得同意。'},
+  {n:'結帳',staff:'店內一律 75 折；NAPA 本店舊拍送檢確認無人為損壞，才能半價換高階拍。',data:'結帳自動綁定 LINE 會員；追蹤：成交、舊拍換購與回收數。'},
+  {n:'會員',staff:'現場免費代纏握把布；提醒顧客集點可跨店使用。',data:'第 0／7／30 天自動推播；追蹤：回購、場地預約、課程報名。'}
+];
+const MODE_NOTES={
+  game:{staff:'玩完遊戲請顧客掃碼領成績卡，順便加 LINE。',data:'成績卡帶來源代碼「AI 遊戲成績卡」；追蹤：領卡數 → 預約測拍。'},
+  borrow:{staff:'體驗拍拍柄貼 QR，掃碼登記才能借；限時歸還。',data:'每個球場一組來源代碼；追蹤：各球場借用數 → 到店 → 成交。'},
+  admin:{staff:'第 2 個月底依來源與球場檢查，決定要不要放量。',data:'以下數字為示意，正式版接 LINE 後台與門市 POS。'}
+};
+const COURTS=[
+  {id:'north',n:'臺中市北區國民運動中心',code:'C01',stock:4},
+  {id:'chaoma',n:'朝馬匹克王',code:'C02',stock:3}
 ];
 const SOURCES=[
-  {id:'yt',ch:'YouTube Shorts',ep:'盲測對決 #12',tag:'#盲測對決',title:'2,500 vs 9,000，你猜得出來嗎？'},
-  {id:'ig',ch:'Instagram Reels',ep:'新手限時挑戰 #05',tag:'#新手限時挑戰',title:'30 分鐘挑戰連打 11 球'},
-  {id:'tt',ch:'TikTok',ep:'在地高手對決 #08',tag:'#在地高手對決',title:'台中阿伯 1 打 2，你敢挑戰嗎？'},
-  {id:'st',ch:'店內立牌',ep:'麗寶專賣店',tag:'#麗寶專賣店',title:'掃碼做球感測驗，到店不用排隊挑拍'}
+  {id:'sv12',kind:'video',chip:'短影音 #12',ch:'短影音',ep:'盲測對決 #12',tag:'#盲測對決',title:'2,500 vs 9,000，你猜得出來嗎？'},
+  {id:'sv05',kind:'video',chip:'短影音 #05',ch:'短影音',ep:'新手限時挑戰 #05',tag:'#新手限時挑戰',title:'30 分鐘挑戰連打 11 球'},
+  {id:'kol',kind:'video',chip:'網紅互惠',ch:'網紅互惠影片',ep:'互惠合作影片',tag:'#球友實測',title:'到麗寶打一次 AI 測拍，差在哪？'},
+  {id:'gmap',chip:'Google 地圖',ch:'Google 地圖',ep:'商家頁面',title:'在 Google 地圖找到 NAPA 麗寶專賣店'},
+  {id:'court',chip:'合作球場',ch:'合作球場體驗拍',ep:'',title:'拍柄上的 QR：借 NAPA 體驗拍'},
+  {id:'fullon',chip:'福容住客',ch:'福容住客體驗券',ep:'飯店房卡夾 QR',title:'住客限定：領 AI 遊戲體驗券'},
+  {id:'game',chip:'遊戲成績卡',ch:'AI 遊戲成績卡',ep:'現場遊戲',title:'掃碼領你的遊戲成績卡'},
+  {id:'pop',chip:'店內 POP',ch:'店內 POP',ep:'麗寶專賣店',title:'掃碼做球感測驗，到店不用排隊挑拍'}
 ];
 const QUIZ=[
   {q:'你打匹克球多久了？',a:['還沒打過','半年內','半年到兩年','兩年以上']},
@@ -274,38 +347,51 @@ const PRODUCTS=[
   {id:'b',name:'TIMELESS B1 高階拍',sub:'高階｜白色款，給想再升級的球友',price:9000,tier:'高階'}
 ];
 const TYPES={
-  power:{name:'力量進攻型',why:'你想把球打得更快，換一支較彈的拍，出力會輕鬆很多。',rec:['a','b','g'],plus:'出手力量足夠',minus:'板面偏硬，用力也打不快'},
-  control:{name:'穩定控球型',why:'你重視落點與失誤率，手感較彈的中階以上拍能把小球壓低。',rec:['g','a','f'],plus:'揮拍節奏穩定，控球不錯',minus:'過網偏高，小球容易被攻擊'},
+  power:{name:'力量進攻型',why:'你想把球打得更快，換一支較彈的拍，出力會輕鬆很多。',rec:['a','b','g'],plus:'出手力量足夠，過網速度快',minus:'板面偏硬，用力也打不快'},
+  control:{name:'穩定控球型',why:'你重視落點與失誤率，手感較彈的中階以上拍能把小球壓低。',rec:['g','a','f'],plus:'揮拍節奏穩定，進界率高',minus:'離網偏高，小球容易被攻擊'},
   comfort:{name:'輕量舒適型',why:'你在意手腕與手肘負擔，選輕一點、較彈的拍更省力。',rec:['g','s','f'],plus:'動作放鬆，持久力好',minus:'板面偏硬，手臂吸收較多震動'},
   newbie:{name:'新手入門型',why:'先選好上手、價格友善的拍，打習慣再升級。',rec:['f','s','g'],plus:'學得快，動作沒有壞習慣',minus:'還在找擊球甜區，回球不穩'}
 };
-const AI=[['發球速度','km/h',32.5,36.4],['過網高度','cm',34,21],['界內球數','/10',6,8],['落點集中度','分',2,4]];
-const MAN=[['界內球數','/10',6,8],['打進後場球數','/10',3,6],['手感自評（越高越彈）','分',2,4]];
+const RXM={power:[42.6,31.2,'IN'],control:[28.4,38.7,'IN'],comfort:[24.1,35.5,'IN'],newbie:[22.7,44.0,'OUT']};
+const GAMES=[
+  {id:'boss',n:'魔王發球挑戰賽',d:'接住魔王發球機的發球',unit:'球',v:7,of:'/10',type:'control'},
+  {id:'grid',n:'終極落點九宮格',d:'親子同樂，打中九宮格得分',unit:'分',v:6,of:'/9',type:'control',kid:true},
+  {id:'speed',n:'重砲球速爭霸戰',d:'AI 測你的最快抽球速度',unit:'km/h',v:58.3,of:'',type:'power'},
+  {id:'duo',n:'20 秒雙人接龍',d:'兩人 20 秒內連續對打',unit:'拍',v:17,of:'',type:'comfort'},
+  {id:'def',n:'智慧防守保衛戰',d:'擋下 AI 隨機落點來球',unit:'分',v:820,of:'',type:'control'}
+];
+const BOARD={
+  speed:[['阿傑',71.2],['Mia',66.8],['小胖教練',64.5],['Ken',61.0],['球友小綠',58.3]],
+  fame:[['NAPA 代言球員（示意）',82.4],['台中阿伯',74.9],['學院派教練（示意）',73.1],['阿傑',71.2],['Mia',66.8]]
+};
 const VENUES=[
-  {t:'運動中心',n:'臺中市北區國民運動中心',p:'ChIJi1BkR2Q9aTQR3cRtvtaXLU0',a:'臺中市北區崇德路一段55號',tel:'04-22356555',url:'',note:'室內｜每面每小時尖峰 NT$350、離峰 NT$280；只收電話或現場預約'},
+  {t:'運動中心',n:'臺中市北區國民運動中心',p:'ChIJi1BkR2Q9aTQR3cRtvtaXLU0',a:'臺中市北區崇德路一段55號',tel:'04-22356555',url:'',note:'室內｜NAPA 體驗拍合作球場；電話或現場預約'},
   {t:'運動中心',n:'臺中市大里國民暨兒童運動中心',p:'ChIJxzQDPV09aTQRrGbhm5VsCYs',a:'臺中市大里區國光路一段258號',tel:'04-24823900',url:'',note:'室內｜平日離峰每面 NT$280；電話或現場登記'},
-  {t:'運動中心',n:'臺中市朝馬國民運動中心',p:'ChIJhyeMz_A9aTQRmQHasv75LHE',a:'臺中市西屯區朝貴路199號',tel:'04-22536789',url:'',note:'室內｜曾公告匹克球暫停，請先來電確認'},
   {t:'運動中心',n:'潭子國民運動中心',p:'ChIJIR36CeEXaTQRQ5JvdXWJhUw',a:'臺中市潭子區勝利路140號',tel:'04-25325580',url:'',note:'室內｜週一 09:00–11:00 球敘，電話報名'},
-  {t:'運動中心',n:'臺中市清水國民暨兒童運動中心',p:'ChIJge0aZwAVaTQRsXuHOP9mGbQ',a:'臺中市清水區鎮政路358號',tel:'04-26266511',url:'https://www.qccscservice.com/paper/other_select_index.php?group_id=615&id=2328&title_id=12096',note:'室內｜2026 NAPA 盃比賽場地；7 天內可線上預約'},
+  {t:'運動中心',n:'臺中市清水國民暨兒童運動中心',p:'ChIJge0aZwAVaTQRsXuHOP9mGbQ',a:'臺中市清水區鎮政路358號',tel:'04-26266511',url:'https://www.qccscservice.com/paper/other_select_index.php?group_id=615&id=2328&title_id=12096',note:'室內｜7 天內可線上預約'},
   {t:'民營球館',n:'西雅圖室內匹克球俱樂部',p:'ChIJAQ1pP1I9aTQRd3obLPZtjZg',a:'臺中市東區環中東路五段52號',tel:'',url:'https://seattlepickleball.booknow.com.tw/',note:'室內｜每天 06:00–23:00；線上預約'},
   {t:'民營球館',n:'匹克智治區',p:'ChIJdUb4Lrc7aTQR8s5_ML-KfNM',a:'臺中市南屯區龍德路一段128號',tel:'0905-733063',url:'https://gobooking.tw/picklezzz/picklezzz.html',note:'室內｜24 小時；線上預約'},
-  {t:'民營球館',n:'LaLa Dink Pickleball Club',p:'ChIJ9TFCzlY9aTQRje2yYkm-2zY',a:'臺中市南屯區文心南三路996巷1號',tel:'04-23800910',url:'https://tinybot.cc/laladink/bookingcourt/',note:'室內｜24 小時開放，10:00–22:00 有人值班；線上預約'},
+  {t:'民營球館',n:'LaLa Dink Pickleball Club',p:'ChIJ9TFCzlY9aTQRje2yYkm-2zY',a:'臺中市南屯區文心南三路996巷1號',tel:'04-23800910',url:'https://tinybot.cc/laladink/bookingcourt/',note:'室內｜24 小時開放；線上預約'},
   {t:'民營球館',n:'Pickzone 匹克球場 台中朝馬館',p:'ChIJY4zv6qs9aTQR5CSLWPSAjDY',a:'臺中市西屯區環中路三段98-2A號',tel:'0918-807886',url:'https://lin.ee/ibxK4Rg',note:'室內｜24 小時；LINE 預約或報名'},
-  {t:'民營球館',n:'優漾複合運動會館 西屯店',p:'ChIJey8-vgYWaTQR2RpNJLMO_oo',a:'臺中市西屯區福科路207號',tel:'04-24623000',url:'',note:'室內｜參考價每人 2 小時 NT$250；需先預約'},
   {t:'戶外與球敘',n:'大里康橋匹克球場（二二八公園旁）',p:'ChIJS3tSRAA9aTQRTeEwMbs2_Ng',a:'臺中市大里區興大南街43號',tel:'0931909838',url:'',note:'戶外｜早場每次 NT$50、晚場 NT$100'},
   {t:'戶外與球敘',n:'臺中市國際網球中心 匹克球球敘',p:'ChIJs31fLBIYaTQRfmNxQ4nvKyM',a:'臺中市北屯區祥順二路224號',tel:'',url:'https://line.me/ti/g/y2HUGPU7Qa',note:'戶外｜週三、五 19:00–21:00，每次 NT$130；LINE 群報名'}
 ];
-const TIMES=['10:00','14:00','16:00','19:00'];
+const STORES=[['麗寶旗艦店',0],['北區國民運動中心',0],['朝馬匹克王',0],['彰化花壇館',0],['豐原站（2026 年底）',1]];
 const WD='日一二三四五六';
+function slotsFor(d){const w=d.getDay();if(w===5)return ['18:30','19:30','20:30'];if(w===6||w===0)return ['10:00','13:00','15:00','17:00'];return [];}
 
 /* ===== 狀態 ===== */
-const INIT=()=>({step:0,toast:null,src:'yt',friend:false,qi:0,ans:[null,null,null,null,null],date:null,time:null,booking:null,sent:false,
-  aSide:'own',ab:0,running:false,rx:'man',rxSent:false,share:false,consent:false,prod:null,old:'none',bought:null,declined:false,venue:'全部',vall:false,remind:true});
+const INIT=()=>({mode:'flow',step:0,toast:null,src:'sv12',court:'north',friend:false,qi:0,ans:[null,null,null,null,null],date:null,time:null,booking:null,sent:false,
+  aSide:'own',ab:0,running:false,rxSent:false,share:false,consent:false,prod:null,old:'none',inspect:false,bought:null,declined:false,venue:'全部',vall:false,
+  game:'speed',claimed:false,board:'speed',scoreSent:false,bcourt:'north',borrowed:null,returned:false,remindShown:false});
 const S=INIT();
 const $=s=>document.querySelector(s);
-const fmt=n=>'NT$'+n.toLocaleString('en-US');
+const fmt=n=>'NT$'+Math.round(n).toLocaleString('en-US');
+const off=p=>Math.round(p*0.75);
 const prodById=id=>PRODUCTS.find(p=>p.id===id);
 const srcObj=()=>SOURCES.find(s=>s.id===S.src);
+const courtById=id=>COURTS.find(c=>c.id===id)||COURTS[0];
+function srcLabel(){const s=srcObj();return s.id==='court'?`${s.ch}｜${courtById(S.court).n}（${courtById(S.court).code}）`:`${s.ch}｜${s.ep}`;}
 function code(){return 'NP-'+Math.floor(1000+Math.random()*9000);}
 function quizDone(){return S.ans.every(a=>a!==null);}
 function typeKey(){
@@ -332,27 +418,51 @@ function days(){
 const dkey=d=>`${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`;
 const dlabel=d=>`${d.getMonth()+1}/${d.getDate()}（${WD[d.getDay()]}）`;
 function slotText(){if(!S.date||!S.time)return '';const d=days().find(x=>dkey(x)===S.date);return d?`${dlabel(d)} ${S.time}`:'';}
+const hm=d=>`${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+function readParams(){
+  let q=new URLSearchParams(location.search);
+  const st=q.get('liff.state');if(st){try{q=new URLSearchParams(decodeURIComponent(st).replace(/^[^?]*\?/,''));}catch(e){}}
+  const src=q.get('src'),court=q.get('court');
+  if(src&&SOURCES.some(s=>s.id===src)&&!S.paramDone){S.src=src;if(src==='game')S.mode='game';if(src==='court')S.mode='borrow';}
+  if(court&&COURTS.some(c=>c.id===court)&&!S.paramDone){S.court=court;S.bcourt=court;}
+  if(src||court)S.paramDone=true;
+}
+const offBox=(txt)=>`<div class="off75"><span class="n">75<small>折</small></span><span><b>麗寶店內買拍一律 75 折</b><br>${txt||'推薦款到店現場購買都適用'}</span></div>`;
 
 /* ===== LINE 動作 ===== */
 function rxFlex(forShare){
-  const t=TYPES[typeKey()],r=prodById(recs()[0]);
-  const rows=[['優點',t.plus],['待改善',t.minus],['推薦型號','NAPA '+r.name]];
-  return {type:'flex',altText:`${L.name||'球友'}的個人球感處方卡`,contents:{type:'bubble',
+  const k=typeKey(),t=TYPES[k],r=prodById(recs()[0]),m=RXM[k];
+  const rows=[['過網速度',m[0]+' km/h'],['離網高度',m[1]+' cm'],['進界結果',m[2]],['優點',t.plus],['待改善',t.minus],['推薦型號','NAPA '+r.name]];
+  return {type:'flex',altText:`${L.name||'球友'}的球感處方卡`,contents:{type:'bubble',
     header:{type:'box',layout:'vertical',backgroundColor:'#1f5a3a',contents:[
-      {type:'text',text:'MY PRESCRIPTION',color:'#d8e84a',weight:'bold',size:'xxs'},
-      {type:'text',text:'個人球感處方卡',color:'#f3f8f1',weight:'bold',size:'lg'},
-      {type:'text',text:`${L.name||'球友'}｜${t.name}｜NAPA 麗寶店（示意）`,color:'#f3f8f1',size:'xs'}]},
-    body:{type:'box',layout:'vertical',spacing:'md',contents:[
-      ...rows.map(x=>({type:'box',layout:'vertical',contents:[
-        {type:'text',text:x[0],size:'xs',color:'#2f7d4f',weight:'bold'},
-        {type:'text',text:x[1],size:'sm',wrap:true,color:'#1b2a21'}]})),
-      ...(forShare?[{type:'text',text:'朋友點下方按鈕，也能做球感測驗、預約 NT$199 進階測拍（當日購拍全額折抵，示意）',wrap:true,size:'xs',color:'#5d6f63'}]:[])]},
+      {type:'text',text:'NAPA 球感處方卡',color:'#d8e84a',weight:'bold',size:'xs'},
+      {type:'text',text:`${L.name||'球友'}｜${t.name}`,color:'#f3f8f1',weight:'bold',size:'lg',wrap:true}]},
+    body:{type:'box',layout:'vertical',spacing:'sm',contents:[
+      ...rows.map(x=>({type:'box',layout:'baseline',spacing:'md',contents:[
+        {type:'text',text:x[0],size:'xs',color:'#2f7d4f',weight:'bold',flex:2},
+        {type:'text',text:x[1],size:'sm',wrap:true,color:'#1b2a21',flex:5}]})),
+      {type:'text',text:'麗寶店內買拍一律 75 折',size:'sm',weight:'bold',color:'#2a3300',margin:'md'},
+      ...(forShare?[{type:'text',text:'朋友點下方按鈕，也能免費做球感測驗、預約 AI 測拍',wrap:true,size:'xs',color:'#5d6f63'}]:[])]},
     footer:{type:'box',layout:'vertical',contents:[
-      {type:'button',style:'primary',color:'#1f5a3a',action:{type:'uri',label:forShare?'我也要測球感':'查看完整報告',uri:shareLink()}}]}}};
+      {type:'button',style:'primary',color:'#1f5a3a',action:{type:'uri',label:forShare?'我也要測球感':'預約免費 AI 測拍',uri:shareLink()}}]}}};
+}
+function scoreFlex(){
+  const g=GAMES.find(x=>x.id===S.game),r=prodById(TYPES[g.type].rec[0]);
+  return {type:'flex',altText:`${g.n} 成績卡`,contents:{type:'bubble',
+    header:{type:'box',layout:'vertical',backgroundColor:'#16271d',contents:[
+      {type:'text',text:'NAPA AI GAME',color:'#d8e84a',weight:'bold',size:'xxs'},
+      {type:'text',text:g.n,color:'#f3f8f1',weight:'bold',size:'lg'},
+      {type:'text',text:`${g.v}${g.of} ${g.unit}`,color:'#d8e84a',weight:'bold',size:'3xl'}]},
+    body:{type:'box',layout:'vertical',spacing:'sm',contents:[
+      {type:'text',text:`適合你的拍：NAPA ${r.name}`,wrap:true,size:'sm'},
+      {type:'text',text:'麗寶店內買拍一律 75 折',size:'sm',weight:'bold',color:'#2f7d4f'}]},
+    footer:{type:'box',layout:'vertical',spacing:'sm',contents:[
+      {type:'button',style:'primary',color:'#1f5a3a',action:{type:'uri',label:'預約免費 AI 測拍',uri:shareLink()}},
+      {type:'button',style:'link',action:{type:'uri',label:'Google 地圖導航',uri:MAPS}}]}}};
 }
 async function sendRx(){
   if(!canSend()){S.rxSent=true;toast('預覽模式：在 LINE 裡開啟才會把處方卡傳到聊天室');return;}
-  try{await liff.sendMessages([rxFlex(false)]);S.rxSent=true;toast('處方卡已傳到 LINE 聊天室');}
+  try{await liff.sendMessages([rxFlex(false)]);S.rxSent=true;toast('球感處方卡已傳到 LINE 聊天室');}
   catch(e){toast('傳送失敗：'+(e.message||e));}
 }
 async function shareRx(){
@@ -360,8 +470,13 @@ async function shareRx(){
   try{const r=await liff.shareTargetPicker([rxFlex(true)]);toast(r?'已分享給好友':'已取消分享');}
   catch(e){toast('分享失敗：'+(e.message||e));}
 }
+async function sendScore(){
+  if(!canSend()){S.scoreSent=true;toast('預覽模式：在 LINE 裡開啟才會把成績卡傳到聊天室');return;}
+  try{await liff.sendMessages([scoreFlex()]);S.scoreSent=true;toast('成績卡已傳到 LINE 聊天室');}
+  catch(e){toast('傳送失敗：'+(e.message||e));}
+}
 async function sendBooking(){
-  const txt=`【預約進階測拍】${slotText()}\n預約代碼：${S.booking}\n推薦試打：${recs().map(k=>prodById(k).name).join('、')}\nNT$199 到店付款，當日購拍全額折抵（示意）`;
+  const txt=`【預約 AI 測拍｜免費】\n時間：${slotText()}\n地點：${PLACE}\n預約代碼：${S.booking}\n推薦試打：${recs().map(k=>prodById(k).name).join('、')}\n麗寶店內買拍一律 75 折`;
   if(!canSend()){S.sent=true;toast('預覽模式：在 LINE 裡開啟才會把預約傳到聊天室');return;}
   try{await liff.sendMessages([{type:'text',text:txt}]);S.sent=true;toast('預約已傳到聊天室');}
   catch(e){toast('傳送失敗：'+(e.message||e));}
@@ -371,23 +486,31 @@ async function sendBooking(){
 function maxStep(){return !S.friend?0:!quizDone()?1:!S.booking?2:S.ab<3?3:6;}
 function isDone(i){return [S.friend,quizDone(),!!S.booking,S.ab>=3,S.ab>=3&&S.step>4,!!S.bought||S.declined,false][i];}
 function canNext(){return S.step<6&&S.step<maxStep();}
-function go(i){if(i<0||i>maxStep())return;S.step=i;render();window.scrollTo({top:0,behavior:'smooth'});}
+function go(i){if(i<0||i>maxStep())return;S.mode='flow';S.step=i;render();window.scrollTo({top:0,behavior:'smooth'});}
+function setMode(m){S.mode=m;render();window.scrollTo({top:0,behavior:'smooth'});}
 function stepsBar(){
+  $('#modes').innerHTML=MODES.map(m=>`<button role="tab" aria-selected="${S.mode===m[0]}" data-mode="${m[0]}">${m[1]}</button>`).join('');
+  $('#steps').classList.toggle('hide',S.mode!=='flow');
+  $('#navbar').classList.toggle('hide',S.mode!=='flow');
   $('#steps').innerHTML=STEPS.map((s,i)=>`<button class="${i===S.step?'on':''} ${isDone(i)?'done':''}" data-i="${i}" aria-current="${i===S.step}" ${i>maxStep()?'aria-disabled="true"':''}><b>${i+1}</b>${s.n}</button>`).join('');
   document.querySelectorAll('#steps button').forEach(b=>b.onclick=()=>go(+b.dataset.i));
 }
 const QRSVG='<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 33 33" shape-rendering="crispEdges"><rect x="-2" y="-2" width="33" height="33" fill="#fff"/><path d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM10 0h1v1h-1zM12 0h1v1h-1zM15 0h1v1h-1zM16 0h1v1h-1zM19 0h1v1h-1zM22 0h1v1h-1zM23 0h1v1h-1zM24 0h1v1h-1zM25 0h1v1h-1zM26 0h1v1h-1zM27 0h1v1h-1zM28 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM10 1h1v1h-1zM13 1h1v1h-1zM14 1h1v1h-1zM15 1h1v1h-1zM18 1h1v1h-1zM22 1h1v1h-1zM28 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM12 2h1v1h-1zM14 2h1v1h-1zM16 2h1v1h-1zM18 2h1v1h-1zM19 2h1v1h-1zM22 2h1v1h-1zM24 2h1v1h-1zM25 2h1v1h-1zM26 2h1v1h-1zM28 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM8 3h1v1h-1zM9 3h1v1h-1zM10 3h1v1h-1zM12 3h1v1h-1zM13 3h1v1h-1zM14 3h1v1h-1zM17 3h1v1h-1zM18 3h1v1h-1zM20 3h1v1h-1zM22 3h1v1h-1zM24 3h1v1h-1zM25 3h1v1h-1zM26 3h1v1h-1zM28 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM9 4h1v1h-1zM15 4h1v1h-1zM16 4h1v1h-1zM19 4h1v1h-1zM22 4h1v1h-1zM24 4h1v1h-1zM25 4h1v1h-1zM26 4h1v1h-1zM28 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM9 5h1v1h-1zM11 5h1v1h-1zM12 5h1v1h-1zM14 5h1v1h-1zM15 5h1v1h-1zM16 5h1v1h-1zM18 5h1v1h-1zM20 5h1v1h-1zM22 5h1v1h-1zM28 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM23 6h1v1h-1zM24 6h1v1h-1zM25 6h1v1h-1zM26 6h1v1h-1zM27 6h1v1h-1zM28 6h1v1h-1zM9 7h1v1h-1zM10 7h1v1h-1zM11 7h1v1h-1zM14 7h1v1h-1zM16 7h1v1h-1zM19 7h1v1h-1zM20 7h1v1h-1zM0 8h1v1h-1zM1 8h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM9 8h1v1h-1zM11 8h1v1h-1zM14 8h1v1h-1zM15 8h1v1h-1zM16 8h1v1h-1zM17 8h1v1h-1zM18 8h1v1h-1zM19 8h1v1h-1zM21 8h1v1h-1zM23 8h1v1h-1zM25 8h1v1h-1zM27 8h1v1h-1zM1 9h1v1h-1zM5 9h1v1h-1zM10 9h1v1h-1zM12 9h1v1h-1zM14 9h1v1h-1zM15 9h1v1h-1zM16 9h1v1h-1zM19 9h1v1h-1zM21 9h1v1h-1zM22 9h1v1h-1zM24 9h1v1h-1zM28 9h1v1h-1zM0 10h1v1h-1zM2 10h1v1h-1zM6 10h1v1h-1zM8 10h1v1h-1zM10 10h1v1h-1zM13 10h1v1h-1zM15 10h1v1h-1zM17 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM1 11h1v1h-1zM2 11h1v1h-1zM5 11h1v1h-1zM8 11h1v1h-1zM12 11h1v1h-1zM14 11h1v1h-1zM15 11h1v1h-1zM18 11h1v1h-1zM20 11h1v1h-1zM21 11h1v1h-1zM22 11h1v1h-1zM23 11h1v1h-1zM24 11h1v1h-1zM25 11h1v1h-1zM27 11h1v1h-1zM0 12h1v1h-1zM2 12h1v1h-1zM3 12h1v1h-1zM5 12h1v1h-1zM6 12h1v1h-1zM8 12h1v1h-1zM9 12h1v1h-1zM10 12h1v1h-1zM12 12h1v1h-1zM13 12h1v1h-1zM14 12h1v1h-1zM15 12h1v1h-1zM16 12h1v1h-1zM17 12h1v1h-1zM18 12h1v1h-1zM25 12h1v1h-1zM26 12h1v1h-1zM1 13h1v1h-1zM8 13h1v1h-1zM9 13h1v1h-1zM13 13h1v1h-1zM15 13h1v1h-1zM16 13h1v1h-1zM19 13h1v1h-1zM20 13h1v1h-1zM21 13h1v1h-1zM22 13h1v1h-1zM23 13h1v1h-1zM24 13h1v1h-1zM28 13h1v1h-1zM0 14h1v1h-1zM2 14h1v1h-1zM3 14h1v1h-1zM4 14h1v1h-1zM5 14h1v1h-1zM6 14h1v1h-1zM7 14h1v1h-1zM8 14h1v1h-1zM9 14h1v1h-1zM10 14h1v1h-1zM11 14h1v1h-1zM12 14h1v1h-1zM13 14h1v1h-1zM15 14h1v1h-1zM16 14h1v1h-1zM20 14h1v1h-1zM22 14h1v1h-1zM25 14h1v1h-1zM26 14h1v1h-1zM2 15h1v1h-1zM3 15h1v1h-1zM4 15h1v1h-1zM7 15h1v1h-1zM9 15h1v1h-1zM10 15h1v1h-1zM11 15h1v1h-1zM16 15h1v1h-1zM20 15h1v1h-1zM21 15h1v1h-1zM23 15h1v1h-1zM24 15h1v1h-1zM27 15h1v1h-1zM0 16h1v1h-1zM1 16h1v1h-1zM2 16h1v1h-1zM4 16h1v1h-1zM5 16h1v1h-1zM6 16h1v1h-1zM7 16h1v1h-1zM10 16h1v1h-1zM11 16h1v1h-1zM15 16h1v1h-1zM16 16h1v1h-1zM17 16h1v1h-1zM18 16h1v1h-1zM19 16h1v1h-1zM25 16h1v1h-1zM26 16h1v1h-1zM0 17h1v1h-1zM3 17h1v1h-1zM5 17h1v1h-1zM7 17h1v1h-1zM9 17h1v1h-1zM12 17h1v1h-1zM13 17h1v1h-1zM15 17h1v1h-1zM16 17h1v1h-1zM17 17h1v1h-1zM19 17h1v1h-1zM20 17h1v1h-1zM21 17h1v1h-1zM22 17h1v1h-1zM23 17h1v1h-1zM24 17h1v1h-1zM26 17h1v1h-1zM28 17h1v1h-1zM0 18h1v1h-1zM5 18h1v1h-1zM6 18h1v1h-1zM9 18h1v1h-1zM10 18h1v1h-1zM13 18h1v1h-1zM14 18h1v1h-1zM15 18h1v1h-1zM16 18h1v1h-1zM18 18h1v1h-1zM21 18h1v1h-1zM22 18h1v1h-1zM23 18h1v1h-1zM24 18h1v1h-1zM26 18h1v1h-1zM0 19h1v1h-1zM2 19h1v1h-1zM4 19h1v1h-1zM7 19h1v1h-1zM8 19h1v1h-1zM9 19h1v1h-1zM12 19h1v1h-1zM13 19h1v1h-1zM15 19h1v1h-1zM16 19h1v1h-1zM19 19h1v1h-1zM20 19h1v1h-1zM27 19h1v1h-1zM0 20h1v1h-1zM1 20h1v1h-1zM2 20h1v1h-1zM4 20h1v1h-1zM6 20h1v1h-1zM7 20h1v1h-1zM9 20h1v1h-1zM10 20h1v1h-1zM12 20h1v1h-1zM14 20h1v1h-1zM17 20h1v1h-1zM18 20h1v1h-1zM19 20h1v1h-1zM20 20h1v1h-1zM21 20h1v1h-1zM22 20h1v1h-1zM23 20h1v1h-1zM24 20h1v1h-1zM26 20h1v1h-1zM27 20h1v1h-1zM28 20h1v1h-1zM8 21h1v1h-1zM20 21h1v1h-1zM24 21h1v1h-1zM25 21h1v1h-1zM26 21h1v1h-1zM27 21h1v1h-1zM28 21h1v1h-1zM0 22h1v1h-1zM1 22h1v1h-1zM2 22h1v1h-1zM3 22h1v1h-1zM4 22h1v1h-1zM5 22h1v1h-1zM6 22h1v1h-1zM8 22h1v1h-1zM10 22h1v1h-1zM11 22h1v1h-1zM12 22h1v1h-1zM15 22h1v1h-1zM16 22h1v1h-1zM19 22h1v1h-1zM20 22h1v1h-1zM22 22h1v1h-1zM24 22h1v1h-1zM25 22h1v1h-1zM26 22h1v1h-1zM0 23h1v1h-1zM6 23h1v1h-1zM10 23h1v1h-1zM11 23h1v1h-1zM14 23h1v1h-1zM20 23h1v1h-1zM24 23h1v1h-1zM27 23h1v1h-1zM0 24h1v1h-1zM2 24h1v1h-1zM3 24h1v1h-1zM4 24h1v1h-1zM6 24h1v1h-1zM8 24h1v1h-1zM11 24h1v1h-1zM15 24h1v1h-1zM16 24h1v1h-1zM17 24h1v1h-1zM18 24h1v1h-1zM20 24h1v1h-1zM21 24h1v1h-1zM22 24h1v1h-1zM23 24h1v1h-1zM24 24h1v1h-1zM26 24h1v1h-1zM27 24h1v1h-1zM28 24h1v1h-1zM0 25h1v1h-1zM2 25h1v1h-1zM3 25h1v1h-1zM4 25h1v1h-1zM6 25h1v1h-1zM8 25h1v1h-1zM9 25h1v1h-1zM12 25h1v1h-1zM13 25h1v1h-1zM14 25h1v1h-1zM19 25h1v1h-1zM25 25h1v1h-1zM26 25h1v1h-1zM27 25h1v1h-1zM28 25h1v1h-1zM0 26h1v1h-1zM2 26h1v1h-1zM3 26h1v1h-1zM4 26h1v1h-1zM6 26h1v1h-1zM8 26h1v1h-1zM13 26h1v1h-1zM14 26h1v1h-1zM15 26h1v1h-1zM18 26h1v1h-1zM19 26h1v1h-1zM21 26h1v1h-1zM22 26h1v1h-1zM23 26h1v1h-1zM24 26h1v1h-1zM25 26h1v1h-1zM26 26h1v1h-1zM27 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM8 27h1v1h-1zM12 27h1v1h-1zM13 27h1v1h-1zM15 27h1v1h-1zM18 27h1v1h-1zM20 27h1v1h-1zM22 27h1v1h-1zM24 27h1v1h-1zM25 27h1v1h-1zM27 27h1v1h-1zM0 28h1v1h-1zM1 28h1v1h-1zM2 28h1v1h-1zM3 28h1v1h-1zM4 28h1v1h-1zM5 28h1v1h-1zM6 28h1v1h-1zM8 28h1v1h-1zM9 28h1v1h-1zM12 28h1v1h-1zM14 28h1v1h-1zM16 28h1v1h-1zM17 28h1v1h-1zM18 28h1v1h-1zM19 28h1v1h-1zM21 28h1v1h-1zM22 28h1v1h-1zM23 28h1v1h-1zM26 28h1v1h-1z" fill="#111"/></svg>';
 function qr(big){return `<div class="qr${big?' big':''}" role="img" aria-label="QR code：在 LINE 開啟本 app">${QRSVG}</div>`;}
 
-/* ===== 畫面 ===== */
+/* ===== 主流程畫面 ===== */
 function v0(){
   const s=srcObj();
-  return `<span class="muted">模擬顧客從哪裡掃碼進來</span>
-  <div class="chips" role="group" aria-label="來源">${SOURCES.map(x=>`<button class="chip" aria-pressed="${S.src===x.id}" data-src="${x.id}">${x.ch}</button>`).join('')}</div>
-  <div class="video"><div class="court"><span class="play" aria-hidden="true"></span></div>
-    <div class="cap"><small>${s.tag}　NAPA PICKLEBALL</small><b>${s.title}</b></div></div>
+  const card=s.kind==='video'
+    ?`<div class="video"><div class="court"><span class="play" aria-hidden="true"></span></div><div class="cap"><small>${s.tag}　NAPA PICKLEBALL</small><b>${s.title}</b></div></div>`
+    :`<div class="srccard"><small>${s.ch}</small><b>${s.title}</b></div>`;
+  return `<span class="muted">模擬顧客從哪個 QR code 進來（正式版由連結上的來源代碼自動判斷）</span>
+  <div class="chips" role="group" aria-label="來源">${SOURCES.map(x=>`<button class="chip" aria-pressed="${S.src===x.id}" data-src="${x.id}">${x.chip}</button>`).join('')}</div>
+  ${s.id==='court'?`<div class="chips" role="group" aria-label="合作球場">${COURTS.map(c=>`<button class="chip" aria-pressed="${S.court===c.id}" data-court="${c.id}">${c.n}</button>`).join('')}</div>`:''}
+  ${card}
+  ${s.id==='fullon'?`<div class="coupon"><span>福容住客 AI 遊戲體驗券<br><span class="muted">加好友後存在 LINE，到中央球場出示</span></span><b>1 次</b></div>`:''}
   <div class="addf">${qr(true)}<div class="tx"><b>掃碼加入 NAPA LINE</b><span class="muted">免費做球感測驗<br>3 分鐘找到適合你的拍</span><span class="muted" style="font-size:11px">原型版：用手機掃描會直接在 LINE 開啟這個 app</span></div></div>
-  ${S.friend?`<div class="ok">✓ 已加入好友，自動標記來源：${s.ch}｜${s.ep}</div>`
+  ${S.friend?`<div class="ok">✓ 已加入好友，自動記錄來源：${srcLabel()}</div>`
     :`<button class="btn line" id="addf">加入好友並開始測驗</button>`}`;
 }
 function v1(){
@@ -396,9 +519,10 @@ function v1(){
     return `<span class="lbl">NAPA 球感測驗結果</span>
     <h2>${L.name?nick()+'，':''}你是「${t.name}」</h2>
     <p class="muted">${t.why}</p>
-    <span class="muted">系統推薦 3 支調性合適的 NAPA 拍（型號為示意）</span>
-    <div style="display:flex;flex-direction:column;gap:8px">${r.map((k,i)=>{const p=prodById(k);return `<div class="pick"><span class="n">${i+1}</span><span class="t"><b>${p.name}${i===0?'<span class="badge">最適合</span>':''}</b><small>${p.sub}</small></span><span class="p">${fmt(p.price)}</span></div>`;}).join('')}</div>
-    <div class="ok">到店時店員會先備好這 3 支，不用排隊挑拍。下一步預約進階測拍。</div>
+    <span class="muted">推薦 3 支調性合適的 NAPA 拍（右側為麗寶店內 75 折價）</span>
+    <div style="display:flex;flex-direction:column;gap:8px">${r.map((k,i)=>{const p=prodById(k);return `<div class="pick"><span class="n">${i+1}</span><span class="t"><b>${p.name}${i===0?'<span class="badge">最適合</span>':''}</b><small>${p.sub}｜原價 ${fmt(p.price)}</small></span><span class="p">${fmt(off(p.price))}</span></div>`;}).join('')}</div>
+    ${offBox('這 3 支到麗寶試打完，現場買就是 75 折')}
+    <button class="btn" id="tobook">預約免費 AI 測拍</button>
     <button class="btn ghost" id="requiz">重新作答</button>`;
   }
   const i=Math.min(S.qi,QUIZ.length-1),q=QUIZ[i];
@@ -411,73 +535,69 @@ function v1(){
 }
 function v2(){
   const ds=days(),first=ds[0].getDay();
-  const cells=[...Array(first).fill(''),...ds.map(d=>`<button class="day" aria-pressed="${S.date===dkey(d)}" data-date="${dkey(d)}" aria-label="${dlabel(d)}">${d.getDate()}</button>`)];
+  const cells=[...Array(first).fill(''),...ds.map(d=>{const ok=slotsFor(d).length>0;return `<button class="day" aria-pressed="${S.date===dkey(d)}" data-date="${dkey(d)}" aria-label="${dlabel(d)}${ok?'':'，不開放'}" ${ok?'':'disabled'}>${d.getDate()}</button>`;})];
   const m=ds[0].getMonth()+1,m2=ds[ds.length-1].getMonth()+1;
-  if(S.booking)return `<span class="lbl">預約進階測拍</span><h2>預約完成</h2>
-    <div class="ticket"><span>${slotText()}｜NAPA 麗寶專賣店</span><div class="amt">199<small>到店付款・當日購拍全額折抵</small></div><div class="code">${S.booking}</div></div>
+  if(S.booking)return `<span class="lbl">預約 AI 測拍</span><h2>預約成功</h2>
+    <div class="ticket"><span>${slotText()}</span><div class="amt">免費<small>AI 測拍・到店測</small></div><span style="font-size:13px">地點：${PLACE}</span><div class="code">${S.booking}</div></div>
+    ${offBox('測完想買，現場直接 75 折')}
     <div class="ok">店員會先備好推薦的 3 支拍：${recs().map(k=>prodById(k).name).join('、')}。</div>
-    <button class="btn ghost" id="sendbk">${S.sent?'已傳到 LINE 聊天室 ✓':'把預約傳到 LINE 聊天室'}</button>
+    <button class="btn line" id="sendbk">${S.sent?'已傳到 LINE 聊天室 ✓':'把預約傳到 LINE 聊天室'}</button>
+    <a class="btn ghost" href="${MAPS}" target="_blank" rel="noopener">Google 地圖導航到麗寶</a>
     <button class="btn ghost" id="rebook">改約其他時段</button>`;
-  return `<span class="lbl">預約進階測拍</span>
+  const sd=S.date&&ds.find(d=>dkey(d)===S.date);
+  return `<span class="lbl">預約 AI 測拍｜免費</span>
   <h2>${ds[0].getFullYear()} 年 ${m}${m2!==m?'–'+m2:''} 月｜選日期</h2>
+  <span class="muted">週末科技日：週五晚上、週六、週日開放</span>
   <div class="cal">${[...WD].map(w=>`<span class="wd">${w}</span>`).join('')}${cells.map(c=>c?c:'<span></span>').join('')}</div>
-  ${S.date?`<span class="muted">選時段</span><div class="slots" role="group" aria-label="時段">${TIMES.map(t=>`<button class="chip" aria-pressed="${S.time===t}" data-time="${t}">${dlabel(ds.find(d=>dkey(d)===S.date))} ${t}</button>`).join('')}</div>`:'<p class="muted">先選一天，再選時段。</p>'}
-  <div class="note"><b>NT$199 進階測拍</b>・到店付款<br>當日購拍全額折抵，另贈拍袋與基礎球</div>
+  ${sd?`<span class="muted">選時段</span><div class="slots" role="group" aria-label="時段">${slotsFor(sd).map(t=>`<button class="chip" aria-pressed="${S.time===t}" data-time="${t}">${dlabel(sd)} ${t}</button>`).join('')}</div>`:'<p class="muted">先選一天，再選時段。</p>'}
+  <div class="note"><b>免費 AI 測拍，到店測</b><br>地點：${PLACE}</div>
   <button class="btn" id="book" ${S.date&&S.time?'':'disabled'}>確認預約</button>`;
 }
 function v3(){
   const st=[
     {k:'1',t:'打 10 球',s:`抽球＋小球，用拍子 A（${aName()}）`,c:S.ab>=1?'6/10':''},
     {k:'2',t:'換拍',s:`換成 NAPA 推薦拍 B（${prodById(recs()[0]).name}）`,c:S.ab>=2?'✓':''},
-    {k:'3',t:'同條件再打 10 球',s:'同樣球路、同樣供球',c:S.ab>=3?'8/10':''}];
+    {k:'3',t:'同條件再打 10 球',s:'AI 逐球記錄過網速度、離網高度、進界',c:S.ab>=3?'8/10':''}];
   const btnTxt=S.running?'進行中…':['① 用拍子 A 打 10 球','② 換成 NAPA 推薦拍','③ 同條件再打 10 球','完成'][S.ab];
-  return `<span class="lbl">AB 換拍測拍</span>
+  return `<span class="lbl">AI 測拍｜AB 換拍</span>
   <h2>同一人、同條件，直接比較</h2>
   <span class="muted">拍子 A 用哪一支？</span>
   <div class="chips" role="group" aria-label="拍子 A"><button class="chip" aria-pressed="${S.aSide==='own'}" data-aside="own" ${S.ab?'disabled':''}>我帶了自己的舊拍</button><button class="chip" aria-pressed="${S.aSide==='shop'}" data-aside="shop" ${S.ab?'disabled':''}>用店內初階拍</button></div>
-  <div class="ab"><div class="side"><small>A｜基準線</small><b>${aName()}</b></div><span class="vs">VS</span><div class="side b"><small>B｜處方推薦</small><b>NAPA ${prodById(recs()[0]).name}</b></div></div>
+  <div class="ab"><div class="side"><small>A｜基準線</small><b>${aName()}</b></div><span class="vs">VS</span><div class="side b"><small>B｜推薦拍</small><b>NAPA ${prodById(recs()[0]).name}</b></div></div>
   <div class="flow">${st.map((x,i)=>`<div class="fs ${S.ab>i?'done':S.ab===i?'now':''}"><span class="k">${S.ab>i?'✓':x.k}</span><span class="t"><b>${x.t}</b><small>${x.s}</small></span><span class="c">${x.c}</span></div>`).join('')}</div>
-  ${S.ab<3?`<button class="btn" id="abgo" ${S.running?'disabled':''}>${btnTxt}</button>`:'<div class="ok">兩支拍都測完了（界內球數 6/10 → 8/10，示意），下一步看你的處方卡。</div>'}
+  ${S.ab<3?`<button class="btn" id="abgo" ${S.running?'disabled':''}>${btnTxt}</button>`:'<div class="ok">兩支拍都測完了（界內球數 6/10 → 8/10，示意），下一步看你的球感處方卡。</div>'}
   <div class="quote">「初階板面較硬、需要較大力量；中階以上較彈、出力輕鬆。」<small>店員引導話術：不說哪支比較好，讓顧客自己感受差異。</small></div>`;
 }
-function bars(list,lowBetter){
-  return list.map(m=>{const mx=Math.max(m[2],m[3])*1.12;const lb=lowBetter&&lowBetter(m);
-    return `<div class="metric"><div class="name"><span>${m[0]}${lb?'<span class="muted" style="font-weight:400">（越低越好）</span>':''}</span></div>
-    <div class="bl"><div class="bar a"><i style="width:${m[2]/mx*100}%"></i></div><span class="v">${m[2]}${m[1]}</span></div>
-    <div class="bl"><div class="bar b"><i style="width:${m[3]/mx*100}%"></i></div><span class="v">${m[3]}${m[1]}</span></div></div>`;}).join('');
-}
 function v4(){
-  const t=TYPES[typeKey()],r=prodById(recs()[0]),ai=S.rx==='ai';
+  const k=typeKey(),t=TYPES[k],r=prodById(recs()[0]),m=RXM[k];
   const share=S.share?`<button class="opt" role="checkbox" aria-checked="${S.consent}" id="consent"><span class="dot"></span><span class="t"><b>我同意用暱稱分享</b><small>不會顯示姓名，可隨時取消</small></span></button>
-    ${S.consent?`<div class="share"><div class="tx"><b>${nick()}的處方卡</b><span class="nums">${t.name}｜推薦 ${r.name}</span><span>朋友掃碼也能做球感測驗</span></div>${qr()}</div>
-    <button class="btn ball" id="lshare">分享給 LINE 好友</button>`:''}`:`<button class="btn ghost" id="share">做成可分享的限動版</button>`;
-  return `<div class="chips" role="group" aria-label="處方卡版本"><button class="chip" aria-pressed="${!ai}" data-rx="man">第一階段：人工標準化</button><button class="chip" aria-pressed="${ai}" data-rx="ai">第二階段：AI 實測</button></div>
-  <div class="card rx">
-    <div class="head"><small>MY PRESCRIPTION</small><b>個人球感處方卡</b><span>${nick()}｜${t.name}｜${ai?'AI 實測版':'店員評分版'}（示意）</span></div>
+    ${S.consent?`<div class="share"><div class="tx"><b>${nick()}的球感處方卡</b><span class="nums">${t.name}｜推薦 ${r.name}</span><span>朋友掃碼也能免費測球感</span></div>${qr()}</div>
+    <button class="btn ball" id="lshare">分享給 LINE 好友</button>`:''}`:`<button class="btn ghost" id="share">做成可分享的版本</button>`;
+  return `<div class="card rx">
+    <div class="head"><small>NAPA PRESCRIPTION</small><b>球感處方卡</b><span>${nick()}｜${t.name}｜AI 測拍（示意）</span></div>
     <div class="body">
-      ${ai?`<div class="aihud"><div><small>過網速度</small><b>22.7<span style="font-size:12px"> km/h</span></b></div><div><small>離網高度</small><b>38.7<span style="font-size:12px"> cm</span></b></div><div><small>進界結果</small><b>IN</b></div></div>`:''}
-      <div class="legend"><span><i style="background:var(--court)"></i>${aName()}</span><span><i style="background:var(--gold)"></i>NAPA ${r.name}</span></div>
-      ${ai?bars(AI,m=>m[0]==='過網高度'):bars(MAN)}
-      <p class="muted">${ai?'場邊攝影機＋AI 辨識系統逐球偵測；數字為示意。':'發球機供球，A/B 交替各打 10 球，店員計數換算 1–5 分並手機錄影；數字為示意。'}</p>
+      <div class="rxm"><div><small>過網速度</small><b>${m[0]}<span> km/h</span></b></div><div><small>離網高度</small><b>${m[1]}<span> cm</span></b></div><div><small>進界結果</small><b>${m[2]}</b></div></div>
       <div class="rx111">
-        <div><b>1 項優點</b>${t.plus}</div>
-        <div><b>1 項待改善</b>${t.minus}${S.aSide==='own'?'（舊拍的限制）':''}</div>
-        <div><b>1 項推薦型號</b>NAPA ${r.name}</div>
+        <div><b>一個優點</b>${t.plus}</div>
+        <div><b>一個待改善</b>${t.minus}${S.aSide==='own'?'（舊拍的限制）':''}</div>
+        <div><b>推薦型號</b>NAPA ${r.name}｜原價 ${fmt(r.price)}，店內 ${fmt(off(r.price))}</div>
       </div>
-      <p class="muted">數據僅供參考，不作為健康或醫療建議；實際效果因人而異。</p>
+      ${offBox('憑這張處方卡到麗寶現場購買')}
+      <p class="muted">數據由場邊攝影機＋AI 辨識，數字為示意；僅供參考，不作為健康或醫療建議。</p>
     </div></div>
   <button class="btn line" id="sendrx">${S.rxSent?'已傳到 LINE 聊天室 ✓':'把處方卡傳到 LINE 聊天室'}</button>
-  <a class="btn ghost" href="https://www.napaofficial.com/" target="_blank" rel="noopener">回家再決定？線上下單推薦款（7 天內同享 NT$199 折抵，示意）</a>
   ${share}`;
 }
 function total(){
   const p=prodById(S.prod||recs()[0]);
-  const lines=[[p.name,p.price],['進階測拍費全額折抵',-199]];
-  if(S.old==='other')lines.push(['非 NAPA 舊拍折抵',-300]);
-  if(S.old==='napa')lines.push(['NAPA 本店舊拍：新拍半價',-Math.round(p.price/2)]);
-  lines.push(['贈品：專屬拍袋＋基礎球',0]);
+  const lines=[[p.name,p.price]];let note='';
+  const napaOk=S.old==='napa'&&p.tier==='高階';
+  if(napaOk){lines.push(['NAPA 本店舊拍：半價換高階拍',-Math.round(p.price/2)]);note='半價換購與店內 75 折擇一，不併用（示意）。';}
+  else lines.push(['麗寶店內 75 折',-Math.round(p.price*0.25)]);
+  if(S.old==='napa'&&!napaOk)note='NAPA 舊拍半價只適用換「高階拍」，這支先用店內 75 折。';
+  if(S.old==='other')lines.push(['其他品牌舊拍：免費回收',0]);
   const t=lines.reduce((a,l)=>a+l[1],0);
-  return {lines,t,p};
+  return {lines,t,p,note};
 }
 const sumHtml=(lines,t,label)=>`<div class="sum">${lines.map(l=>`<div class="${l[1]<0?'neg':''}"><span>${l[0]}</span><span>${l[1]<0?'-'+fmt(-l[1]):l[1]===0?'免費':fmt(l[1])}</span></div>`).join('')}<div class="tot"><span>${label}</span><span>${fmt(t)}</span></div></div>`;
 function v5(){
@@ -485,88 +605,186 @@ function v5(){
     return `<h2>購買完成</h2>
     <div class="ticket"><span>核銷代碼（示意）</span><div class="code" style="border:0;padding:0;margin:0">${b.code}</div></div>
     ${sumHtml(b.lines,b.t,'實付')}
-    ${S.old!=='none'?'<div class="ok">舊拍會先清潔消毒與堪用度檢測：堪用的捐給偏鄉學校或社區球隊，不堪用的交由百眾回收流程處理。</div>':''}
+    <div class="ok">✓ 已自動綁定 NAPA LINE 會員，獲得 ${Math.floor(b.t/100)} 點（麗寶、北區、朝馬、花壇等店通用）</div>
+    ${b.old==='other'?'<div class="ok">舊拍已收下：堪用的經協會媒合捐給學校、社區；不堪用的回收處理。</div>':''}
+    ${b.old==='napa'?'<div class="ok">NAPA 舊拍已送檢，確認無人為損壞後完成半價換購。</div>':''}
+    <div class="card"><b>留下 Google 評論</b><span class="muted">分享你的測拍經驗，幫其他球友找到適合的拍。（評論不送贈品）</span><a class="btn ghost" href="${MAPS}" target="_blank" rel="noopener">到 Google 地圖寫評論</a></div>
     <button class="btn ghost" id="redo">重新選擇</button>`;}
   if(S.declined)return `<h2>先不買也沒問題</h2>
-    <div class="ok">處方卡已存在你的 LINE。7 天內回店或線上下單，NT$199 仍可全額折抵。（示意）</div>
+    <div class="ok">球感處方卡已存在你的 LINE。之後到麗寶店內買拍，一樣 75 折。（示意）</div>
+    <div class="card"><b>留下 Google 評論</b><span class="muted">分享你的測拍經驗。（評論不送贈品）</span><a class="btn ghost" href="${MAPS}" target="_blank" rel="noopener">到 Google 地圖寫評論</a></div>
     <button class="btn ghost" id="redo">回去選商品</button>`;
-  const {lines,t}=total(),r=recs();
-  const olds=[['none','沒有舊拍',''],['other','非 NAPA 舊拍','折抵 NT$300（簡報建議再提高）'],['napa','NAPA 本店舊拍','半價換新拍']];
+  const {lines,t,note,p}=total(),r=recs();
+  const olds=[['none','沒有舊拍'],['other','其他品牌舊拍｜免費回收'],['napa','NAPA 本店舊拍｜半價換高階拍']];
   return `<h2>選一支適合你的拍</h2>
+  ${offBox('結帳自動折，不用另外出示')}
   <div role="radiogroup" aria-label="商品" style="display:flex;flex-direction:column;gap:8px">
-  ${PRODUCTS.map(p=>`<button class="opt" role="radio" aria-checked="${(S.prod||r[0])===p.id}" data-prod="${p.id}"><span class="dot"></span><span class="t"><b>${p.name}${p.id===r[0]?'<span class="badge">處方推薦</span>':''}</b><small>${p.sub}</small></span><span class="p">${fmt(p.price)}</span></button>`).join('')}</div>
-  <span class="muted">舊拍折抵（限量 100 份試點，二選一）</span>
-  <div class="chips" role="radiogroup" aria-label="舊拍">${olds.map(o=>`<button class="chip" role="radio" aria-checked="${S.old===o[0]}" aria-pressed="${S.old===o[0]}" data-old="${o[0]}">${o[1]}${o[2]?'｜'+o[2]:''}</button>`).join('')}</div>
+  ${PRODUCTS.map(x=>`<button class="opt" role="radio" aria-checked="${(S.prod||r[0])===x.id}" data-prod="${x.id}"><span class="dot"></span><span class="t"><b>${x.name}${x.id===r[0]?'<span class="badge">處方推薦</span>':''}</b><small>${x.sub}｜原價 ${fmt(x.price)}</small></span><span class="p">${fmt(off(x.price))}</span></button>`).join('')}</div>
+  <span class="muted">舊拍怎麼處理？</span>
+  <div class="chips" role="radiogroup" aria-label="舊拍">${olds.map(o=>`<button class="chip" role="radio" aria-checked="${S.old===o[0]}" aria-pressed="${S.old===o[0]}" data-old="${o[0]}">${o[1]}</button>`).join('')}</div>
+  ${S.old==='napa'?`<span class="muted">先買入門，愛上再升級：NAPA 本店舊拍送檢確認「無人為損壞」，即可半價換高階拍。</span>
+    <button class="opt" role="checkbox" aria-checked="${S.inspect}" id="inspect"><span class="dot"></span><span class="t"><b>店員已送檢：無人為損壞</b><small>未通過就改用店內 75 折</small></span></button>`:''}
+  ${S.old==='other'?'<span class="muted">其他品牌舊拍免費回收：堪用的經協會媒合捐給學校、社區，不堪用的回收處理。</span>':''}
   ${sumHtml(lines,t,'應付')}
-  <button class="btn ball" id="buy">確認購買</button>
+  ${note?`<p class="warn">${note}</p>`:''}
+  <button class="btn ball" id="buy" ${S.old==='napa'&&p.tier==='高階'&&!S.inspect?'disabled':''}>確認購買</button>
   <button class="btn ghost" id="decline">先不買，之後再說</button>`;
 }
 function v6(){
   const vs=VENUES.filter(v=>S.venue==='全部'||v.t===S.venue);
   const t=TYPES[typeKey()],r=prodById(recs()[0]);
-  const f=[['加好友',S.friend,'來源 × 加好友'],['測驗',quizDone(),'完成率'],['預約',!!S.booking,'預約 × 到店'],['AB 測拍',S.ab>=3,'測拍人數'],['處方卡',S.rxSent,'推送 LINE'],['成交',!!S.bought,'成交 × 回購']];
-  return `<h2>購後服務</h2>
-  <div class="chat" aria-label="LINE 聊天室預覽（示意）">
-    <span class="ts">測拍當天</span>
-    <div class="msg"><span class="av">NAPA</span><span class="bb">測拍完成！你的球感處方卡出爐了</span></div>
-    <div class="msg"><span class="av">NAPA</span><div class="bb card2"><div class="h"><small>MY PRESCRIPTION</small><b>個人球感處方卡</b></div>
-      <div class="r"><b>優點</b>${t.plus}</div><div class="r"><b>待改善</b>${t.minus}</div><div class="r"><b>推薦型號</b>NAPA ${r.name}</div><div class="lk">查看完整 AI 報告 ›</div></div></div>
-    ${S.remind?`<span class="ts">${S.bought?'購拍後第 7 天':'測拍後第 3 天'}</span>
-    <div class="msg"><span class="av">NAPA</span><span class="bb">${S.bought?'新拍用得順手嗎？握把布該換囉，到店免費代纏！':'處方卡推薦的拍子還在考慮嗎？NT$199 折抵 7 天內有效，剩 4 天。'}</span></div>`:''}
+  const pts=S.bought?Math.floor(S.bought.t/100):0;
+  return `<h2>會員與回購</h2>
+  <div class="chat" aria-label="LINE 自動推播預覽（示意）">
+    <span class="ts">第 0 天</span>
+    <div class="msg"><span class="av">NAPA</span><div class="bb card2"><div class="h"><small>NAPA PRESCRIPTION</small><b>球感處方卡</b></div>
+      <div class="r"><b>優點</b>${t.plus}</div><div class="r"><b>待改善</b>${t.minus}</div><div class="r"><b>推薦型號</b>NAPA ${r.name}</div><div class="lk">附上大台中場地地圖 ›</div></div></div>
+    <span class="ts">第 7 天</span>
+    <div class="msg"><span class="av">NAPA</span><span class="bb">新拍用得順手嗎？週末來麗寶 4 面球場打一場，點這裡預約場地。</span></div>
+    <span class="ts">第 30 天</span>
+    <div class="msg"><span class="av">NAPA</span><span class="bb">該補球、換手膠囉！會員點數可抵用，到店免費代纏。</span></div>
   </div>
-  <button class="opt" role="checkbox" aria-checked="${S.remind}" id="remind"><span class="dot"></span><span class="t"><b>購後 7 天自動推播握把布更換提醒</b><small>可以隨時關閉</small></span></button>
-  <div class="card"><b>大台中推薦場地（目前收錄 ${VENUES.length} 處，正式版擴充到 30 處、每季更新）</b>
+  <div class="card"><b>會員點數 ${pts} 點 <span class="muted" style="font-weight:400">${S.bought?'':'（購拍後自動入會）'}</span></b>
+    <span class="muted">集點跨店通用：</span>
+    <div class="stores">${STORES.map(s=>`<span class="${s[1]?'soon':''}">${s[0]}</span>`).join('')}</div></div>
+  <span class="muted">再消費</span>
+  <div class="entry">
+    <button data-toast="場地預約（示意）：麗寶 4 面球場"><b>場地租金</b><small>麗寶 4 面球場</small></button>
+    <button data-toast="課程報名（示意）：新手班、親子班"><b>教學課程</b><small>新手班、親子班</small></button>
+    <button data-toast="耗材選購（示意）：球、手膠、球袋"><b>耗材</b><small>球、手膠、球袋</small></button>
+  </div>
+  <div class="card"><b>IG 打卡送一筒球<span class="p2">P2</span></b><span class="muted">上傳打卡截圖，店員用 LINE 核銷。贈品只用在打卡分享，不用在評論。</span><button class="btn ghost" data-toast="上傳截圖（示意）">上傳打卡截圖</button></div>
+  <div class="card"><b>大台中推薦場地（${VENUES.length} 處）</b>
     <div class="chips" role="group" aria-label="場地類型">${['全部','運動中心','民營球館','戶外與球敘'].map(c=>`<button class="chip" aria-pressed="${S.venue===c}" data-venue="${c}">${c}</button>`).join('')}</div>
     <div>${(S.vall?vs:vs.slice(0,4)).map(v=>`<div class="venue"><div class="vt"><b>${v.n}</b><em>${v.a.replace(/^臺中市/,'')}</em><em>${v.note}</em></div>
       <div class="vb">${v.tel?`<a class="vbtn" href="tel:${v.tel.replace(/-/g,'')}" aria-label="撥打 ${v.tel}">電話</a>`:''}${v.url?`<a class="vbtn pri" href="${v.url}" target="_blank" rel="noopener">${/line\.me|lin\.ee/.test(v.url)?'LINE':'預約'}</a>`:''}<a class="vbtn" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(v.n)}${v.p?'&query_place_id='+v.p:''}" target="_blank" rel="noopener">地圖</a></div></div>`).join('')}</div>
     ${vs.length>4?`<button class="vmore" id="vmore">${S.vall?'收合':`顯示全部 ${vs.length} 處`}</button>`:''}
-    <span class="muted" style="font-size:11px">點「預約」或「LINE」一鍵預約場地。地址電話核對自 Google 地圖與體育署 iplay（2026/11/13），出發前請先確認。</span></div>
-  <div class="card"><b>免費調整</b><span class="muted">免費代纏握把布、鉛片配重微調（鉛片不貼擊球面，符合比賽規則），約 3 分鐘。</span></div>
-  <div class="card"><b>球友媒合：攜手「學院派」打團 <span class="badge">合作提案</span></b>
-    <span class="muted">買了拍，不怕找不到人一起打：購拍顧客可直接加入打團。初階／中階／進階分組，教練控場排點，台中南屯 2 處據點。</span>
-    <div class="club"><div><b>300 <small>元／人</small></b><small>歡樂零打團・每場 2 小時</small></div><div><b>400 <small>元／人</small></b><small>教練陪打團・每場 2 小時</small></div></div>
-    <span class="muted" style="font-size:11px">打團資訊取自 2026 亞洲匹克球運動產業趨勢論壇大會手冊；合作尚待洽談。</span></div>
-  <div><span class="muted">這次流程追蹤到的數據</span>
-  <div class="funnel" style="margin-top:6px">${f.map(x=>`<div class="${x[1]?'y':''}">${x[1]?'✓ ':''}${x[0]}<small>${x[2]}</small></div>`).join('')}</div></div>
+    <span class="muted" style="font-size:11px">地址電話核對自 Google 地圖與體育署 iplay（2026/11/13），出發前請先確認。</span></div>
   <button class="btn ghost" id="restart">從頭再操作一次</button>`;
 }
 const VIEWS=[v0,v1,v2,v3,v4,v5,v6];
 
+/* ===== 遊戲成績卡 ===== */
+function vGame(){
+  const g=GAMES.find(x=>x.id===S.game),rt=TYPES[g.type],r=prodById(rt.rec[0]);
+  const list=BOARD[S.board],me=S.board==='speed'&&S.game==='speed';
+  const rows=list;
+  const myRank=me?5:null;
+  const card=S.claimed?`<div class="score">
+      <div class="top"><div class="tx"><small>NAPA AI GAME｜成績卡</small><b>${g.n}</b><span class="big">${g.v}${g.of}<span>${g.unit}</span></span></div>${qr()}</div>
+      <div class="bot"><span>${nick()}｜今日 ${hm(new Date())}</span><span>適合你的拍：<b>NAPA ${r.name}</b>（${rt.name}）</span>${offBox('憑成績卡到專賣店購買')}</div></div>
+    <button class="btn line" id="sendscore">${S.scoreSent?'已傳到 LINE 聊天室 ✓':'把成績卡傳到 LINE'}</button>
+    <div class="row"><a class="btn ghost" href="${MAPS}" target="_blank" rel="noopener">Google 地圖</a>${g.id==='speed'?'<button class="btn ghost" data-toast="慢動作回放影片（示意，P2）：一鍵分享到 IG">分享慢動作到 IG</button>':''}</div>
+    <button class="btn" id="g2quiz">做球感測驗，預約免費 AI 測拍</button>`
+    :`<div class="addf">${qr(true)}<div class="tx"><b>玩完了？掃碼領成績卡</b><span class="muted">加入 NAPA LINE 才能領取，卡上會推薦適合你的拍</span></div></div>
+    <button class="btn line" id="claim">掃碼領取成績卡</button>`;
+  return `<span class="lbl">現場 AI 遊戲</span>
+  <h2>選你剛玩的遊戲</h2>
+  <div class="games" role="radiogroup" aria-label="遊戲">${GAMES.map(x=>`<button class="opt" role="radio" aria-checked="${S.game===x.id}" data-game="${x.id}"><span class="dot"></span><span class="t"><b>${x.n}${x.kid?'<span class="badge">親子</span>':''}</b><small>${x.d}</small></span></button>`).join('')}</div>
+  ${card}
+  <div class="card"><b>排行榜</b>
+    <div class="chips" role="group" aria-label="排行榜"><button class="chip" aria-pressed="${S.board==='speed'}" data-board="speed">當日最速榜</button><button class="chip" aria-pressed="${S.board==='fame'}" data-board="fame">名人排行榜</button></div>
+    <div class="lb">${rows.map((x,i)=>`<div class="lbr ${me&&S.claimed&&i===myRank-1?'me':''}"><span class="k">${i+1}</span><span class="nm">${me&&S.claimed&&i===myRank-1?nick()+'（你）':x[0]}</span><span class="sc">${x[1]} km/h</span></div>`).join('')}</div>
+    <span class="muted" style="font-size:12px">${S.board==='speed'?(me&&S.claimed?'你目前是今日第 5 名（重砲球速爭霸戰，示意）':'重砲球速爭霸戰的今日排名；領成績卡後就能看到自己的名次'):'名人排行榜為示意'}</span></div>
+  <div class="card"><b>週末科技日｜本週時段</b><span class="muted">週五 18:30–21:00、週六與週日 10:00–18:00<br>中央球場：AI 遊戲、排行榜即時更新、免費 AI 測拍</span></div>
+  <div class="card"><b>熊造型目標板<span class="p2">P2</span></b><span class="muted">打進熊造型目標板送一筒球，店員用 LINE 核銷。</span></div>`;
+}
+
+/* ===== 體驗拍借用 ===== */
+function vBorrow(){
+  const c=courtById(S.bcourt);
+  if(S.returned)return `<span class="lbl">體驗拍借用｜${c.n}</span>
+    <h2>已歸還，謝謝！</h2>
+    <div class="chat"><span class="ts">歸還後</span><div class="msg"><span class="av">NAPA</span><span class="bb">用過好拍？來麗寶買一支自己的，店內 75 折！先做 5 題球感測驗，再預約免費 AI 測拍。</span></div></div>
+    ${offBox('體驗拍同款到麗寶現場購買')}
+    <button class="btn" id="b2quiz">預約免費 AI 測拍</button>
+    <button class="btn ghost" id="breset">再借一次</button>`;
+  if(S.borrowed){const due=new Date(S.borrowed.getTime()+2*3600e3);
+    return `<span class="lbl">體驗拍借用｜${c.n}</span>
+    <h2>借用中</h2>
+    <div class="status"><span>${c.n}（${c.code}）</span><span>借出 ${hm(S.borrowed)}，請在這個時間前歸還</span><span class="big">${hm(due)}</span></div>
+    <button class="btn ghost" id="bremind">預覽：時間到的推播提醒</button>
+    ${S.remindShown?`<div class="chat"><span class="ts">${hm(due)}</span><div class="msg"><span class="av">NAPA</span><span class="bb">體驗拍借用時間到囉，請歸還到${esc(c.n)}的 NAPA 體驗拍架。</span></div></div>`:''}
+    <button class="btn" id="breturn">我已歸還</button>`;}
+  return `<span class="lbl">合作球場｜NAPA 體驗拍</span>
+  <h2>掃拍柄 QR，登記借用</h2>
+  <span class="muted">你在哪個球場？（正式版由 QR 上的球場代碼自動帶入）</span>
+  <div class="chips" role="group" aria-label="球場">${COURTS.map(x=>`<button class="chip" aria-pressed="${S.bcourt===x.id}" data-bcourt="${x.id}">${x.n}</button>`).join('')}</div>
+  <div class="addf">${qr(true)}<div class="tx"><b>拍柄上的 QR code</b><span class="muted">${c.n}｜代碼 ${c.code}<br>目前可借 ${c.stock} 支</span></div></div>
+  <div class="note"><b>限時 2 小時</b>，到時間 LINE 會提醒你歸還。借用免費，需先加入 NAPA LINE。</div>
+  <button class="btn line" id="borrow">加好友並登記借用</button>
+  <span class="muted" style="font-size:12px">先從北區國民運動中心、朝馬匹克王開始，之後擴充更多球場。</span>`;
+}
+
+/* ===== 後台數據 ===== */
+function vAdmin(){
+  const rows=[['短影音',420,260,96,71,30],['網紅互惠影片',180,120,48,36,16],['Google 地圖',150,88,40,33,15],['合作球場體驗拍',210,140,62,50,24],['福容住客體驗券',60,30,10,8,3],['AI 遊戲成績卡',260,150,58,45,19],['店內 POP',120,95,44,40,21]];
+  const sum=rows.reduce((a,r)=>a.map((v,i)=>i?v+r[i]:v),['合計',0,0,0,0,0]);
+  const goals=[['LINE 好友',sum[1],1500],['到店體驗（人次）',1960,5200],['AI 測拍',sum[3],780],['成交',sum[5],328]];
+  return `<span class="lbl">後台｜示意數字</span>
+  <h2>導購漏斗（開幕第 2 個月）</h2>
+  <table class="tbl"><thead><tr><th>來源</th><th>加入</th><th>測驗</th><th>預約</th><th>到店</th><th>成交</th></tr></thead>
+  <tbody>${rows.map(r=>`<tr><td>${r[0]}</td>${r.slice(1).map(v=>`<td>${v}</td>`).join('')}</tr>`).join('')}
+  <tr><td><b>合計</b></td>${sum.slice(1).map(v=>`<td><b>${v}</b></td>`).join('')}</tr></tbody></table>
+  <span class="muted" style="font-size:12px">回購：已購會員 30 天內再消費 27%（場地、課程、耗材）。</span>
+  <div class="card"><b>合作球場（體驗拍）</b>
+  <table class="tbl"><thead><tr><th>球場</th><th>借用</th><th>加入</th><th>到店</th><th>成交</th></tr></thead>
+  <tbody><tr><td>北區國民運動中心 C01</td><td>148</td><td>126</td><td>31</td><td>15</td></tr><tr><td>朝馬匹克王 C02</td><td>97</td><td>84</td><td>19</td><td>9</td></tr></tbody></table></div>
+  <div class="card"><b>六個月目標對照<span class="p2">P2</span></b>
+  ${goals.map(g=>`<div class="goal"><div class="name"><span>${g[0]}</span><span>${g[1].toLocaleString('en-US')} / ${g[2].toLocaleString('en-US')}</span></div><div class="bar a"><i style="width:${Math.min(100,g[1]/g[2]*100)}%"></i></div></div>`).join('')}</div>
+  <div class="ok">第 2 個月底檢查：依來源與球場切分，成交率高的管道再放量。</div>`;
+}
+
 function bind(){
   const on=(sel,fn)=>{const el=$(sel);if(el)el.onclick=fn;};
   const all=(sel,fn)=>document.querySelectorAll(sel).forEach(b=>b.onclick=()=>fn(b));
+  all('[data-mode]',b=>setMode(b.dataset.mode));
+  all('[data-toast]',b=>toast(b.dataset.toast));
   all('[data-src]',b=>{S.src=b.dataset.src;render();});
+  all('[data-court]',b=>{S.court=b.dataset.court;render();});
   on('#addf',()=>{S.friend=true;render();setTimeout(()=>go(1),700);});
   all('[data-ans]',b=>{S.ans[Math.min(S.qi,QUIZ.length-1)]=+b.dataset.ans;render();});
   on('#qnext',()=>{S.qi++;render();});
   on('#qprev',()=>{S.qi=Math.max(0,S.qi-1);render();});
   on('#requiz',()=>{S.qi=0;S.ans=[null,null,null,null,null];S.prod=null;render();});
-  all('[data-date]',b=>{S.date=b.dataset.date;render();});
+  on('#tobook',()=>go(2));
+  all('[data-date]',b=>{S.date=b.dataset.date;S.time=null;render();});
   all('[data-time]',b=>{S.time=b.dataset.time;render();});
   on('#book',()=>{S.booking=code();S.sent=false;render();});
   on('#rebook',()=>{S.booking=null;render();});
   on('#sendbk',sendBooking);
   all('[data-aside]',b=>{if(!S.ab){S.aSide=b.dataset.aside;render();}});
   on('#abgo',()=>{if(S.running)return;S.running=true;render();setTimeout(()=>{S.running=false;S.ab++;render();},S.ab===1?500:1000);});
-  all('[data-rx]',b=>{S.rx=b.dataset.rx;render();});
   on('#sendrx',sendRx);
   on('#share',()=>{S.share=true;render();});
   on('#consent',()=>{S.consent=!S.consent;render();});
   on('#lshare',shareRx);
   all('[data-prod]',b=>{S.prod=b.dataset.prod;render();});
-  all('[data-old]',b=>{S.old=b.dataset.old;render();});
-  on('#buy',()=>{const t=total();S.bought={code:code(),lines:t.lines,t:t.t};S.declined=false;render();});
+  all('[data-old]',b=>{S.old=b.dataset.old;S.inspect=false;render();});
+  on('#inspect',()=>{S.inspect=!S.inspect;render();});
+  on('#buy',()=>{const t=total();S.bought={code:code(),lines:t.lines,t:t.t,old:S.old};S.declined=false;render();});
   on('#decline',()=>{S.declined=true;render();});
   on('#redo',()=>{S.bought=null;S.declined=false;render();});
   all('[data-venue]',b=>{S.venue=b.dataset.venue;S.vall=false;render();});
   on('#vmore',()=>{S.vall=!S.vall;render();});
-  on('#remind',()=>{S.remind=!S.remind;render();});
   on('#restart',()=>{Object.assign(S,INIT());render();window.scrollTo({top:0,behavior:'smooth'});});
+  all('[data-game]',b=>{S.game=b.dataset.game;S.scoreSent=false;render();});
+  all('[data-board]',b=>{S.board=b.dataset.board;render();});
+  on('#claim',()=>{S.claimed=true;S.friend=true;S.src='game';render();});
+  on('#sendscore',sendScore);
+  on('#g2quiz',()=>go(1));
+  all('[data-bcourt]',b=>{S.bcourt=b.dataset.bcourt;render();});
+  on('#borrow',()=>{S.borrowed=new Date();S.friend=true;S.src='court';S.court=S.bcourt;render();});
+  on('#bremind',()=>{S.remindShown=true;render();});
+  on('#breturn',()=>{S.returned=true;render();});
+  on('#breset',()=>{S.borrowed=null;S.returned=false;S.remindShown=false;render();});
+  on('#b2quiz',()=>go(quizDone()?2:1));
 }
 function render(){
   stepsBar();
-  $('#screen').innerHTML=VIEWS[S.step]();
-  const st=STEPS[S.step];
+  let st;
+  if(S.mode==='flow'){$('#screen').innerHTML=VIEWS[S.step]();st=STEPS[S.step];}
+  else{$('#screen').innerHTML=S.mode==='game'?vGame():S.mode==='borrow'?vBorrow():vAdmin();st=MODE_NOTES[S.mode];}
   $('#notes').innerHTML=`<span><b>店員：</b>${st.staff}</span><span><b>數據：</b>${st.data}</span>`;
   $('#prev').disabled=S.step===0;
   $('#next').disabled=!canNext();
@@ -577,6 +795,7 @@ function render(){
 }
 $('#prev').onclick=()=>go(S.step-1);
 $('#next').onclick=()=>go(S.step+1);
+readParams();
 render();
 initLiff();
 </script>
