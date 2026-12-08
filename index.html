@@ -13,37 +13,41 @@
   --bg:#eef2ec; --surface:#ffffff; --ink:#1b2a21; --muted:#5d6f63; --line:#d5ddd3;
   --court:#1f5a3a; --court-ink:#f3f8f1; --ball:#d8e84a; --ball-ink:#2a3300;
   --soft:#e3ece0; --grey-bar:#a9b3ab; --good:#2f7d4f; --warn:#b8641a; --info:#1f5f9e;
+  --gold:#e5c53a; --chat:#8fb0db; --cream:#fdf6e3; --cream-ink:#6b4e00;
   --f-body:'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif;
   --f-num:'Barlow Condensed','Noto Sans TC',sans-serif;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#101a14; --surface:#18251d; --ink:#e8f0e6; --muted:#9db0a2; --line:#2a3a30;
   --court:#2f7d4f; --court-ink:#f3f8f1; --ball:#d8e84a; --ball-ink:#2a3300;
-  --soft:#213228; --grey-bar:#5d6c62; --good:#6fcf97; --warn:#e8a15a; --info:#7db7ee; color-scheme:dark}}
+  --soft:#213228; --grey-bar:#5d6c62; --good:#6fcf97; --warn:#e8a15a; --info:#7db7ee;
+  --gold:#e5c53a; --chat:#2c3e57; --cream:#2e2817; --cream-ink:#f0d68a; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#101a14; --surface:#18251d; --ink:#e8f0e6; --muted:#9db0a2; --line:#2a3a30;
   --court:#2f7d4f; --court-ink:#f3f8f1; --ball:#d8e84a; --ball-ink:#2a3300;
-  --soft:#213228; --grey-bar:#5d6c62; --good:#6fcf97; --warn:#e8a15a; --info:#7db7ee; color-scheme:dark}
+  --soft:#213228; --grey-bar:#5d6c62; --good:#6fcf97; --warn:#e8a15a; --info:#7db7ee;
+  --gold:#e5c53a; --chat:#2c3e57; --cream:#2e2817; --cream-ink:#f0d68a; color-scheme:dark}
 *{box-sizing:border-box}
-body{background:var(--bg);color:var(--ink);font-family:var(--f-body);line-height:1.6;
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);line-height:1.6;
   padding-block:20px 32px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:430px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
 header{display:flex;flex-direction:column;gap:6px}
 .tag{align-self:flex-start;background:var(--ball);color:var(--ball-ink);font-size:12px;font-weight:700;letter-spacing:.08em;padding:2px 10px;border-radius:99px}
 h1{font-size:22px;line-height:1.3;margin:0;font-weight:900;text-wrap:balance}
 .sub{color:var(--muted);font-size:13px;margin:0}
-.steps{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}
-.steps button{font:inherit;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:10px;padding:7px 2px;font-size:11.5px;font-weight:500;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:1px;min-width:0;white-space:nowrap}
+.steps{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.steps button{font:inherit;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:10px;padding:7px 0;font-size:11px;font-weight:500;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:1px;min-width:0;white-space:nowrap}
 .steps button b{font-family:var(--f-num);font-size:16px;line-height:1;color:var(--muted)}
 .steps button.on{background:var(--court);color:var(--court-ink);border-color:var(--court)}
 .steps button.on b{color:var(--ball)}
 .steps button.done:not(.on){border-color:var(--good);color:var(--good)}
 .steps button.done:not(.on) b{color:var(--good)}
-.steps button:focus-visible,.btn:focus-visible,.opt:focus-visible,.chip:focus-visible{outline:3px solid var(--info);outline-offset:2px}
+.steps button:focus-visible,.btn:focus-visible,.opt:focus-visible,.chip:focus-visible,.day:focus-visible{outline:3px solid var(--info);outline-offset:2px}
 .screen{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:20px 18px;min-height:470px;display:flex;flex-direction:column;gap:14px}
 .screen h2{font-size:19px;margin:0;font-weight:900;line-height:1.3}
 .screen p{margin:0}
 .muted{color:var(--muted);font-size:13px}
+.lbl{font-size:12px;font-weight:700;color:var(--good);letter-spacing:.04em}
 .ticket{background:var(--court);color:var(--court-ink);border-radius:16px;padding:16px;position:relative;display:flex;flex-direction:column;gap:4px}
 .ticket .amt{font-family:var(--f-num);font-size:44px;font-weight:700;line-height:1;color:var(--ball)}
 .ticket .amt small{font-family:var(--f-body);font-size:13px;color:var(--court-ink);font-weight:500;margin-left:6px}
@@ -51,27 +55,32 @@ h1{font-size:22px;line-height:1.3;margin:0;font-weight:900;text-wrap:balance}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:99px;padding:5px 12px;cursor:pointer}
 .chip[aria-pressed="true"]{background:var(--soft);border-color:var(--court);font-weight:700}
-.btn{font:inherit;font-weight:700;border:0;border-radius:12px;padding:12px 16px;background:var(--court);color:var(--court-ink);cursor:pointer;font-size:15px}
+.btn{font:inherit;font-weight:700;border:0;border-radius:12px;padding:12px 16px;background:var(--court);color:var(--court-ink);cursor:pointer;font-size:15px;text-align:center;text-decoration:none}
 .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
 .btn.ball{background:var(--ball);color:var(--ball-ink)}
+.btn.line{background:#06c755;color:#fff}
 .btn[disabled]{opacity:.45;cursor:not-allowed}
 .row{display:flex;gap:10px}.row>*{flex:1;min-width:0}
 .metric{display:flex;flex-direction:column;gap:5px}
 .metric .name{display:flex;justify-content:space-between;font-size:14px;font-weight:700}
 .bar{height:12px;background:var(--soft);border-radius:6px;overflow:hidden}
 .bar i{display:block;height:100%;width:0;border-radius:6px;transition:width .9s ease}
-.bar.a i{background:var(--grey-bar)}.bar.b i{background:var(--good)}
+.bar.a i{background:var(--court)}.bar.b i{background:var(--gold)}
 .bl{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted)}
-.bl .bar{flex:1}.bl span:last-child{font-family:var(--f-num);font-size:17px;color:var(--ink);min-width:34px;text-align:right}
+.bl .bar{flex:1}.bl .v{font-family:var(--f-num);font-size:16px;color:var(--ink);min-width:62px;text-align:right}
+.legend{display:flex;gap:14px;font-size:12.5px;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
 .delta{font-family:var(--f-num);color:var(--good);font-size:17px}
 .card{border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
 .card.rx{border:2px solid var(--court);padding:0;overflow:hidden}
 .rx .head{background:var(--court);color:var(--court-ink);padding:12px 14px}
+.rx .head small{display:block;font-size:11px;letter-spacing:.12em;color:var(--ball);font-weight:700}
 .rx .head b{font-size:18px;display:block}.rx .head span{font-size:12px;opacity:.9}
 .rx .body{padding:12px 14px;display:flex;flex-direction:column;gap:12px}
-.pt{display:flex;gap:10px;align-items:flex-start;font-size:14px}
-.pt i{flex:none;width:10px;height:10px;border-radius:50%;margin-top:7px}
-.pt b{font-weight:700}
+.rx111{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.rx111 div{padding:9px 0;border-bottom:1px solid var(--line);font-size:14px;display:flex;flex-direction:column}
+.rx111 div:last-child{border:0}
+.rx111 b{font-size:12px;color:var(--good)}
 .opt{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;background:var(--surface);font:inherit;text-align:left;color:var(--ink);width:100%}
 .opt[aria-checked="true"]{border-color:var(--court);background:var(--soft)}
 .opt .dot{flex:none;width:18px;height:18px;border:2px solid var(--muted);border-radius:50%;margin-top:3px;display:grid;place-items:center}
@@ -82,39 +91,107 @@ h1{font-size:22px;line-height:1.3;margin:0;font-weight:900;text-wrap:balance}
 .opt .t{display:flex;flex-direction:column;flex:1;min-width:0}
 .opt .t small{color:var(--muted);font-size:12px}
 .opt .p{font-family:var(--f-num);font-size:19px;white-space:nowrap}
+.badge{display:inline-block;font-size:11px;font-weight:700;background:var(--ball);color:var(--ball-ink);border-radius:99px;padding:0 7px;margin-left:6px;vertical-align:1px}
 .sum{display:flex;flex-direction:column;gap:4px;font-size:14px}
-.sum div{display:flex;justify-content:space-between}
+.sum div{display:flex;justify-content:space-between;gap:10px}
 .sum .neg{color:var(--good)}
 .sum .tot{border-top:1px solid var(--line);padding-top:6px;margin-top:2px;font-weight:900;font-size:17px}
 .sum .tot span:last-child{font-family:var(--f-num);font-size:26px}
 .ok{background:var(--soft);border-radius:12px;padding:10px 12px;font-size:14px}
-.funnel{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;text-align:center;font-size:12px}
-.funnel div{border:1px solid var(--line);border-radius:10px;padding:8px 2px;color:var(--muted);font-size:11.5px;white-space:nowrap}
+.note{background:var(--cream);color:var(--cream-ink);border-radius:12px;padding:10px 12px;font-size:14px}
+.note b{font-weight:900}
+.funnel{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center}
+.funnel div{border:1px solid var(--line);border-radius:10px;padding:6px 2px;color:var(--muted);font-size:12px;line-height:1.35}
+.funnel div small{display:block;font-size:10.5px}
 .funnel div.y{border-color:var(--good);color:var(--good);font-weight:700}
 .venue{display:flex;align-items:center;gap:10px;font-size:13.5px;border-bottom:1px solid var(--line);padding:8px 0}
 .venue:last-child{border:0}.venue .vt{display:flex;flex-direction:column;flex:1;min-width:0;line-height:1.35}
 .venue .vt b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.venue em{font-style:normal;color:var(--muted);font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .vb{display:flex;gap:4px;flex:none}.vbtn{font-size:12px;font-weight:700;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:99px;padding:3px 9px}
-.vmore{font:inherit;font-size:13px;font-weight:700;border:1px dashed var(--line);background:none;color:var(--court);border-radius:10px;padding:7px;cursor:pointer}
 .vbtn.pri{background:var(--court);color:var(--court-ink);border-color:var(--court)}
+.vmore{font:inherit;font-size:13px;font-weight:700;border:1px dashed var(--line);background:none;color:var(--court);border-radius:10px;padding:7px;cursor:pointer}
 .notes{background:var(--surface);border:1px dashed var(--line);border-radius:14px;padding:10px 14px;font-size:13px;display:flex;flex-direction:column;gap:3px}
 .notes b{color:var(--court)}
-.bubble{background:var(--soft);border-radius:14px 14px 14px 4px;padding:10px 12px;font-size:14px;display:flex;flex-direction:column;gap:2px}
-.bubble small{color:var(--muted);font-size:12px}
 .share{background:var(--court);color:var(--court-ink);border-radius:16px;padding:14px;display:flex;gap:12px;align-items:center}
 .share .tx{flex:1;display:flex;flex-direction:column;gap:3px;min-width:0}
-.share b{font-size:15px}.share span{font-size:13px}.share .nums{font-family:var(--f-num);font-size:18px;color:var(--ball)}
-.qr{flex:none;width:68px;height:68px;background:#fff;border-radius:6px;display:grid;grid-template-columns:repeat(7,1fr);padding:4px;gap:1px}
-.qr i{background:#111;display:block}.qr i.w{background:#fff}
+.share b{font-size:15px}.share span{font-size:13px}.share .nums{font-family:var(--f-num);font-size:15px;color:var(--ball)}
+.qr{flex:none;width:76px;height:76px;background:#fff;border-radius:6px;padding:2px}
+.qr svg{display:block;width:100%;height:100%}
+.qr.big{width:112px;height:112px}
 .nav{display:flex;gap:10px}.nav .btn{flex:1}
 .foot{font-size:12px;color:var(--muted)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .notes b{color:var(--ball)}}
-:root[data-theme="dark"] .notes b{color:var(--ball)}
-@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
 .lbar{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:7px 10px}
 .lbar i{width:8px;height:8px;border-radius:50%;background:var(--grey-bar);flex:none}.lbar.on i{background:#06c755}
 .lbar button{margin-left:auto;font:inherit;font-size:12px;border:1px solid var(--line);background:none;color:var(--ink);border-radius:8px;padding:3px 8px;cursor:pointer}
-body{margin:0;background:var(--bg)}
+/* 影片卡（掃碼加好友） */
+.video{background:#16271d;color:#f3f8f1;border-radius:16px;overflow:hidden}
+.video .court{position:relative;height:150px;margin:12px;border:2px solid #3f8a5c;border-radius:4px}
+.video .court::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:2px solid #3f8a5c}
+.video .play{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:rgba(255,255,255,.9);display:grid;place-items:center}
+.video .play::after{content:"";border-left:15px solid #16271d;border-top:9px solid transparent;border-bottom:9px solid transparent;margin-left:4px}
+.video .cap{padding:0 14px 14px;display:flex;flex-direction:column;gap:2px}
+.video .cap small{color:var(--ball);font-weight:700;font-size:12px;letter-spacing:.04em}
+.video .cap b{font-size:17px;line-height:1.35}
+.addf{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:12px}
+.addf .tx{display:flex;flex-direction:column;gap:2px}
+.addf b{font-size:15px}
+/* 測驗進度 */
+.prog{height:8px;background:var(--soft);border-radius:4px;overflow:hidden}
+.prog i{display:block;height:100%;background:#06c755;border-radius:4px;transition:width .3s}
+.pick{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.pick .n{font-family:var(--f-num);font-size:22px;color:var(--good);width:18px;text-align:center}
+.pick .t{flex:1;display:flex;flex-direction:column;min-width:0}
+.pick .t small{color:var(--muted);font-size:12px}
+.pick .p{font-family:var(--f-num);font-size:18px}
+/* 預約日曆 */
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.cal .wd{font-size:12px;color:var(--muted)}
+.day{font:inherit;font-family:var(--f-num);font-size:17px;border:0;background:none;color:var(--ink);border-radius:50%;aspect-ratio:1;cursor:pointer;padding:0}
+.day[disabled]{color:var(--grey-bar);cursor:default}
+.day[aria-pressed="true"]{background:var(--court);color:var(--court-ink)}
+.slots{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.slots .chip{border-radius:12px;padding:8px;font-weight:700}
+.slots .chip[aria-pressed="true"]{background:var(--court);color:var(--court-ink);border-color:var(--court)}
+/* AB 換拍 */
+.ab{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center}
+.ab .side{border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;min-height:86px}
+.ab .side small{font-size:11px;color:var(--muted);letter-spacing:.06em}
+.ab .side b{font-size:16px;line-height:1.3}
+.ab .side.b{border:2px solid var(--court)}
+.ab .side.b b{color:var(--good)}
+.ab .vs{width:34px;height:34px;border-radius:50%;background:var(--ball);color:var(--ball-ink);display:grid;place-items:center;font-family:var(--f-num);font-weight:700}
+.flow{display:flex;flex-direction:column;gap:8px}
+.fs{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:9px 12px;font-size:14px}
+.fs .k{flex:none;width:24px;height:24px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-family:var(--f-num);font-size:14px;color:var(--muted)}
+.fs.done{border-color:var(--good)}.fs.done .k{background:var(--good);border-color:var(--good);color:#fff}
+.fs.now{border-color:var(--court);background:var(--soft)}
+.fs .t{flex:1;display:flex;flex-direction:column}.fs .t small{color:var(--muted);font-size:12px}
+.fs .c{font-family:var(--f-num);font-size:18px}
+.quote{border-left:4px solid var(--ball);padding:4px 10px;font-size:14px}
+.quote small{display:block;color:var(--muted);font-size:12px}
+.aihud{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.aihud div{background:#16271d;color:#f3f8f1;border-radius:10px;padding:8px;display:flex;flex-direction:column}
+.aihud small{font-size:11px;color:#9fd0ae}
+.aihud b{font-family:var(--f-num);font-size:22px;line-height:1.1;color:var(--ball)}
+/* LINE 聊天室 */
+.chat{background:var(--chat);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.chat .ts{align-self:center;font-size:11.5px;color:#fff;background:rgba(0,0,0,.18);border-radius:99px;padding:1px 10px}
+.msg{display:flex;gap:8px;align-items:flex-start}
+.msg .av{flex:none;width:32px;height:32px;border-radius:50%;background:var(--court);color:#fff;font-size:9px;font-weight:900;display:grid;place-items:center}
+.msg .bb{background:#fff;color:#1b2a21;border-radius:4px 16px 16px 16px;padding:8px 11px;font-size:13.5px;max-width:84%}
+.msg .bb.card2{padding:0;overflow:hidden;width:84%}
+.msg .bb.card2 .h{background:#1f5a3a;color:#f3f8f1;padding:8px 11px}
+.msg .bb.card2 .h small{display:block;font-size:10px;color:#d8e84a;letter-spacing:.1em;font-weight:700}
+.msg .bb.card2 .r{padding:6px 11px;border-bottom:1px solid #e3ece0;display:flex;flex-direction:column;line-height:1.4}
+.msg .bb.card2 .r b{font-size:11px;color:#2f7d4f}
+.msg .bb.card2 .lk{padding:7px 11px;text-align:center;color:#2f7d4f;font-weight:700;font-size:13px}
+.club{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.club div{border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:flex;flex-direction:column}
+.club b{font-family:var(--f-num);font-size:24px;line-height:1.1;color:var(--good)}
+.club small{font-size:12px;color:var(--muted)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .notes b{color:var(--ball)}}
+:root[data-theme="dark"] .notes b{color:var(--ball)}
+@media (prefers-reduced-motion:reduce){.bar i,.prog i{transition:none}}
 </style>
 </head>
 <body>
@@ -122,25 +199,26 @@ body{margin:0;background:var(--bg)}
 <div class="wrap">
   <header>
     <span class="tag">原型示意</span>
-    <h1>NAPA 麗寶店 測拍導購流程</h1>
-    <p class="sub">從預選預約、到店測拍到購後回流，照著顧客的六個步驟操作一遍。測拍評分、場地與優惠皆為示意，不是 NAPA 官方系統。</p>
+    <h1>NAPA 麗寶店 O2O 導購流程</h1>
+    <p class="sub">從甜區到結帳區：看影片掃碼、做球感測驗、預約測拍、AB 換拍、拿處方卡、結帳到購後服務，照著顧客的七個步驟操作一遍。測拍數據、場地與優惠皆為示意，不是 NAPA 官方系統。</p>
   </header>
   <div class="lbar" id="lbar"><i></i><span>連線 LINE 中…</span></div>
   <nav class="steps" id="steps" aria-label="步驟"></nav>
   <main class="screen" id="screen" aria-live="polite"></main>
   <section class="notes" id="notes"></section>
   <div class="nav"><button class="btn ghost" id="prev">上一步</button><button class="btn" id="next">下一步</button></div>
-  <p class="foot">拍價為 2026/11/8 麗寶店店員口述（初階約 1,800、中階約 3,750、中高階約 4,350），含稅與促銷待確認；測拍體驗 NT$199（當日購拍全額折抵）、舊拍折抵 NT$300（限量 100 份）為提案假設，須經百眾確認。</p>
+  <p class="foot">拍價依 NAPA 官網（2026/12/2 查詢）：Firstlight、Sunrise 初階 NT$2,500，ForeverGrace 中階 NT$5,000，TIMELESS A1、B1 高階 NT$9,000；門市售價與促銷以百眾為準。進階測拍 NT$199（到店付款，當日購拍全額折抵，加贈拍袋與基礎球）、非 NAPA 舊拍折抵 NT$300（簡報建議再提高）、NAPA 本店舊拍半價換新拍（限量 100 份）、學院派打團合作皆為提案假設，須經百眾確認。</p>
 </div>
 
 <script>
 /* ===== LIFF 設定：在 LINE Developers 建立 LIFF app 後，把 LIFF ID 貼在這裡 ===== */
 const LIFF_ID='2012595083-WPWNGeSj';            // 例如 '2001234567-AbCdEfGh'
-const SHOP_URL='';           // 選填：體驗券分享出去後，朋友點擊要開的網址（通常就是 LIFF 連結 https://liff.line.me/LIFF_ID）
+const SHOP_URL='';           // 選填：處方卡分享出去後，朋友點擊要開的網址（通常就是 LIFF 連結 https://liff.line.me/LIFF_ID）
 /* ============================================================================ */
 const L={ready:false,inClient:false,loggedIn:false,name:null,err:null};
 async function initLiff(){
-  if(!LIFF_ID||typeof liff==='undefined'){L.err=LIFF_ID?'LIFF SDK 載入失敗':'尚未設定 LIFF ID';lbar();return;}
+  if(typeof liff==='undefined'){L.err='一般瀏覽器預覽';lbar();return;}
+  if(!LIFF_ID){L.err='尚未設定 LIFF ID';lbar();return;}
   try{
     await liff.init({liffId:LIFF_ID});
     L.ready=true;L.inClient=liff.isInClient();L.loggedIn=liff.isLoggedIn();
@@ -164,54 +242,45 @@ function canShare(){return L.ready&&L.loggedIn&&liff.isApiAvailable('shareTarget
 function canSend(){return L.ready&&L.inClient;}
 let toastT;function toast(m){S.toast=m;render();clearTimeout(toastT);toastT=setTimeout(()=>{S.toast=null;render();},2600);}
 function shareLink(){return SHOP_URL||(LIFF_ID?`https://liff.line.me/${LIFF_ID}`:location.href);}
-function rxFlex(){
-  const d=i=>SC.b[i]-SC.a[i];
-  return {type:'flex',altText:`${L.name||'球友'}的球感處方卡｜朋友可領 NT$199 測拍體驗券`,contents:{type:'bubble',
-    header:{type:'box',layout:'vertical',backgroundColor:'#1f5a3a',contents:[
-      {type:'text',text:'個人球感處方卡',color:'#d8e84a',weight:'bold',size:'lg'},
-      {type:'text',text:`${L.name||'球友'}｜NAPA 麗寶店（示意）`,color:'#f3f8f1',size:'xs'}]},
-    body:{type:'box',layout:'vertical',spacing:'sm',contents:[
-      ...MET.map((m,i)=>({type:'box',layout:'horizontal',contents:[
-        {type:'text',text:m[0],size:'sm',color:'#5d6f63'},
-        {type:'text',text:`${SC.a[i]} → ${SC.b[i]}（+${d(i)}）`,size:'sm',align:'end',weight:'bold',color:'#1b2a21'}]})),
-      {type:'separator',margin:'md'},
-      {type:'text',text:'朋友點下方按鈕可領 NT$199 進階測拍體驗券，當日購拍全額折抵（示意）',wrap:true,size:'xs',color:'#5d6f63',margin:'md'}]},
-    footer:{type:'box',layout:'vertical',contents:[
-      {type:'button',style:'primary',color:'#1f5a3a',action:{type:'uri',label:'領體驗券、預約測拍',uri:shareLink()}}]}}};
-}
-async function shareRx(){
-  if(!canShare()){toast('預覽模式：在 LINE 裡開啟才會跳出好友清單');return;}
-  try{const r=await liff.shareTargetPicker([rxFlex()]);toast(r?'已分享給好友':'已取消分享');}
-  catch(e){toast('分享失敗：'+(e.message||e));}
-}
-async function sendBooking(){
-  const txt=`【預約測拍】${S.slot}\n預選拍：${S.picks.map(k=>PICKS.find(p=>p[0]===k)[1]).join('、')}\n到店報到後領取 NT$199 進階測拍體驗券（示意）`;
-  if(!canSend()){toast('預覽模式：在 LINE 裡開啟才會把預約傳到聊天室');return;}
-  try{await liff.sendMessages([{type:'text',text:txt}]);S.sent=true;toast('預約已傳到聊天室');}
-  catch(e){toast('傳送失敗：'+(e.message||e));}
-}
+
+/* ===== 資料 ===== */
 const STEPS=[
-  {n:'預選預約',staff:'核對預約，只讓顧客試預選的 3 支拍，縮短等待。',data:'LINE 預約表單：記錄預約人數與預約到店率。'},
-  {n:'到店領券',staff:'邀請進階測拍，說明 NT$199 可全額折抵。',data:'記錄來源（QR、LINE、Google 地圖、短影音），用於歸因。'},
-  {n:'換拍測拍',staff:'引導手感（初階較硬、中高階較彈），不貶低公用拍，兩次條件相同。',data:'記錄界內球數與打進後場球數（換算 1–5 分）、顧客自評手感與手機錄影；第二階段可接感測或影像分析。'},
-  {n:'處方卡',staff:'解讀卡片，不做健康或療效宣稱。',data:'店員評分帶入處方卡，分享版僅用暱稱並先取得同意。'},
-  {n:'促購結帳',staff:'介紹各價位與舊拍折抵，不預設一定要買。',data:'核銷優惠碼，統計成交筆數與折抵金額，並記錄是否為已決定品牌的直接購買者。'},
-  {n:'購後服務',staff:'提醒耗材與配件回購，現場代纏握把布。',data:'LINE 回購提醒與滿意度 QR 問卷。'}
+  {n:'加好友',staff:'影片 QR 與店內立牌都導到同一個 LINE 帳號，顧客不用下載 App。',data:'加入時自動標記來源（哪支影片、哪個管道）；追蹤：來源管道 × 加好友數。'},
+  {n:'測驗',staff:'顧客到店前已有 3 支候選拍，店員不用從零介紹。',data:'5 題球感測驗；追蹤：測驗完成率、各題答案分布。'},
+  {n:'預約',staff:'依預約時段準備發球機與場地；NT$199 到店付款。',data:'追蹤：預約數 × 到店率。'},
+  {n:'換拍',staff:'只說「初階板面較硬、需要較大力量；中階以上較彈、出力輕鬆」，不說哪支比較好，讓顧客自己感受。',data:'第一階段：發球機供球，店員計數換算 1–5 分並手機錄影；第二階段：AI 辨識系統實測。'},
+  {n:'處方卡',staff:'用 1-1-1 解讀：先肯定優點，再點出舊拍限制，最後對應推薦型號；不做健康或療效宣稱。',data:'處方卡推送到 LINE；分享版只用暱稱，並先取得同意。'},
+  {n:'結帳',staff:'說明 NT$199 全額折抵與舊拍方案，不預設一定要買。',data:'追蹤：成交率、折抵金額、舊拍回收份數（限量 100 份）。'},
+  {n:'購後',staff:'現場免費代纏握把布、鉛片配重微調。',data:'購後 7 天自動推播；追蹤：回購與場地地圖使用。'}
+];
+const SOURCES=[
+  {id:'yt',ch:'YouTube Shorts',ep:'盲測對決 #12',tag:'#盲測對決',title:'2,500 vs 9,000，你猜得出來嗎？'},
+  {id:'ig',ch:'Instagram Reels',ep:'新手限時挑戰 #05',tag:'#新手限時挑戰',title:'30 分鐘挑戰連打 11 球'},
+  {id:'tt',ch:'TikTok',ep:'在地高手對決 #08',tag:'#在地高手對決',title:'台中阿伯 1 打 2，你敢挑戰嗎？'},
+  {id:'st',ch:'店內立牌',ep:'麗寶專賣店',tag:'#麗寶專賣店',title:'掃碼做球感測驗，到店不用排隊挑拍'}
+];
+const QUIZ=[
+  {q:'你打匹克球多久了？',a:['還沒打過','半年內','半年到兩年','兩年以上']},
+  {q:'你現在用什麼拍子？',a:['沒有，都用公用拍','朋友的或入門拍','自己的中階拍以上','有好幾支，想再升級']},
+  {q:'打球時，你最常遇到哪種狀況？',a:['抽球很用力，球還是不夠快','網前小球常常太高被殺','打久了手腕、手肘會痠','還沒遇過，我是新手']},
+  {q:'你比較喜歡哪種打法？',a:['穩穩回球、少失誤','網前小球、控制落點','底線抽球、打得又快又重','還不知道，想先玩玩看']},
+  {q:'買拍預算大概多少？',a:['NT$3,000 以內','NT$3,000–6,000','NT$6,000 以上','先試打再決定']}
 ];
 const PRODUCTS=[
-  {id:'e',name:'初階拍',sub:'較硬，需要的力量較大',price:1800},
-  {id:'m',name:'中階拍',sub:'價位與手感的折衷',price:3750},
-  {id:'h',name:'中高階拍',sub:'較彈，店員表示最多人選',price:4350}
+  {id:'f',name:'Firstlight 初階拍',sub:'初階｜黑色款，入門好上手',price:2500,tier:'初階'},
+  {id:'s',name:'Sunrise 初階拍',sub:'初階｜黑色款，入門好上手',price:2500,tier:'初階'},
+  {id:'g',name:'ForeverGrace 中階拍',sub:'中階｜黃色款，價位與手感的折衷',price:5000,tier:'中階'},
+  {id:'a',name:'TIMELESS A1 高階拍',sub:'高階｜黑色款，給想再升級的球友',price:9000,tier:'高階'},
+  {id:'b',name:'TIMELESS B1 高階拍',sub:'高階｜白色款，給想再升級的球友',price:9000,tier:'高階'}
 ];
-const S={rx:'staff',toast:null,sent:false,step:0,slot:null,picks:['a','b','c'],share:false,consent:false,source:null,coupon:null,tested:{a:false,b:false},running:null,prod:'h',old:false,bought:null,venue:'全部',remind:true,declined:false,own:false};
-const $=s=>document.querySelector(s);
-const fmt=n=>'NT$'+n.toLocaleString('en-US');
-const SC={a:[2,3,2],b:[4,4,4]};
-const nameA=()=>S.own?'我的拍子':'初階';
-
-const PICKS=[['a','示意拍 A','偏彈、好上手'],['b','示意拍 B','偏硬、控球型'],['c','示意拍 C','輕量、網前反應快']];
-const SLOTS=['週六 10:00','週六 14:00','週日 10:00','週日 14:00'];
-const MET=[['手感（自評，越高越彈）','分'],['控球','分'],['出力輕鬆度','分']];
+const TYPES={
+  power:{name:'力量進攻型',why:'你想把球打得更快，換一支較彈的拍，出力會輕鬆很多。',rec:['a','b','g'],plus:'出手力量足夠',minus:'板面偏硬，用力也打不快'},
+  control:{name:'穩定控球型',why:'你重視落點與失誤率，手感較彈的中階以上拍能把小球壓低。',rec:['g','a','f'],plus:'揮拍節奏穩定，控球不錯',minus:'過網偏高，小球容易被攻擊'},
+  comfort:{name:'輕量舒適型',why:'你在意手腕與手肘負擔，選輕一點、較彈的拍更省力。',rec:['g','s','f'],plus:'動作放鬆，持久力好',minus:'板面偏硬，手臂吸收較多震動'},
+  newbie:{name:'新手入門型',why:'先選好上手、價格友善的拍，打習慣再升級。',rec:['f','s','g'],plus:'學得快，動作沒有壞習慣',minus:'還在找擊球甜區，回球不穩'}
+};
+const AI=[['發球速度','km/h',32.5,36.4],['過網高度','cm',34,21],['界內球數','/10',6,8],['落點集中度','分',2,4]];
+const MAN=[['界內球數','/10',6,8],['打進後場球數','/10',3,6],['手感自評（越高越彈）','分',2,4]];
 const VENUES=[
   {t:'運動中心',n:'臺中市北區國民運動中心',p:'ChIJi1BkR2Q9aTQR3cRtvtaXLU0',a:'臺中市北區崇德路一段55號',tel:'04-22356555',url:'',note:'室內｜每面每小時尖峰 NT$350、離峰 NT$280；只收電話或現場預約'},
   {t:'運動中心',n:'臺中市大里國民暨兒童運動中心',p:'ChIJxzQDPV09aTQRrGbhm5VsCYs',a:'臺中市大里區國光路一段258號',tel:'04-24823900',url:'',note:'室內｜平日離峰每面 NT$280；電話或現場登記'},
@@ -226,159 +295,273 @@ const VENUES=[
   {t:'戶外與球敘',n:'大里康橋匹克球場（二二八公園旁）',p:'ChIJS3tSRAA9aTQRTeEwMbs2_Ng',a:'臺中市大里區興大南街43號',tel:'0931909838',url:'',note:'戶外｜早場每次 NT$50、晚場 NT$100'},
   {t:'戶外與球敘',n:'臺中市國際網球中心 匹克球球敘',p:'ChIJs31fLBIYaTQRfmNxQ4nvKyM',a:'臺中市北屯區祥順二路224號',tel:'',url:'https://line.me/ti/g/y2HUGPU7Qa',note:'戶外｜週三、五 19:00–21:00，每次 NT$130；LINE 群報名'}
 ];
+const TIMES=['10:00','14:00','16:00','19:00'];
+const WD='日一二三四五六';
 
+/* ===== 狀態 ===== */
+const INIT=()=>({step:0,toast:null,src:'yt',friend:false,qi:0,ans:[null,null,null,null,null],date:null,time:null,booking:null,sent:false,
+  aSide:'own',ab:0,running:false,rx:'man',rxSent:false,share:false,consent:false,prod:null,old:'none',bought:null,declined:false,venue:'全部',vall:false,remind:true});
+const S=INIT();
+const $=s=>document.querySelector(s);
+const fmt=n=>'NT$'+n.toLocaleString('en-US');
+const prodById=id=>PRODUCTS.find(p=>p.id===id);
+const srcObj=()=>SOURCES.find(s=>s.id===S.src);
+function code(){return 'NP-'+Math.floor(1000+Math.random()*9000);}
+function quizDone(){return S.ans.every(a=>a!==null);}
+function typeKey(){
+  const [q1,,q3,q4]=S.ans;
+  if(q3===3||q1===0)return 'newbie';
+  if(q3===2)return 'comfort';
+  if(q3===0||q4===2)return 'power';
+  return 'control';
+}
+function recs(){
+  const t=TYPES[typeKey()];let r=[...t.rec];
+  const lo=k=>prodById(k).tier==='初階';
+  if(S.ans[4]===0)r=['f','s',r.find(k=>!lo(k))||'g'];
+  else if(S.ans[4]===1)r=['g',...r.filter(k=>k!=='g')].slice(0,3);
+  else if(S.ans[4]===2&&lo(r[0]))r=['g','a','f'];
+  return r;
+}
+const aName=()=>S.aSide==='own'?'你的拍子':'店內初階拍';
+function days(){
+  const out=[];const t=new Date();t.setHours(0,0,0,0);
+  for(let i=1;i<=14;i++){const d=new Date(t);d.setDate(t.getDate()+i);out.push(d);}
+  return out;
+}
+const dkey=d=>`${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`;
+const dlabel=d=>`${d.getMonth()+1}/${d.getDate()}（${WD[d.getDay()]}）`;
+function slotText(){if(!S.date||!S.time)return '';const d=days().find(x=>dkey(x)===S.date);return d?`${dlabel(d)} ${S.time}`:'';}
+
+/* ===== LINE 動作 ===== */
+function rxFlex(forShare){
+  const t=TYPES[typeKey()],r=prodById(recs()[0]);
+  const rows=[['優點',t.plus],['待改善',t.minus],['推薦型號','NAPA '+r.name]];
+  return {type:'flex',altText:`${L.name||'球友'}的個人球感處方卡`,contents:{type:'bubble',
+    header:{type:'box',layout:'vertical',backgroundColor:'#1f5a3a',contents:[
+      {type:'text',text:'MY PRESCRIPTION',color:'#d8e84a',weight:'bold',size:'xxs'},
+      {type:'text',text:'個人球感處方卡',color:'#f3f8f1',weight:'bold',size:'lg'},
+      {type:'text',text:`${L.name||'球友'}｜${t.name}｜NAPA 麗寶店（示意）`,color:'#f3f8f1',size:'xs'}]},
+    body:{type:'box',layout:'vertical',spacing:'md',contents:[
+      ...rows.map(x=>({type:'box',layout:'vertical',contents:[
+        {type:'text',text:x[0],size:'xs',color:'#2f7d4f',weight:'bold'},
+        {type:'text',text:x[1],size:'sm',wrap:true,color:'#1b2a21'}]})),
+      ...(forShare?[{type:'text',text:'朋友點下方按鈕，也能做球感測驗、預約 NT$199 進階測拍（當日購拍全額折抵，示意）',wrap:true,size:'xs',color:'#5d6f63'}]:[])]},
+    footer:{type:'box',layout:'vertical',contents:[
+      {type:'button',style:'primary',color:'#1f5a3a',action:{type:'uri',label:forShare?'我也要測球感':'查看完整報告',uri:shareLink()}}]}}};
+}
+async function sendRx(){
+  if(!canSend()){S.rxSent=true;toast('預覽模式：在 LINE 裡開啟才會把處方卡傳到聊天室');return;}
+  try{await liff.sendMessages([rxFlex(false)]);S.rxSent=true;toast('處方卡已傳到 LINE 聊天室');}
+  catch(e){toast('傳送失敗：'+(e.message||e));}
+}
+async function shareRx(){
+  if(!canShare()){toast('預覽模式：在 LINE 裡開啟才會跳出好友清單');return;}
+  try{const r=await liff.shareTargetPicker([rxFlex(true)]);toast(r?'已分享給好友':'已取消分享');}
+  catch(e){toast('分享失敗：'+(e.message||e));}
+}
+async function sendBooking(){
+  const txt=`【預約進階測拍】${slotText()}\n預約代碼：${S.booking}\n推薦試打：${recs().map(k=>prodById(k).name).join('、')}\nNT$199 到店付款，當日購拍全額折抵（示意）`;
+  if(!canSend()){S.sent=true;toast('預覽模式：在 LINE 裡開啟才會把預約傳到聊天室');return;}
+  try{await liff.sendMessages([{type:'text',text:txt}]);S.sent=true;toast('預約已傳到聊天室');}
+  catch(e){toast('傳送失敗：'+(e.message||e));}
+}
+
+/* ===== 步驟控制 ===== */
+function maxStep(){return !S.friend?0:!quizDone()?1:!S.booking?2:S.ab<3?3:6;}
+function isDone(i){return [S.friend,quizDone(),!!S.booking,S.ab>=3,S.ab>=3&&S.step>4,!!S.bought||S.declined,false][i];}
+function canNext(){return S.step<6&&S.step<maxStep();}
+function go(i){if(i<0||i>maxStep())return;S.step=i;render();window.scrollTo({top:0,behavior:'smooth'});}
 function stepsBar(){
-  $('#steps').innerHTML=STEPS.map((s,i)=>{
-    const done=isDone(i);
-    return `<button class="${i===S.step?'on':''} ${done?'done':''}" data-i="${i}" aria-current="${i===S.step}"><b>${i+1}</b>${s.n}</button>`;
-  }).join('');
+  $('#steps').innerHTML=STEPS.map((s,i)=>`<button class="${i===S.step?'on':''} ${isDone(i)?'done':''}" data-i="${i}" aria-current="${i===S.step}" ${i>maxStep()?'aria-disabled="true"':''}><b>${i+1}</b>${s.n}</button>`).join('');
   document.querySelectorAll('#steps button').forEach(b=>b.onclick=()=>go(+b.dataset.i));
 }
-function isDone(i){return [!!S.slot,!!S.coupon,S.tested.a&&S.tested.b,S.tested.a&&S.tested.b&&S.step>3,!!S.bought||S.declined,false][i];}
-function maxStep(){return !S.slot?0:!S.coupon?1:!(S.tested.a&&S.tested.b)?2:5;}
-function canNext(){return S.step<5&&S.step<maxStep();}
-function go(i){
-  if(i<0||i>maxStep())return;
-  S.step=i;render();window.scrollTo({top:0,behavior:'smooth'});
-}
-function code(){return 'NP-'+Math.floor(1000+Math.random()*9000);}
+const QRSVG='<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 33 33" shape-rendering="crispEdges"><rect x="-2" y="-2" width="33" height="33" fill="#fff"/><path d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM10 0h1v1h-1zM12 0h1v1h-1zM15 0h1v1h-1zM16 0h1v1h-1zM19 0h1v1h-1zM22 0h1v1h-1zM23 0h1v1h-1zM24 0h1v1h-1zM25 0h1v1h-1zM26 0h1v1h-1zM27 0h1v1h-1zM28 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM10 1h1v1h-1zM13 1h1v1h-1zM14 1h1v1h-1zM15 1h1v1h-1zM18 1h1v1h-1zM22 1h1v1h-1zM28 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM12 2h1v1h-1zM14 2h1v1h-1zM16 2h1v1h-1zM18 2h1v1h-1zM19 2h1v1h-1zM22 2h1v1h-1zM24 2h1v1h-1zM25 2h1v1h-1zM26 2h1v1h-1zM28 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM8 3h1v1h-1zM9 3h1v1h-1zM10 3h1v1h-1zM12 3h1v1h-1zM13 3h1v1h-1zM14 3h1v1h-1zM17 3h1v1h-1zM18 3h1v1h-1zM20 3h1v1h-1zM22 3h1v1h-1zM24 3h1v1h-1zM25 3h1v1h-1zM26 3h1v1h-1zM28 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM9 4h1v1h-1zM15 4h1v1h-1zM16 4h1v1h-1zM19 4h1v1h-1zM22 4h1v1h-1zM24 4h1v1h-1zM25 4h1v1h-1zM26 4h1v1h-1zM28 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM9 5h1v1h-1zM11 5h1v1h-1zM12 5h1v1h-1zM14 5h1v1h-1zM15 5h1v1h-1zM16 5h1v1h-1zM18 5h1v1h-1zM20 5h1v1h-1zM22 5h1v1h-1zM28 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM23 6h1v1h-1zM24 6h1v1h-1zM25 6h1v1h-1zM26 6h1v1h-1zM27 6h1v1h-1zM28 6h1v1h-1zM9 7h1v1h-1zM10 7h1v1h-1zM11 7h1v1h-1zM14 7h1v1h-1zM16 7h1v1h-1zM19 7h1v1h-1zM20 7h1v1h-1zM0 8h1v1h-1zM1 8h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM9 8h1v1h-1zM11 8h1v1h-1zM14 8h1v1h-1zM15 8h1v1h-1zM16 8h1v1h-1zM17 8h1v1h-1zM18 8h1v1h-1zM19 8h1v1h-1zM21 8h1v1h-1zM23 8h1v1h-1zM25 8h1v1h-1zM27 8h1v1h-1zM1 9h1v1h-1zM5 9h1v1h-1zM10 9h1v1h-1zM12 9h1v1h-1zM14 9h1v1h-1zM15 9h1v1h-1zM16 9h1v1h-1zM19 9h1v1h-1zM21 9h1v1h-1zM22 9h1v1h-1zM24 9h1v1h-1zM28 9h1v1h-1zM0 10h1v1h-1zM2 10h1v1h-1zM6 10h1v1h-1zM8 10h1v1h-1zM10 10h1v1h-1zM13 10h1v1h-1zM15 10h1v1h-1zM17 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM1 11h1v1h-1zM2 11h1v1h-1zM5 11h1v1h-1zM8 11h1v1h-1zM12 11h1v1h-1zM14 11h1v1h-1zM15 11h1v1h-1zM18 11h1v1h-1zM20 11h1v1h-1zM21 11h1v1h-1zM22 11h1v1h-1zM23 11h1v1h-1zM24 11h1v1h-1zM25 11h1v1h-1zM27 11h1v1h-1zM0 12h1v1h-1zM2 12h1v1h-1zM3 12h1v1h-1zM5 12h1v1h-1zM6 12h1v1h-1zM8 12h1v1h-1zM9 12h1v1h-1zM10 12h1v1h-1zM12 12h1v1h-1zM13 12h1v1h-1zM14 12h1v1h-1zM15 12h1v1h-1zM16 12h1v1h-1zM17 12h1v1h-1zM18 12h1v1h-1zM25 12h1v1h-1zM26 12h1v1h-1zM1 13h1v1h-1zM8 13h1v1h-1zM9 13h1v1h-1zM13 13h1v1h-1zM15 13h1v1h-1zM16 13h1v1h-1zM19 13h1v1h-1zM20 13h1v1h-1zM21 13h1v1h-1zM22 13h1v1h-1zM23 13h1v1h-1zM24 13h1v1h-1zM28 13h1v1h-1zM0 14h1v1h-1zM2 14h1v1h-1zM3 14h1v1h-1zM4 14h1v1h-1zM5 14h1v1h-1zM6 14h1v1h-1zM7 14h1v1h-1zM8 14h1v1h-1zM9 14h1v1h-1zM10 14h1v1h-1zM11 14h1v1h-1zM12 14h1v1h-1zM13 14h1v1h-1zM15 14h1v1h-1zM16 14h1v1h-1zM20 14h1v1h-1zM22 14h1v1h-1zM25 14h1v1h-1zM26 14h1v1h-1zM2 15h1v1h-1zM3 15h1v1h-1zM4 15h1v1h-1zM7 15h1v1h-1zM9 15h1v1h-1zM10 15h1v1h-1zM11 15h1v1h-1zM16 15h1v1h-1zM20 15h1v1h-1zM21 15h1v1h-1zM23 15h1v1h-1zM24 15h1v1h-1zM27 15h1v1h-1zM0 16h1v1h-1zM1 16h1v1h-1zM2 16h1v1h-1zM4 16h1v1h-1zM5 16h1v1h-1zM6 16h1v1h-1zM7 16h1v1h-1zM10 16h1v1h-1zM11 16h1v1h-1zM15 16h1v1h-1zM16 16h1v1h-1zM17 16h1v1h-1zM18 16h1v1h-1zM19 16h1v1h-1zM25 16h1v1h-1zM26 16h1v1h-1zM0 17h1v1h-1zM3 17h1v1h-1zM5 17h1v1h-1zM7 17h1v1h-1zM9 17h1v1h-1zM12 17h1v1h-1zM13 17h1v1h-1zM15 17h1v1h-1zM16 17h1v1h-1zM17 17h1v1h-1zM19 17h1v1h-1zM20 17h1v1h-1zM21 17h1v1h-1zM22 17h1v1h-1zM23 17h1v1h-1zM24 17h1v1h-1zM26 17h1v1h-1zM28 17h1v1h-1zM0 18h1v1h-1zM5 18h1v1h-1zM6 18h1v1h-1zM9 18h1v1h-1zM10 18h1v1h-1zM13 18h1v1h-1zM14 18h1v1h-1zM15 18h1v1h-1zM16 18h1v1h-1zM18 18h1v1h-1zM21 18h1v1h-1zM22 18h1v1h-1zM23 18h1v1h-1zM24 18h1v1h-1zM26 18h1v1h-1zM0 19h1v1h-1zM2 19h1v1h-1zM4 19h1v1h-1zM7 19h1v1h-1zM8 19h1v1h-1zM9 19h1v1h-1zM12 19h1v1h-1zM13 19h1v1h-1zM15 19h1v1h-1zM16 19h1v1h-1zM19 19h1v1h-1zM20 19h1v1h-1zM27 19h1v1h-1zM0 20h1v1h-1zM1 20h1v1h-1zM2 20h1v1h-1zM4 20h1v1h-1zM6 20h1v1h-1zM7 20h1v1h-1zM9 20h1v1h-1zM10 20h1v1h-1zM12 20h1v1h-1zM14 20h1v1h-1zM17 20h1v1h-1zM18 20h1v1h-1zM19 20h1v1h-1zM20 20h1v1h-1zM21 20h1v1h-1zM22 20h1v1h-1zM23 20h1v1h-1zM24 20h1v1h-1zM26 20h1v1h-1zM27 20h1v1h-1zM28 20h1v1h-1zM8 21h1v1h-1zM20 21h1v1h-1zM24 21h1v1h-1zM25 21h1v1h-1zM26 21h1v1h-1zM27 21h1v1h-1zM28 21h1v1h-1zM0 22h1v1h-1zM1 22h1v1h-1zM2 22h1v1h-1zM3 22h1v1h-1zM4 22h1v1h-1zM5 22h1v1h-1zM6 22h1v1h-1zM8 22h1v1h-1zM10 22h1v1h-1zM11 22h1v1h-1zM12 22h1v1h-1zM15 22h1v1h-1zM16 22h1v1h-1zM19 22h1v1h-1zM20 22h1v1h-1zM22 22h1v1h-1zM24 22h1v1h-1zM25 22h1v1h-1zM26 22h1v1h-1zM0 23h1v1h-1zM6 23h1v1h-1zM10 23h1v1h-1zM11 23h1v1h-1zM14 23h1v1h-1zM20 23h1v1h-1zM24 23h1v1h-1zM27 23h1v1h-1zM0 24h1v1h-1zM2 24h1v1h-1zM3 24h1v1h-1zM4 24h1v1h-1zM6 24h1v1h-1zM8 24h1v1h-1zM11 24h1v1h-1zM15 24h1v1h-1zM16 24h1v1h-1zM17 24h1v1h-1zM18 24h1v1h-1zM20 24h1v1h-1zM21 24h1v1h-1zM22 24h1v1h-1zM23 24h1v1h-1zM24 24h1v1h-1zM26 24h1v1h-1zM27 24h1v1h-1zM28 24h1v1h-1zM0 25h1v1h-1zM2 25h1v1h-1zM3 25h1v1h-1zM4 25h1v1h-1zM6 25h1v1h-1zM8 25h1v1h-1zM9 25h1v1h-1zM12 25h1v1h-1zM13 25h1v1h-1zM14 25h1v1h-1zM19 25h1v1h-1zM25 25h1v1h-1zM26 25h1v1h-1zM27 25h1v1h-1zM28 25h1v1h-1zM0 26h1v1h-1zM2 26h1v1h-1zM3 26h1v1h-1zM4 26h1v1h-1zM6 26h1v1h-1zM8 26h1v1h-1zM13 26h1v1h-1zM14 26h1v1h-1zM15 26h1v1h-1zM18 26h1v1h-1zM19 26h1v1h-1zM21 26h1v1h-1zM22 26h1v1h-1zM23 26h1v1h-1zM24 26h1v1h-1zM25 26h1v1h-1zM26 26h1v1h-1zM27 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM8 27h1v1h-1zM12 27h1v1h-1zM13 27h1v1h-1zM15 27h1v1h-1zM18 27h1v1h-1zM20 27h1v1h-1zM22 27h1v1h-1zM24 27h1v1h-1zM25 27h1v1h-1zM27 27h1v1h-1zM0 28h1v1h-1zM1 28h1v1h-1zM2 28h1v1h-1zM3 28h1v1h-1zM4 28h1v1h-1zM5 28h1v1h-1zM6 28h1v1h-1zM8 28h1v1h-1zM9 28h1v1h-1zM12 28h1v1h-1zM14 28h1v1h-1zM16 28h1v1h-1zM17 28h1v1h-1zM18 28h1v1h-1zM19 28h1v1h-1zM21 28h1v1h-1zM22 28h1v1h-1zM23 28h1v1h-1zM26 28h1v1h-1z" fill="#111"/></svg>';
+function qr(big){return `<div class="qr${big?' big':''}" role="img" aria-label="QR code：在 LINE 開啟本 app">${QRSVG}</div>`;}
 
-function vPre(){
-  const n=S.picks.length;
-  return `<span class="muted">${L.name?nick()+'，這是你的':''}LINE 球感小測驗結果（示意）</span>
-  <h2>你是「穩定控球型」</h2>
-  <p class="muted">依 5 題答案推薦 3 支拍。勾選想試的拍，到店只試這幾支，不用排隊挑。</p>
-  <div style="display:flex;flex-direction:column;gap:8px">${PICKS.map(p=>`<button class="opt" role="checkbox" aria-checked="${S.picks.includes(p[0])}" data-pick="${p[0]}"><span class="dot"></span><span class="t"><b>${p[1]}</b><small>${p[2]}</small></span></button>`).join('')}</div>
-  <span class="muted">選擇到店時段</span>
-  <div class="chips" role="group" aria-label="時段">${SLOTS.map(t=>`<button class="chip" aria-pressed="${S.slot===t}" data-slot="${t}">${t}</button>`).join('')}</div>
-  ${S.slot?`<div class="ok">已預約 ${S.slot}，預選 ${n} 支拍。到店報到後領取 NT$199 進階測拍體驗券。（示意）</div>
-    <button class="btn ghost" id="sendbk">${S.sent?'已傳到 LINE 聊天室 ✓':'把預約傳到 LINE 聊天室'}</button>`:`<p class="muted">${n?'再選一個時段就能預約。':'至少勾選 1 支拍。'}</p>`}`;
-}
+/* ===== 畫面 ===== */
 function v0(){
-  const src=['YouTube Shorts','Instagram Reels','Google 地圖','現場 QR','朋友推薦'];
-  return `<span class="muted">你是從哪裡知道這間店的？</span>
-  <div class="chips" role="group" aria-label="來源">${src.map(s=>`<button class="chip" aria-pressed="${S.source===s}" data-src="${s}">${s}</button>`).join('')}</div>
-  <span class="muted">你是哪一種？</span>
-  <div class="chips" role="group" aria-label="身分"><button class="chip" aria-pressed="${!S.own}" data-own="0">第一次體驗</button><button class="chip" aria-pressed="${S.own}" data-own="1">我有拍子，帶拍換試</button></div>
-  ${S.own?'<p class="muted">帶自己的拍子到店，免費換試 NAPA 拍，和你現在用的比一比。</p>':''}
-  <h2>${S.own?'帶拍換試券':'進階測拍體驗券'}</h2>
-  <div class="ticket">
-    <span>${S.own?'用你自己的拍子和 NAPA 中高階拍各測一次，免費換試，拿到個人處方卡':'用初階公用拍和中高階拍各測一次，拿到你的個人處方卡'}</span>
-    <div class="amt">199<small>當日購拍全額折抵</small></div>
-    ${S.coupon?`<div class="code">${S.coupon}</div>`:''}
-  </div>
-  ${S.coupon?`<div class="ok">已領取。把這組代碼給店員，結帳時會自動折抵 NT$199。（示意代碼）</div>`
-    :`<button class="btn ball" id="claim" ${S.source?'':'disabled'}>${S.source?'領取體驗券':'先選擇來源，再領取'}</button>
-      <p class="muted">基礎體驗（約 3 分鐘試打，視現場店員餵球或設備）免費，不需要領券。</p>`}`;
+  const s=srcObj();
+  return `<span class="muted">模擬顧客從哪裡掃碼進來</span>
+  <div class="chips" role="group" aria-label="來源">${SOURCES.map(x=>`<button class="chip" aria-pressed="${S.src===x.id}" data-src="${x.id}">${x.ch}</button>`).join('')}</div>
+  <div class="video"><div class="court"><span class="play" aria-hidden="true"></span></div>
+    <div class="cap"><small>${s.tag}　NAPA PICKLEBALL</small><b>${s.title}</b></div></div>
+  <div class="addf">${qr(true)}<div class="tx"><b>掃碼加入 NAPA LINE</b><span class="muted">免費做球感測驗<br>3 分鐘找到適合你的拍</span><span class="muted" style="font-size:11px">原型版：用手機掃描會直接在 LINE 開啟這個 app</span></div></div>
+  ${S.friend?`<div class="ok">✓ 已加入好友，自動標記來源：${s.ch}｜${s.ep}</div>`
+    :`<button class="btn line" id="addf">加入好友並開始測驗</button>`}`;
 }
 function v1(){
-  const bar=(k,v,cls)=>`<div class="bl"><span style="width:50px">${k==='a'?nameA():'中高階'}</span><div class="bar ${cls}"><i style="width:${v*20}%"></i></div><span>${v||''}</span></div>`;
-  const run=S.running;
-  const done=S.tested.a&&S.tested.b;
-  return `<h2>${S.own?'你的拍子和中高階拍各測一次':'初階公用拍和中高階拍各測一次'}</h2>
-  <p class="muted">兩次的試打條件相同（店員餵球或設備），店員計數換算 1–5 分，手感由你自評。</p>
-  <div class="row">
-    <button class="btn ${S.tested.a?'ghost':''}" id="t-a" ${run||S.tested.a?'disabled':''}>${run==='a'?'測拍中…':S.tested.a?nameA()+' ✓':(S.own?'① 我的拍子':'① 初階公用拍')}</button>
-    <button class="btn ${S.tested.b?'ghost':''}" id="t-b" ${run||S.tested.b||!S.tested.a?'disabled':''}>${run==='b'?'測拍中…':S.tested.b?'中高階 ✓':'② 中高階拍'}</button>
-  </div>
-  ${MET.map((m,i)=>`<div class="metric"><div class="name"><span>${m[0]}（${m[1]}）</span>${done?`<span class="delta">+${SC.b[i]-SC.a[i]}</span>`:''}</div>
-    ${bar('a',S.tested.a?SC.a[i]:0,'a')}${bar('b',S.tested.b?SC.b[i]:0,'b')}</div>`).join('')}
-  ${done?'<div class="ok">兩次測拍完成，下一步看你的處方卡。</div>':''}`;
+  if(quizDone()&&S.qi>=QUIZ.length){
+    const t=TYPES[typeKey()],r=recs();
+    return `<span class="lbl">NAPA 球感測驗結果</span>
+    <h2>${L.name?nick()+'，':''}你是「${t.name}」</h2>
+    <p class="muted">${t.why}</p>
+    <span class="muted">系統推薦 3 支調性合適的 NAPA 拍（型號為示意）</span>
+    <div style="display:flex;flex-direction:column;gap:8px">${r.map((k,i)=>{const p=prodById(k);return `<div class="pick"><span class="n">${i+1}</span><span class="t"><b>${p.name}${i===0?'<span class="badge">最適合</span>':''}</b><small>${p.sub}</small></span><span class="p">${fmt(p.price)}</span></div>`;}).join('')}</div>
+    <div class="ok">到店時店員會先備好這 3 支，不用排隊挑拍。下一步預約進階測拍。</div>
+    <button class="btn ghost" id="requiz">重新作答</button>`;
+  }
+  const i=Math.min(S.qi,QUIZ.length-1),q=QUIZ[i];
+  return `<span class="lbl">NAPA 球感測驗</span>
+  <div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="5" aria-valuenow="${i+1}"><i style="width:${(i+1)/QUIZ.length*100}%"></i></div>
+  <span class="muted">第 ${i+1} 題，共 ${QUIZ.length} 題</span>
+  <h2>${q.q}</h2>
+  <div role="radiogroup" aria-label="${q.q}" style="display:flex;flex-direction:column;gap:8px">${q.a.map((a,j)=>`<button class="opt" role="radio" aria-checked="${S.ans[i]===j}" data-ans="${j}"><span class="dot"></span><span class="t">${a}</span></button>`).join('')}</div>
+  <div class="row">${i>0?'<button class="btn ghost" id="qprev">上一題</button>':''}<button class="btn line" id="qnext" ${S.ans[i]===null?'disabled':''}>${i===QUIZ.length-1?'看結果':'下一題'}</button></div>`;
 }
-function qr(){const c=[];for(let i=0;i<49;i++){const x=i%7,y=Math.floor(i/7);const f=(x<3&&y<3)||(x>3&&y<3)||(x<3&&y>3);c.push(`<i class="${(f||((x*3+y*5+x*y)%3===0))?'':'w'}"></i>`);}return `<div class="qr" aria-label="示意 QR">${c.join('')}</div>`;}
 function v2(){
-  const d=i=>SC.b[i]-SC.a[i];
-  const sharePart=S.share?`<button class="opt" role="checkbox" aria-checked="${S.consent}" id="consent"><span class="dot"></span><span class="t"><b>我同意用暱稱分享</b><small>不會顯示姓名，可隨時取消</small></span></button>
-    ${S.consent?`<div class="share"><div class="tx"><b>${nick()}的處方卡</b><span class="nums" style="font-size:13px">手感偏彈 +${d(0)}｜控球 +${d(1)}｜輕鬆度 +${d(2)}</span><span>朋友掃碼可領 NT$199 體驗券</span></div>${qr()}</div>
+  const ds=days(),first=ds[0].getDay();
+  const cells=[...Array(first).fill(''),...ds.map(d=>`<button class="day" aria-pressed="${S.date===dkey(d)}" data-date="${dkey(d)}" aria-label="${dlabel(d)}">${d.getDate()}</button>`)];
+  const m=ds[0].getMonth()+1,m2=ds[ds.length-1].getMonth()+1;
+  if(S.booking)return `<span class="lbl">預約進階測拍</span><h2>預約完成</h2>
+    <div class="ticket"><span>${slotText()}｜NAPA 麗寶專賣店</span><div class="amt">199<small>到店付款・當日購拍全額折抵</small></div><div class="code">${S.booking}</div></div>
+    <div class="ok">店員會先備好推薦的 3 支拍：${recs().map(k=>prodById(k).name).join('、')}。</div>
+    <button class="btn ghost" id="sendbk">${S.sent?'已傳到 LINE 聊天室 ✓':'把預約傳到 LINE 聊天室'}</button>
+    <button class="btn ghost" id="rebook">改約其他時段</button>`;
+  return `<span class="lbl">預約進階測拍</span>
+  <h2>${ds[0].getFullYear()} 年 ${m}${m2!==m?'–'+m2:''} 月｜選日期</h2>
+  <div class="cal">${[...WD].map(w=>`<span class="wd">${w}</span>`).join('')}${cells.map(c=>c?c:'<span></span>').join('')}</div>
+  ${S.date?`<span class="muted">選時段</span><div class="slots" role="group" aria-label="時段">${TIMES.map(t=>`<button class="chip" aria-pressed="${S.time===t}" data-time="${t}">${dlabel(ds.find(d=>dkey(d)===S.date))} ${t}</button>`).join('')}</div>`:'<p class="muted">先選一天，再選時段。</p>'}
+  <div class="note"><b>NT$199 進階測拍</b>・到店付款<br>當日購拍全額折抵，另贈拍袋與基礎球</div>
+  <button class="btn" id="book" ${S.date&&S.time?'':'disabled'}>確認預約</button>`;
+}
+function v3(){
+  const st=[
+    {k:'1',t:'打 10 球',s:`抽球＋小球，用拍子 A（${aName()}）`,c:S.ab>=1?'6/10':''},
+    {k:'2',t:'換拍',s:`換成 NAPA 推薦拍 B（${prodById(recs()[0]).name}）`,c:S.ab>=2?'✓':''},
+    {k:'3',t:'同條件再打 10 球',s:'同樣球路、同樣供球',c:S.ab>=3?'8/10':''}];
+  const btnTxt=S.running?'進行中…':['① 用拍子 A 打 10 球','② 換成 NAPA 推薦拍','③ 同條件再打 10 球','完成'][S.ab];
+  return `<span class="lbl">AB 換拍測拍</span>
+  <h2>同一人、同條件，直接比較</h2>
+  <span class="muted">拍子 A 用哪一支？</span>
+  <div class="chips" role="group" aria-label="拍子 A"><button class="chip" aria-pressed="${S.aSide==='own'}" data-aside="own" ${S.ab?'disabled':''}>我帶了自己的舊拍</button><button class="chip" aria-pressed="${S.aSide==='shop'}" data-aside="shop" ${S.ab?'disabled':''}>用店內初階拍</button></div>
+  <div class="ab"><div class="side"><small>A｜基準線</small><b>${aName()}</b></div><span class="vs">VS</span><div class="side b"><small>B｜處方推薦</small><b>NAPA ${prodById(recs()[0]).name}</b></div></div>
+  <div class="flow">${st.map((x,i)=>`<div class="fs ${S.ab>i?'done':S.ab===i?'now':''}"><span class="k">${S.ab>i?'✓':x.k}</span><span class="t"><b>${x.t}</b><small>${x.s}</small></span><span class="c">${x.c}</span></div>`).join('')}</div>
+  ${S.ab<3?`<button class="btn" id="abgo" ${S.running?'disabled':''}>${btnTxt}</button>`:'<div class="ok">兩支拍都測完了（界內球數 6/10 → 8/10，示意），下一步看你的處方卡。</div>'}
+  <div class="quote">「初階板面較硬、需要較大力量；中階以上較彈、出力輕鬆。」<small>店員引導話術：不說哪支比較好，讓顧客自己感受差異。</small></div>`;
+}
+function bars(list,lowBetter){
+  return list.map(m=>{const mx=Math.max(m[2],m[3])*1.12;const lb=lowBetter&&lowBetter(m);
+    return `<div class="metric"><div class="name"><span>${m[0]}${lb?'<span class="muted" style="font-weight:400">（越低越好）</span>':''}</span></div>
+    <div class="bl"><div class="bar a"><i style="width:${m[2]/mx*100}%"></i></div><span class="v">${m[2]}${m[1]}</span></div>
+    <div class="bl"><div class="bar b"><i style="width:${m[3]/mx*100}%"></i></div><span class="v">${m[3]}${m[1]}</span></div></div>`;}).join('');
+}
+function v4(){
+  const t=TYPES[typeKey()],r=prodById(recs()[0]),ai=S.rx==='ai';
+  const share=S.share?`<button class="opt" role="checkbox" aria-checked="${S.consent}" id="consent"><span class="dot"></span><span class="t"><b>我同意用暱稱分享</b><small>不會顯示姓名，可隨時取消</small></span></button>
+    ${S.consent?`<div class="share"><div class="tx"><b>${nick()}的處方卡</b><span class="nums">${t.name}｜推薦 ${r.name}</span><span>朋友掃碼也能做球感測驗</span></div>${qr()}</div>
     <button class="btn ball" id="lshare">分享給 LINE 好友</button>`:''}`:`<button class="btn ghost" id="share">做成可分享的限動版</button>`;
-  const ai=S.rx==='ai';
-  const AI=[['發球速度','km/h',32.5,36.4,1],['過網高度','cm',34,21,-1],['界內球數','/10',6,8,1],['落點集中度','分',2,4,1]];
-  const aiPart=`${AI.map(m=>`<div class="metric"><div class="name"><span>${m[0]}</span><span><span class="muted">${m[2]}${m[1]} → </span><span class="delta">${m[3]}${m[1]}</span></span></div>
-      <div class="bl"><span style="width:56px">${S.own?'我的拍':'公用拍'}</span><div class="bar a"><i style="width:${Math.min(100,m[2]/(Math.max(m[2],m[3])*1.15)*100)}%"></i></div></div>
-      <div class="bl"><span style="width:56px">NAPA 拍</span><div class="bar b"><i style="width:${Math.min(100,m[3]/(Math.max(m[2],m[3])*1.15)*100)}%"></i></div></div></div>`).join('')}
-      <p class="muted">同一人、固定供球，A/B 交替各打 10 球；過網高度越低越好。數字為示意，第二階段由 AI 匹克球辨識系統實測。</p>`;
-  return `<div class="chips" role="group" aria-label="處方卡版本"><button class="chip" aria-pressed="${!ai}" data-rx="staff">第一階段：店員評分</button><button class="chip" aria-pressed="${ai}" data-rx="ai">第二階段：AI 實測</button></div>
+  return `<div class="chips" role="group" aria-label="處方卡版本"><button class="chip" aria-pressed="${!ai}" data-rx="man">第一階段：人工標準化</button><button class="chip" aria-pressed="${ai}" data-rx="ai">第二階段：AI 實測</button></div>
   <div class="card rx">
-    <div class="head"><b>個人球感處方卡</b><span>NAPA 麗寶店｜${ai?'AI 實測版':'店員評分版'}（示意）</span></div>
+    <div class="head"><small>MY PRESCRIPTION</small><b>個人球感處方卡</b><span>${nick()}｜${t.name}｜${ai?'AI 實測版':'店員評分版'}（示意）</span></div>
     <div class="body">
-      ${ai?aiPart:''}${ai?'':MET.map((m,i)=>`<div class="metric"><div class="name"><span>${m[0]}</span><span><span class="muted">${SC.a[i]} → </span><span class="delta">${SC.b[i]}（+${d(i)}）</span></span></div>
-      <div class="bar b"><i style="width:${SC.b[i]*20}%"></i></div></div>`).join('')}
-      <div class="pt"><i style="background:var(--good)"></i><span><b>優點：</b>揮拍節奏穩定，控球不錯。</span></div>
-      <div class="pt"><i style="background:var(--warn)"></i><span><b>待改善：</b>偏心擊球時力道不易傳遞。</span></div>
-      <div class="pt"><i style="background:var(--info)"></i><span><b>建議：</b>16mm 碳纖維面、中等重量的中高階拍，較彈、出力較輕鬆；拍子不能調磅數，選對規格最重要。</span></div>
+      ${ai?`<div class="aihud"><div><small>過網速度</small><b>22.7<span style="font-size:12px"> km/h</span></b></div><div><small>離網高度</small><b>38.7<span style="font-size:12px"> cm</span></b></div><div><small>進界結果</small><b>IN</b></div></div>`:''}
+      <div class="legend"><span><i style="background:var(--court)"></i>${aName()}</span><span><i style="background:var(--gold)"></i>NAPA ${r.name}</span></div>
+      ${ai?bars(AI,m=>m[0]==='過網高度'):bars(MAN)}
+      <p class="muted">${ai?'場邊攝影機＋AI 辨識系統逐球偵測；數字為示意。':'發球機供球，A/B 交替各打 10 球，店員計數換算 1–5 分並手機錄影；數字為示意。'}</p>
+      <div class="rx111">
+        <div><b>1 項優點</b>${t.plus}</div>
+        <div><b>1 項待改善</b>${t.minus}${S.aSide==='own'?'（舊拍的限制）':''}</div>
+        <div><b>1 項推薦型號</b>NAPA ${r.name}</div>
+      </div>
       <p class="muted">數據僅供參考，不作為健康或醫療建議；實際效果因人而異。</p>
     </div></div>
-    <a class="btn ghost" style="text-align:center;text-decoration:none" href="https://www.napaofficial.com/" target="_blank" rel="noopener">回家再決定？線上下單推薦款（7 天內同享 NT$199 折抵，示意）</a>
-    ${sharePart}`;
+  <button class="btn line" id="sendrx">${S.rxSent?'已傳到 LINE 聊天室 ✓':'把處方卡傳到 LINE 聊天室'}</button>
+  <a class="btn ghost" href="https://www.napaofficial.com/" target="_blank" rel="noopener">回家再決定？線上下單推薦款（7 天內同享 NT$199 折抵，示意）</a>
+  ${share}`;
 }
 function total(){
-  const p=PRODUCTS.find(x=>x.id===S.prod);
-  const lines=[[p.name,p.price]];
-  lines.push(['體驗券折抵',-199]);
-  if(S.old)lines.push(['舊拍折抵（捐贈）',-300]);
+  const p=prodById(S.prod||recs()[0]);
+  const lines=[[p.name,p.price],['進階測拍費全額折抵',-199]];
+  if(S.old==='other')lines.push(['非 NAPA 舊拍折抵',-300]);
+  if(S.old==='napa')lines.push(['NAPA 本店舊拍：新拍半價',-Math.round(p.price/2)]);
+  lines.push(['贈品：專屬拍袋＋基礎球',0]);
   const t=lines.reduce((a,l)=>a+l[1],0);
   return {lines,t,p};
 }
-function v3(){
+const sumHtml=(lines,t,label)=>`<div class="sum">${lines.map(l=>`<div class="${l[1]<0?'neg':''}"><span>${l[0]}</span><span>${l[1]<0?'-'+fmt(-l[1]):l[1]===0?'免費':fmt(l[1])}</span></div>`).join('')}<div class="tot"><span>${label}</span><span>${fmt(t)}</span></div></div>`;
+function v5(){
   if(S.bought){const b=S.bought;
     return `<h2>購買完成</h2>
     <div class="ticket"><span>核銷代碼（示意）</span><div class="code" style="border:0;padding:0;margin:0">${b.code}</div></div>
-    <div class="sum">${b.lines.map(l=>`<div class="${l[1]<0?'neg':''}"><span>${l[0]}</span><span>${l[1]<0?'-':''}${fmt(Math.abs(l[1]))}</span></div>`).join('')}<div class="tot"><span>實付</span><span>${fmt(b.t)}</span></div></div>
-    ${S.old?'<div class="ok">舊拍會集中檢查後，捐給學校或社區球隊使用。</div>':''}
+    ${sumHtml(b.lines,b.t,'實付')}
+    ${S.old!=='none'?'<div class="ok">舊拍會先清潔消毒與堪用度檢測：堪用的捐給偏鄉學校或社區球隊，不堪用的交由百眾回收流程處理。</div>':''}
     <button class="btn ghost" id="redo">重新選擇</button>`;}
   if(S.declined)return `<h2>先不買也沒問題</h2>
-    <div class="ok">已記錄你的處方卡。7 天內再回店，同一張體驗券仍可折抵 NT$199。（示意）</div>
-    <p class="muted">店家會在 LINE 傳你的處方卡摘要，你可以慢慢比較。</p>
+    <div class="ok">處方卡已存在你的 LINE。7 天內回店或線上下單，NT$199 仍可全額折抵。（示意）</div>
     <button class="btn ghost" id="redo">回去選商品</button>`;
-  const {lines,t}=total();
-  return `<h2>選一個適合你的方案</h2>
+  const {lines,t}=total(),r=recs();
+  const olds=[['none','沒有舊拍',''],['other','非 NAPA 舊拍','折抵 NT$300（簡報建議再提高）'],['napa','NAPA 本店舊拍','半價換新拍']];
+  return `<h2>選一支適合你的拍</h2>
   <div role="radiogroup" aria-label="商品" style="display:flex;flex-direction:column;gap:8px">
-  ${PRODUCTS.map(p=>`<button class="opt" role="radio" aria-checked="${S.prod===p.id}" data-prod="${p.id}"><span class="dot"></span><span class="t"><b>${p.name}</b><small>${p.sub}</small></span><span class="p">${fmt(p.price)}</span></button>`).join('')}</div>
-  <button class="opt" role="checkbox" aria-checked="${S.old}" id="old"><span class="dot"></span><span class="t"><b>我帶了舊球拍，願意捐贈</b><small>舊拍折抵 NT$300，限量 100 份</small></span><span class="p">-300</span></button>
-  <div class="sum">${lines.map(l=>`<div class="${l[1]<0?'neg':''}"><span>${l[0]}</span><span>${l[1]<0?'-':''}${fmt(Math.abs(l[1]))}</span></div>`).join('')}<div class="tot"><span>應付</span><span>${fmt(t)}</span></div></div>
+  ${PRODUCTS.map(p=>`<button class="opt" role="radio" aria-checked="${(S.prod||r[0])===p.id}" data-prod="${p.id}"><span class="dot"></span><span class="t"><b>${p.name}${p.id===r[0]?'<span class="badge">處方推薦</span>':''}</b><small>${p.sub}</small></span><span class="p">${fmt(p.price)}</span></button>`).join('')}</div>
+  <span class="muted">舊拍折抵（限量 100 份試點，二選一）</span>
+  <div class="chips" role="radiogroup" aria-label="舊拍">${olds.map(o=>`<button class="chip" role="radio" aria-checked="${S.old===o[0]}" aria-pressed="${S.old===o[0]}" data-old="${o[0]}">${o[1]}${o[2]?'｜'+o[2]:''}</button>`).join('')}</div>
+  ${sumHtml(lines,t,'應付')}
   <button class="btn ball" id="buy">確認購買</button>
   <button class="btn ghost" id="decline">先不買，之後再說</button>`;
 }
-function v4(){
+function v6(){
   const vs=VENUES.filter(v=>S.venue==='全部'||v.t===S.venue);
-  const f=[['預約',!!S.slot],['領券',!!S.coupon],['測拍',S.tested.a&&S.tested.b],['處方卡',S.tested.b],['成交',!!S.bought]];
+  const t=TYPES[typeKey()],r=prodById(recs()[0]);
+  const f=[['加好友',S.friend,'來源 × 加好友'],['測驗',quizDone(),'完成率'],['預約',!!S.booking,'預約 × 到店'],['AB 測拍',S.ab>=3,'測拍人數'],['處方卡',S.rxSent,'推送 LINE'],['成交',!!S.bought,'成交 × 回購']];
   return `<h2>購後服務</h2>
-  <div class="card"><b>台中匹克球場地（${VENUES.length} 處）</b>
+  <div class="chat" aria-label="LINE 聊天室預覽（示意）">
+    <span class="ts">測拍當天</span>
+    <div class="msg"><span class="av">NAPA</span><span class="bb">測拍完成！你的球感處方卡出爐了</span></div>
+    <div class="msg"><span class="av">NAPA</span><div class="bb card2"><div class="h"><small>MY PRESCRIPTION</small><b>個人球感處方卡</b></div>
+      <div class="r"><b>優點</b>${t.plus}</div><div class="r"><b>待改善</b>${t.minus}</div><div class="r"><b>推薦型號</b>NAPA ${r.name}</div><div class="lk">查看完整 AI 報告 ›</div></div></div>
+    ${S.remind?`<span class="ts">${S.bought?'購拍後第 7 天':'測拍後第 3 天'}</span>
+    <div class="msg"><span class="av">NAPA</span><span class="bb">${S.bought?'新拍用得順手嗎？握把布該換囉，到店免費代纏！':'處方卡推薦的拍子還在考慮嗎？NT$199 折抵 7 天內有效，剩 4 天。'}</span></div>`:''}
+  </div>
+  <button class="opt" role="checkbox" aria-checked="${S.remind}" id="remind"><span class="dot"></span><span class="t"><b>購後 7 天自動推播握把布更換提醒</b><small>可以隨時關閉</small></span></button>
+  <div class="card"><b>大台中推薦場地（目前收錄 ${VENUES.length} 處，正式版擴充到 30 處、每季更新）</b>
     <div class="chips" role="group" aria-label="場地類型">${['全部','運動中心','民營球館','戶外與球敘'].map(c=>`<button class="chip" aria-pressed="${S.venue===c}" data-venue="${c}">${c}</button>`).join('')}</div>
     <div>${(S.vall?vs:vs.slice(0,4)).map(v=>`<div class="venue"><div class="vt"><b>${v.n}</b><em>${v.a.replace(/^臺中市/,'')}</em><em>${v.note}</em></div>
       <div class="vb">${v.tel?`<a class="vbtn" href="tel:${v.tel.replace(/-/g,'')}" aria-label="撥打 ${v.tel}">電話</a>`:''}${v.url?`<a class="vbtn pri" href="${v.url}" target="_blank" rel="noopener">${/line\.me|lin\.ee/.test(v.url)?'LINE':'預約'}</a>`:''}<a class="vbtn" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(v.n)}${v.p?'&query_place_id='+v.p:''}" target="_blank" rel="noopener">地圖</a></div></div>`).join('')}</div>
     ${vs.length>4?`<button class="vmore" id="vmore">${S.vall?'收合':`顯示全部 ${vs.length} 處`}</button>`:''}
-    <span class="muted" style="font-size:11px">地址電話核對自 Google 地圖與體育署 iplay（2026/11/13），出發前請先確認。</span></div>
-  <div class="card"><b>免費代纏握把布、鉛片配重微調｜30 天退換保證</b><span class="muted">購買後請店員協助，約 3 分鐘；鉛片不貼擊球面，符合比賽規則；退換條款以百眾公告為準。店內活動：購拍滿一年回收，新拍五折（期限與條件以百眾為準）。</span></div>
-  <div class="bubble"><small>LINE 訊息預覽（示意）</small>${S.bought?'<span><b>購買後第 7 天｜</b>握把布用了一週，要不要換新？握把布與配件、場地資訊都在這裡。</span>':'<span><b>第 3 天｜</b>你的處方卡重點：中高階拍彈性 +2、出力輕鬆度 +2。體驗券 7 天內仍可折抵 NT$199，剩 4 天。</span>'}</div>
-  <button class="opt" role="checkbox" aria-checked="${S.remind}" id="remind"><span class="dot"></span><span class="t"><b>購買後 7 天提醒握把布；活動延續時，滿 11 個月提醒回購</b><small>可以隨時關閉</small></span></button>
-  <div><span class="muted">這次流程記錄到的數據</span>
-  <div class="funnel" style="margin-top:6px">${f.map(x=>`<div class="${x[1]?'y':''}">${x[1]?'✓ ':''}${x[0]}</div>`).join('')}</div></div>
+    <span class="muted" style="font-size:11px">點「預約」或「LINE」一鍵預約場地。地址電話核對自 Google 地圖與體育署 iplay（2026/11/13），出發前請先確認。</span></div>
+  <div class="card"><b>免費調整</b><span class="muted">免費代纏握把布、鉛片配重微調（鉛片不貼擊球面，符合比賽規則），約 3 分鐘。</span></div>
+  <div class="card"><b>球友媒合：攜手「學院派」打團 <span class="badge">合作提案</span></b>
+    <span class="muted">買了拍，不怕找不到人一起打：購拍顧客可直接加入打團。初階／中階／進階分組，教練控場排點，台中南屯 2 處據點。</span>
+    <div class="club"><div><b>300 <small>元／人</small></b><small>歡樂零打團・每場 2 小時</small></div><div><b>400 <small>元／人</small></b><small>教練陪打團・每場 2 小時</small></div></div>
+    <span class="muted" style="font-size:11px">打團資訊取自 2026 亞洲匹克球運動產業趨勢論壇大會手冊；合作尚待洽談。</span></div>
+  <div><span class="muted">這次流程追蹤到的數據</span>
+  <div class="funnel" style="margin-top:6px">${f.map(x=>`<div class="${x[1]?'y':''}">${x[1]?'✓ ':''}${x[0]}<small>${x[2]}</small></div>`).join('')}</div></div>
   <button class="btn ghost" id="restart">從頭再操作一次</button>`;
 }
-const VIEWS=[vPre,v0,v1,v2,v3,v4];
+const VIEWS=[v0,v1,v2,v3,v4,v5,v6];
 
 function bind(){
-  document.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{const k=b.dataset.pick;S.picks=S.picks.includes(k)?S.picks.filter(x=>x!==k):[...S.picks,k];if(!S.picks.length)S.slot=null;render();});
-  document.querySelectorAll('[data-slot]').forEach(b=>b.onclick=()=>{if(S.picks.length){S.slot=b.dataset.slot;render();}});
-  const sb=$('#sendbk');if(sb)sb.onclick=sendBooking;
-  const ls=$('#lshare');if(ls)ls.onclick=shareRx;
-  document.querySelectorAll('[data-rx]').forEach(b=>b.onclick=()=>{S.rx=b.dataset.rx;render();});
-  const sh=$('#share');if(sh)sh.onclick=()=>{S.share=true;render();};
-  const cs=$('#consent');if(cs)cs.onclick=()=>{S.consent=!S.consent;render();};
-  document.querySelectorAll('[data-own]').forEach(b=>b.onclick=()=>{S.own=b.dataset.own==='1';S.coupon=null;render();});
-  document.querySelectorAll('[data-src]').forEach(b=>b.onclick=()=>{S.source=b.dataset.src;render();});
-  const c=$('#claim');if(c)c.onclick=()=>{S.coupon=code();render();};
-  ['a','b'].forEach(k=>{const b=$('#t-'+k);if(b)b.onclick=()=>{S.running=k;render();setTimeout(()=>{S.running=null;S.tested[k]=true;render();setTimeout(()=>{document.querySelectorAll('.bar.'+k+' i').forEach(()=>{});},0);},1100);};});
-  document.querySelectorAll('[data-prod]').forEach(b=>b.onclick=()=>{S.prod=b.dataset.prod;render();});
-  const o=$('#old');if(o)o.onclick=()=>{S.old=!S.old;render();};
-  const by=$('#buy');if(by)by.onclick=()=>{const t=total();S.bought={code:code(),lines:t.lines,t:t.t};S.declined=false;render();};
-  const dc=$('#decline');if(dc)dc.onclick=()=>{S.declined=true;render();};
-  const rd=$('#redo');if(rd)rd.onclick=()=>{S.bought=null;S.declined=false;render();};
-  document.querySelectorAll('[data-venue]').forEach(b=>b.onclick=()=>{S.venue=b.dataset.venue;S.vall=false;render();});
-  const vm=$('#vmore');if(vm)vm.onclick=()=>{S.vall=!S.vall;render();};
-  const rm=$('#remind');if(rm)rm.onclick=()=>{S.remind=!S.remind;render();};
-  const rs=$('#restart');if(rs)rs.onclick=()=>{Object.assign(S,{step:0,slot:null,picks:['a','b','c'],share:false,consent:false,source:null,coupon:null,tested:{a:false,b:false},running:null,prod:'h',old:false,bought:null,venue:'全部',declined:false,own:false,sent:false});render();};
+  const on=(sel,fn)=>{const el=$(sel);if(el)el.onclick=fn;};
+  const all=(sel,fn)=>document.querySelectorAll(sel).forEach(b=>b.onclick=()=>fn(b));
+  all('[data-src]',b=>{S.src=b.dataset.src;render();});
+  on('#addf',()=>{S.friend=true;render();setTimeout(()=>go(1),700);});
+  all('[data-ans]',b=>{S.ans[Math.min(S.qi,QUIZ.length-1)]=+b.dataset.ans;render();});
+  on('#qnext',()=>{S.qi++;render();});
+  on('#qprev',()=>{S.qi=Math.max(0,S.qi-1);render();});
+  on('#requiz',()=>{S.qi=0;S.ans=[null,null,null,null,null];S.prod=null;render();});
+  all('[data-date]',b=>{S.date=b.dataset.date;render();});
+  all('[data-time]',b=>{S.time=b.dataset.time;render();});
+  on('#book',()=>{S.booking=code();S.sent=false;render();});
+  on('#rebook',()=>{S.booking=null;render();});
+  on('#sendbk',sendBooking);
+  all('[data-aside]',b=>{if(!S.ab){S.aSide=b.dataset.aside;render();}});
+  on('#abgo',()=>{if(S.running)return;S.running=true;render();setTimeout(()=>{S.running=false;S.ab++;render();},S.ab===1?500:1000);});
+  all('[data-rx]',b=>{S.rx=b.dataset.rx;render();});
+  on('#sendrx',sendRx);
+  on('#share',()=>{S.share=true;render();});
+  on('#consent',()=>{S.consent=!S.consent;render();});
+  on('#lshare',shareRx);
+  all('[data-prod]',b=>{S.prod=b.dataset.prod;render();});
+  all('[data-old]',b=>{S.old=b.dataset.old;render();});
+  on('#buy',()=>{const t=total();S.bought={code:code(),lines:t.lines,t:t.t};S.declined=false;render();});
+  on('#decline',()=>{S.declined=true;render();});
+  on('#redo',()=>{S.bought=null;S.declined=false;render();});
+  all('[data-venue]',b=>{S.venue=b.dataset.venue;S.vall=false;render();});
+  on('#vmore',()=>{S.vall=!S.vall;render();});
+  on('#remind',()=>{S.remind=!S.remind;render();});
+  on('#restart',()=>{Object.assign(S,INIT());render();window.scrollTo({top:0,behavior:'smooth'});});
 }
 function render(){
   stepsBar();
@@ -387,7 +570,7 @@ function render(){
   $('#notes').innerHTML=`<span><b>店員：</b>${st.staff}</span><span><b>數據：</b>${st.data}</span>`;
   $('#prev').disabled=S.step===0;
   $('#next').disabled=!canNext();
-  $('#next').textContent=S.step===5?'已是最後一步':'下一步';
+  $('#next').textContent=S.step===6?'已是最後一步':'下一步';
   let tt=document.getElementById('toast');if(!tt){tt=document.createElement('div');tt.id='toast';tt.setAttribute('role','status');tt.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1b2a21;color:#fff;padding:9px 14px;border-radius:10px;font-size:13.5px;max-width:86vw;z-index:9;transition:opacity .2s';document.body.appendChild(tt);}
   tt.textContent=S.toast||'';tt.style.opacity=S.toast?1:0;
   bind();
