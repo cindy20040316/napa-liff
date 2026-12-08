@@ -29,9 +29,8 @@
   --soft:#213228; --grey-bar:#5d6c62; --good:#6fcf97; --warn:#e8a15a; --info:#7db7ee;
   --gold:#e5c53a; --chat:#2c3e57; --cream:#2e2817; --cream-ink:#f0d68a; color-scheme:dark}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);line-height:1.6;
-  padding-block:20px 32px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-.wrap{max-width:430px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);line-height:1.6;padding-bottom:32px}
+.wrap{max-width:430px;margin:0 auto;display:flex;flex-direction:column;gap:14px;padding:14px max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px))}
 header{display:flex;flex-direction:column;gap:6px}
 .tag{align-self:flex-start;background:var(--ball);color:var(--ball-ink);font-size:12px;font-weight:700;letter-spacing:.08em;padding:2px 10px;border-radius:99px}
 h1{font-size:22px;line-height:1.3;margin:0;font-weight:900;text-wrap:balance}
@@ -257,22 +256,91 @@ h1{font-size:22px;line-height:1.3;margin:0;font-weight:900;text-wrap:balance}
 .slots .chip[disabled]{opacity:.45;cursor:not-allowed;text-decoration:line-through}
 #cardqr{display:grid;place-items:center;font-size:11px;color:#555;text-align:center;line-height:1.3}
 @media (prefers-reduced-motion:reduce){.bar i,.prog i{transition:none}}
+
+/* ===== 頂部列 ===== */
+.topbar{background:var(--surface);border-bottom:1px solid var(--line);border-top:4px solid var(--court)}
+.tb-in{max-width:430px;margin:0 auto;padding:8px max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:8px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand .logo{background:var(--court);color:var(--ball);font-family:var(--f-num);font-weight:700;font-size:18px;letter-spacing:.06em;border-radius:8px;padding:2px 10px}
+.brand .bt{display:flex;flex-direction:column;line-height:1.25}
+.brand .bt b{font-size:14px}.brand .bt small{font-size:10.5px;color:var(--muted);letter-spacing:.1em}
+.hero .hk{display:none}
+.layout{display:flex;flex-direction:column;gap:14px}
+/* ===== 電腦版：滿版 ===== */
+@media (min-width:1024px){
+  .topbar{position:sticky;top:0;z-index:5;box-shadow:0 1px 0 rgba(0,0,0,.02)}
+  .tb-in,.wrap{max-width:1180px;padding-left:25px;padding-right:25px}
+  .tb-in{flex-direction:row;align-items:center;justify-content:space-between;padding-top:12px;padding-bottom:12px}
+  .brand .logo{font-size:22px;padding:4px 14px}
+  .brand .bt b{font-size:16px}
+  .modes{display:flex;gap:4px;background:none;border:0;padding:0}
+  .modes button{font-size:14.5px;padding:8px 16px;border-radius:99px}
+  .modes button[aria-selected="true"]{background:var(--court);color:var(--court-ink)}
+  .modes button:not([aria-selected="true"]):hover{background:var(--soft);color:var(--ink)}
+  .wrap{gap:20px;padding-top:28px}
+  .hero{flex-direction:row;align-items:stretch;gap:28px;background:linear-gradient(120deg,var(--surface),var(--soft));border:1px solid var(--line);border-radius:24px;padding:32px 36px}
+  .hero .ht{flex:1;display:flex;flex-direction:column;gap:10px;justify-content:center}
+  h1{font-size:38px}
+  .sub{font-size:15px;max-width:620px}
+  .hero .hk{display:grid;grid-template-columns:repeat(3,130px);gap:12px;align-content:center}
+  .hero .hk div{background:var(--court);color:var(--court-ink);border-radius:18px;padding:16px 14px;display:flex;flex-direction:column;gap:4px;min-height:120px;justify-content:flex-end}
+  .hero .hk div:first-child{background:var(--ball);color:var(--ball-ink)}
+  .hero .hk b{font-family:var(--f-num);font-size:38px;line-height:1;font-weight:700}
+  .hero .hk b small{font-family:var(--f-body);font-size:15px;margin-left:2px}
+  .hero .hk span{font-size:13px;font-weight:700}
+  .layout{display:grid;grid-template-columns:260px minmax(0,1fr);grid-template-areas:"steps screen" "notes screen" "nav screen" ". screen";grid-template-rows:auto auto auto 1fr;gap:16px 24px;align-items:start}
+  .steps{grid-area:steps;grid-template-columns:1fr;gap:6px;position:sticky;top:90px}
+  .steps button{flex-direction:row;justify-content:flex-start;gap:12px;font-size:14.5px;padding:11px 14px;border-radius:12px;text-align:left}
+  .steps button b{font-size:20px;width:20px;text-align:center}
+  .screen{grid-area:screen;padding:30px 34px;min-height:620px;border-radius:24px}
+  .screen h2{font-size:24px}
+  .notes{grid-area:notes;font-size:13.5px}
+  .nav{grid-area:nav}
+  .layout:has(.steps.hide){grid-template-columns:minmax(0,1fr) 300px;grid-template-areas:"screen notes" "screen ." ;grid-template-rows:auto 1fr}
+  .layout:has(.steps.hide) .notes{position:sticky;top:90px}
+  /* 畫面內容在寬螢幕排成多欄 */
+  .screen [role="radiogroup"]:not(.chips){display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px!important}
+  .screen div:has(> .pick){display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px!important}
+  .pick{flex-direction:column;align-items:flex-start;padding:16px}
+  .pick .p{font-size:24px}
+  .screen > .btn,.screen > a.btn,.screen > .row,.screen #sfdyn > .btn{align-self:flex-start;min-width:300px}
+  .screen > .row{width:min(100%,520px)}
+  .screen > .ticket,.screen > .score,.screen #sfdyn > .score,.screen > .status,.screen > .chat,.screen > .addf,.screen #sfdyn > .addf,.screen > .coupon,.screen > .prog,.screen > .sum,.screen > .fld{max-width:620px;width:100%}
+  .screen > .card.rx{max-width:680px}
+  .cal{max-width:460px}
+  .slots{grid-template-columns:repeat(4,minmax(0,1fr));max-width:620px}
+  .slots.gs{grid-template-columns:repeat(6,minmax(0,1fr));max-width:none}
+  .games{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .entry{grid-template-columns:repeat(3,minmax(0,1fr));max-width:620px}
+  .funnel{grid-template-columns:repeat(6,1fr)}
+  .tbl{font-size:14px}.tbl td{font-size:17px}
+  .foot{max-width:900px}
+}
+@media (min-width:1280px){.screen [role="radiogroup"].games,.games{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 </head>
 <body>
 
+<div class="topbar"><div class="tb-in">
+  <div class="brand"><span class="logo">NAPA</span><span class="bt"><b>麗寶店 LINE 測拍導購</b><small>PICKLEBALL・原型示意</small></span></div>
+  <div class="modes" role="tablist" id="modes" aria-label="功能"></div>
+</div></div>
 <div class="wrap">
-  <header>
-    <span class="tag">原型示意</span>
-    <h1>NAPA 麗寶店 LINE 測拍導購</h1>
-    <p class="sub">掃碼加好友、做球感測驗、預約免費 AI 測拍、拿球感處方卡，到店買拍一律 75 折。另有現場遊戲成績卡、合作球場體驗拍借用與後台數據。測拍數據、名次與數字皆為示意，不是 NAPA 官方系統。</p>
+  <header class="hero">
+    <div class="ht">
+      <span class="tag">原型示意</span>
+      <h1>NAPA 麗寶店 LINE 測拍導購</h1>
+      <p class="sub">掃碼加好友、做球感測驗、預約免費 AI 測拍、拿球感處方卡，到店買拍一律 75 折。另有現場遊戲成績卡、合作球場體驗拍借用與後台數據。測拍數據、名次與數字皆為示意，不是 NAPA 官方系統。</p>
+    </div>
+    <div class="hk" aria-hidden="true"><div><b>75<small>折</small></b><span>麗寶店內買拍</span></div><div><b>免費</b><span>AI 測拍</span></div><div><b>3<small>分鐘</small></b><span>球感測驗</span></div></div>
   </header>
   <div class="lbar" id="lbar"><i></i><span>連線 LINE 中…</span></div>
-  <div class="modes" role="tablist" id="modes" aria-label="功能"></div>
-  <nav class="steps" id="steps" aria-label="步驟"></nav>
-  <main class="screen" id="screen" aria-live="polite"></main>
-  <section class="notes" id="notes"></section>
-  <div class="nav" id="navbar"><button class="btn ghost" id="prev">上一步</button><button class="btn" id="next">下一步</button></div>
+  <div class="layout">
+    <nav class="steps" id="steps" aria-label="步驟"></nav>
+    <main class="screen" id="screen" aria-live="polite"></main>
+    <section class="notes" id="notes"></section>
+    <div class="nav" id="navbar"><button class="btn ghost" id="prev">上一步</button><button class="btn" id="next">下一步</button></div>
+  </div>
   <p class="foot">拍價依 NAPA 官網（2026/12/2 查詢）：Firstlight、Sunrise 初階 NT$2,500，ForeverGrace 中階 NT$5,000，TIMELESS A1、B1 高階 NT$9,000。麗寶店內 75 折、免費 AI 測拍、週末 AI 遊戲場（場地 NT$1,000／小時，加 NT$199 玩 AI 遊戲）、NAPA 本店舊拍半價換高階拍、其他品牌舊拍免費回收、集點與遊戲獎勵皆為提案內容，須經百眾確認；門市售價以百眾為準。</p>
 </div>
 
