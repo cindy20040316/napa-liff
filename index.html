@@ -516,8 +516,17 @@ const MODE_NOTES={
   card:{staff:'不印紙本：客人先加好友，玩完輸入成績，用 LINE 直接傳成績卡。',data:'成績卡帶來源代碼「AI 遊戲成績卡」；追蹤：發卡數 → 預約測拍。'}
 };
 const COURTS=[
-  {id:'north',n:'臺中市北區國民運動中心',code:'C01',stock:4},
-  {id:'chaoma',n:'朝馬匹克王',code:'C02',stock:3}
+  {id:'north',n:'臺中市北區國民運動中心',s:'北區運動中心',d:'北區',code:'C01',stock:4,on:1},
+  {id:'chaoma',n:'朝馬匹克王',s:'朝馬匹克王',d:'西屯',code:'C02',stock:3,on:1},
+  {id:'dali',n:'臺中市大里國民暨兒童運動中心',s:'大里運動中心',d:'大里',code:'C03',stock:3},
+  {id:'tanzi',n:'潭子國民運動中心',s:'潭子運動中心',d:'潭子',code:'C04',stock:2},
+  {id:'qingshui',n:'臺中市清水國民暨兒童運動中心',s:'清水運動中心',d:'清水',code:'C05',stock:2},
+  {id:'seattle',n:'西雅圖室內匹克球俱樂部',s:'西雅圖俱樂部',d:'東區',code:'C06',stock:3},
+  {id:'pzz',n:'匹克智治區',s:'匹克智治區',d:'南屯',code:'C07',stock:2},
+  {id:'lala',n:'LaLa Dink Pickleball Club',s:'LaLa Dink',d:'南屯',code:'C08',stock:3},
+  {id:'pickzone',n:'Pickzone 匹克球場 台中朝馬館',s:'Pickzone 朝馬館',d:'西屯',code:'C09',stock:2},
+  {id:'kangqiao',n:'大里康橋匹克球場',s:'大里康橋（戶外）',d:'大里',code:'C10',stock:2},
+  {id:'itc',n:'臺中市國際網球中心 匹克球球敘',s:'國際網球中心',d:'北屯',code:'C11',stock:2}
 ];
 const SOURCES=[
   {id:'sv12',kind:'video',chip:'短影音 #12',ch:'短影音',ep:'盲測對決 #12',tag:'#盲測對決',title:'2,500 vs 9,000，你猜得出來嗎？'},
@@ -1042,12 +1051,12 @@ function vBorrow(){
     <button class="btn" id="breturn">我已歸還</button>`;}
   return `<span class="lbl">合作球場｜NAPA 體驗拍</span>
   <h2>掃拍柄 QR，登記借用</h2>
-  <span class="muted">你在哪個球場？（正式版由 QR 上的球場代碼自動帶入）</span>
-  <div class="chips" role="group" aria-label="球場">${COURTS.map(x=>`<button class="chip" aria-pressed="${S.bcourt===x.id}" data-bcourt="${x.id}">${x.n}</button>`).join('')}</div>
-  <div class="addf">${qr(true)}<div class="tx"><b>拍柄上的 QR code</b><span class="muted">${c.n}｜代碼 ${c.code}<br>目前可借 ${c.stock} 支</span></div></div>
+  <span class="muted">你在哪個球場？共 ${COURTS.length} 個借拍點（正式版由 QR 上的球場代碼自動帶入）</span>
+  <div class="chips" role="group" aria-label="球場">${COURTS.map(x=>`<button class="chip" aria-pressed="${S.bcourt===x.id}" data-bcourt="${x.id}">${x.s}<small style="opacity:.6;margin-left:4px">${x.d}</small></button>`).join('')}</div>
+  <div class="addf">${qr(true)}<div class="tx"><b>拍柄上的 QR code</b><span class="muted">${c.n}｜代碼 ${c.code}<br>目前可借 ${c.stock} 支｜${c.on?'已上線':'擴點規劃中（示意）'}</span></div></div>
   <div class="note"><b>限時 2 小時</b>，到時間 LINE 會提醒你歸還。借用免費，需先加入 NAPA LINE。</div>
   <button class="btn line" id="borrow">加好友並登記借用</button>
-  <span class="muted" style="font-size:12px">先從北區國民運動中心、朝馬匹克王開始，之後擴充更多球場。</span>`;
+  <span class="muted" style="font-size:12px">北區運動中心、朝馬匹克王先上線；其餘 ${COURTS.length-2} 處為擴點規劃（示意），涵蓋運動中心、民營球館與戶外球場。</span>`;
 }
 
 /* ===== 後台數據 ===== */
