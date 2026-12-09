@@ -417,7 +417,7 @@ const SOURCES=[
 ];
 const QUIZ=[
   {q:'你打匹克球多久了？',a:['還沒打過','半年內','半年到兩年','兩年以上']},
-  {q:'你現在用什麼拍子？',a:['沒有，都用公用拍','朋友的或入門拍','自己的中階拍以上','有好幾支，想再升級']},
+  {q:'你現在用什麼拍子？',a:['還沒有拍子','借公用拍或朋友的拍','自己的入門拍','自己的中階拍以上']},
   {q:'打球時，你最常遇到哪種狀況？',a:['抽球很用力，球還是不夠快','網前小球常常太高被殺','打久了手腕、手肘會痠','還沒遇過，我是新手']},
   {q:'你比較喜歡哪種打法？',a:['穩穩回球、少失誤','網前小球、控制落點','底線抽球、打得又快又重','還不知道，想先玩玩看']},
   {q:'買拍預算大概多少？',a:['NT$3,000 以內','NT$3,000–6,000','NT$6,000 以上','先試打再決定']}
@@ -941,7 +941,7 @@ function bind(){
   all('[data-court]',b=>{S.court=b.dataset.court;render();});
   on('#addf',addFriend);
   all('[data-ans]',b=>{S.ans[Math.min(S.qi,QUIZ.length-1)]=+b.dataset.ans;render();});
-  on('#qnext',()=>{S.qi++;render();});
+  on('#qnext',()=>{if(S.qi===1&&S.ans[1]!==null&&!S.ab)S.aSide=S.ans[1]<=1?'shop':'own';S.qi++;render();});
   on('#qprev',()=>{S.qi=Math.max(0,S.qi-1);render();});
   on('#requiz',()=>{S.qi=0;S.ans=[null,null,null,null,null];S.prod=null;render();});
   on('#tobook',()=>go(2));
