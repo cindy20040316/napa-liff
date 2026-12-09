@@ -560,9 +560,7 @@ function qr(big){return `<div class="qr${big?' big':''}" role="img" aria-label="
 /* ===== 主流程畫面 ===== */
 function v0(){
   const s=srcObj();
-  const card=s.kind==='video'
-    ?`<div class="video"><div class="court"><span class="play" aria-hidden="true"></span></div><div class="cap"><small>${s.tag}　NAPA PICKLEBALL</small><b>${s.title}</b></div></div>`
-    :`<div class="srccard"><small>${s.ch}</small><b>${s.title}</b></div>`;
+  const card=`<div class="srccard"><small>客人看到的：${s.ch}${s.ep?'｜'+s.ep:''}</small><b>${s.title}</b></div>`;
   return `<span class="muted">模擬顧客從哪個 QR code 進來（正式版由連結上的來源代碼自動判斷）</span>
   <div class="chips" role="group" aria-label="來源">${SOURCES.map(x=>`<button class="chip" aria-pressed="${S.src===x.id}" data-src="${x.id}">${x.chip}</button>`).join('')}</div>
   ${s.id==='court'?`<div class="chips" role="group" aria-label="合作球場">${COURTS.map(c=>`<button class="chip" aria-pressed="${S.court===c.id}" data-court="${c.id}">${c.n}</button>`).join('')}</div>`:''}
