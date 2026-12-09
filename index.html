@@ -566,11 +566,8 @@ function qr(big){return `<div class="qr${big?' big':''}" role="img" aria-label="
 /* ===== 主流程畫面 ===== */
 function v0(){
   const s=srcObj();
-  const card=`<div class="srccard"><small>客人看到的：${s.ch}${s.ep?'｜'+s.ep:''}</small><b>${s.title}</b></div>`;
-  return `<span class="muted">模擬顧客從哪個 QR code 進來（正式版由連結上的來源代碼自動判斷）</span>
-  <div class="chips" role="group" aria-label="來源">${SOURCES.map(x=>`<button class="chip" aria-pressed="${S.src===x.id}" data-src="${x.id}">${x.chip}</button>`).join('')}</div>
-  ${s.id==='court'?`<div class="chips" role="group" aria-label="合作球場">${COURTS.map(c=>`<button class="chip" aria-pressed="${S.court===c.id}" data-court="${c.id}">${c.n}</button>`).join('')}</div>`:''}
-  ${card}
+  return `<span class="lbl">歡迎來到 NAPA 麗寶店</span>
+  <h2>先加好友，3 分鐘找到適合你的拍</h2>
   ${s.id==='fullon'?`<div class="coupon"><span>福容住客 AI 遊戲體驗券<br><span class="muted">加好友後存在 LINE，到中央球場出示</span></span><b>1 次</b></div>`:''}
   <div class="addf">${qr(true)}<div class="tx"><b>加入 NAPA 官方帳號</b><span class="muted">免費做球感測驗<br>3 分鐘找到適合你的拍</span></div></div>
   ${S.friend?`<div class="ok">✓ 已加入好友，自動記錄來源：${srcLabel()}</div>`
