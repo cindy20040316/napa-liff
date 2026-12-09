@@ -487,6 +487,15 @@ function esc(x){return String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;',
 const nick=()=>L.name?esc(L.name):'球友小綠';
 function canShare(){return L.ready&&L.loggedIn&&liff.isApiAvailable('shareTargetPicker');}
 function canSend(){return L.ready&&L.inClient;}
+function chatCtx(){try{const c=liff.getContext();return !!c&&['utou','room','group','square_chat'].includes(c.type);}catch(e){return false;}}
+/* 傳到 NAPA 聊天室：從聊天室開啟時直接傳卡片；從 QR／連結開啟時，打開 NAPA 聊天室並帶好文字，客人按傳送即可 */
+async function toChat(msgs,text,okMsg){
+  if(!L.ready){toast('預覽模式：在 LINE 裡開啟才會傳到聊天室');return true;}
+  if(L.inClient&&chatCtx()){try{await liff.sendMessages(msgs);toast(okMsg);return true;}catch(e){}}
+  const url='https://line.me/R/oaMessage/'+encodeURIComponent(OA_ID)+'/?'+encodeURIComponent(text);
+  try{liff.openWindow({url,external:false});}catch(e){location.href=url;}
+  toast('已打開 NAPA 聊天室，按「傳送」就存好了');return true;
+}
 let toastT;function toast(m){S.toast=m;render();clearTimeout(toastT);toastT=setTimeout(()=>{S.toast=null;render();},2600);}
 function shareLink(){return SHOP_URL||`https://liff.line.me/${LIFF_ID}`;}
 const MAPS='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('NAPA 匹克球 麗寶');
@@ -624,6 +633,10 @@ function days(){
 }
 const dkey=d=>`${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`;
 const dlabel=d=>`${d.getMonth()+1}/${d.getDate()}（${WD[d.getDay()]}）`;
+function slotDate(){if(!S.date||!S.time)return null;const d=days().find(x=>dkey(x)===S.date);if(!d)return null;const t=new Date(d);const [h,mi]=S.time.split(':').map(Number);t.setHours(h,mi,0,0);return t;}
+function prevLabel(){const t=slotDate();if(!t)return '';const p=new Date(t);p.setDate(t.getDate()-1);return dlabel(p);}
+function calUrl(){const t=slotDate();if(!t)return '#';const e=new Date(t.getTime()+3600000);const f=x=>`${x.getFullYear()}${String(x.getMonth()+1).padStart(2,'0')}${String(x.getDate()).padStart(2,'0')}T${String(x.getHours()).padStart(2,'0')}${String(x.getMinutes()).padStart(2,'0')}00`;
+  return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('NAPA 免費 AI 測拍（'+S.booking+'）')+'&dates='+f(t)+'/'+f(e)+'&ctz=Asia/Taipei&location='+encodeURIComponent(PLACE)+'&details='+encodeURIComponent('預約代碼：'+S.booking+'\n麗寶店內買拍一律 75 折');}
 function slotText(){if(!S.date||!S.time)return '';const d=days().find(x=>dkey(x)===S.date);return d?`${dlabel(d)} ${S.time}`:'';}
 const hm=d=>`${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
 function readParams(){
@@ -654,10 +667,12 @@ function rxFlex(forShare){
     footer:{type:'box',layout:'vertical',contents:[
       {type:'button',style:'primary',color:'#111318',action:{type:'uri',label:forShare?'我也要測球感':'預約免費 AI 測拍',uri:shareLink()}}]}}};
 }
+function rxText(){
+  const k=typeKey(),t=TYPES[k],r=prodById(recs()[0]),m=RXM[k];
+  return `【NAPA 球感處方卡】\n${L.name||'球友'}｜${t.name}\n過網速度：${m[0]} km/h\n離網高度：${m[1]} cm\n進界結果：${m[2]}\n優點：${t.plus}\n待改善：${t.minus}\n推薦型號：NAPA ${r.name}\n憑此卡到麗寶店內買拍 75 折\n預約免費 AI 測拍：https://liff.line.me/${LIFF_ID}`;
+}
 async function sendRx(){
-  if(!canSend()){S.rxSent=true;toast('預覽模式：在 LINE 裡開啟才會把處方卡傳到聊天室');return;}
-  try{await liff.sendMessages([rxFlex(false)]);S.rxSent=true;toast('球感處方卡已傳到 LINE 聊天室');}
-  catch(e){toast('傳送失敗：'+(e.message||e));}
+  if(await toChat([rxFlex(false)],rxText(),'球感處方卡已存到 LINE 聊天室')){S.rxSent=true;render();}
 }
 async function shareRx(){
   if(!canShare()){toast('預覽模式：在 LINE 裡開啟才會跳出好友清單');return;}
@@ -665,10 +680,8 @@ async function shareRx(){
   catch(e){toast('分享失敗：'+(e.message||e));}
 }
 async function sendBooking(){
-  const txt=`【預約 AI 測拍｜免費】\n時間：${slotText()}\n地點：${PLACE}\n預約代碼：${S.booking}\n推薦試打：${recs().map(k=>prodById(k).name).join('、')}\n麗寶店內買拍一律 75 折`;
-  if(!canSend()){S.sent=true;toast('預覽模式：在 LINE 裡開啟才會把預約傳到聊天室');return;}
-  try{await liff.sendMessages([{type:'text',text:txt}]);S.sent=true;toast('預約已傳到聊天室');}
-  catch(e){toast('傳送失敗：'+(e.message||e));}
+  const txt=`【預約成功｜免費 AI 測拍】\n時間：${slotText()}\n地點：${PLACE}\n預約代碼：${S.booking}\n推薦試打：${recs().map(k=>prodById(k).name).join('、')}\n麗寶店內買拍一律 75 折\n要改期，直接在這裡留言`;
+  if(await toChat([{type:'text',text:txt}],txt,'預約已存到 LINE 聊天室')){S.sent=true;render();}
 }
 
 /* ===== 步驟控制 ===== */
@@ -726,8 +739,13 @@ function v2(){
   if(S.booking)return `<span class="lbl">預約 AI 測拍</span><h2>預約成功</h2>
     <div class="ticket"><span>${slotText()}</span><div class="amt">免費<small>AI 測拍・到店測</small></div><span style="font-size:13px">地點：${PLACE}</span><div class="code">${S.booking}</div></div>
     ${offBox('測完想買，現場直接 75 折')}
-    <div class="ok">店員會先備好推薦的 3 支拍：${recs().map(k=>prodById(k).name).join('、')}。</div>
-    <button class="btn line" id="sendbk">${S.sent?'已傳到 LINE 聊天室 ✓':'把預約傳到 LINE 聊天室'}</button>
+    <span class="muted" style="font-size:12px">LINE 預約提醒排程（示意：正式版由 NAPA 官方帳號自動推播）</span>
+    <div class="chat" aria-label="LINE 預約提醒排程（示意）">
+      <span class="ts">預約當下</span><div class="msg"><span class="av">NAPA</span><span class="bb">預約成功！${slotText()} 免費 AI 測拍，地點：${PLACE}。預約代碼 ${S.booking}。</span></div>
+      <span class="ts">${prevLabel()} 前一天提醒</span><div class="msg"><span class="av">NAPA</span><span class="bb">明天 ${S.time} 的 AI 測拍別忘了！店員會先備好 ${prodById(recs()[0]).name} 等 3 支拍。要改期直接回覆這則訊息。</span></div>
+      <span class="ts">當天 2 小時前</span><div class="msg"><span class="av">NAPA</span><span class="bb">今天 ${S.time} 見！到麗寶寵物區二樓 NAPA 專賣店報到。</span></div></div>
+    <button class="btn line" id="sendbk">${S.sent?'已存到 LINE 聊天室 ✓':'把預約存到 LINE 聊天室'}</button>
+    <a class="btn ghost" href="${calUrl()}" target="_blank" rel="noopener">加到 Google 行事曆</a>
     <a class="btn ghost" href="${MAPS}" target="_blank" rel="noopener">Google 地圖導航到麗寶</a>
     <button class="btn ghost" id="rebook">改約其他時段</button>`;
   const sd=S.date&&ds.find(d=>dkey(d)===S.date);
@@ -935,16 +953,14 @@ async function staffChat(){
 }
 async function sendScore(){
   const c=S.custCard||{g:S.game,v:gameById(S.game).v,n:L.name||'球友小綠',s:'shop'};
-  if(!canSend()){S.scoreSent=true;toast('預覽模式：在 LINE 裡開啟才會把成績卡傳到聊天室');return;}
-  try{await liff.sendMessages([scoreFlex(c)]);S.scoreSent=true;toast('成績卡已存到聊天室');}
-  catch(e){toast('傳送失敗：'+(e.message||e));}
+  const d=cardData(c);
+  const txt=`【NAPA AI 遊戲成績卡】\n${d.g.n}：${d.v}${d.g.of} ${d.g.unit}\n球友：${d.n}\n日期：${d.date}${d.rank?`\n當日最速榜：第 ${d.rank} 名`:''}\n適合你的拍：NAPA ${d.r.name}（${d.rt.name}）\n麗寶店內買拍一律 75 折\n預約免費 AI 測拍：https://liff.line.me/${LIFF_ID}?src=game`;
+  if(await toChat([scoreFlex(c)],txt,'成績卡已存到 LINE 聊天室')){S.scoreSent=true;render();}
 }
 async function sendGameBook(){
   const b=S.gbook,d=days().find(x=>dkey(x)===b.date);
   const txt=`【週末 AI 遊戲場｜預約成功】\n時間：${dlabel(d)} ${b.time}–${String(+b.time.slice(0,2)+1).padStart(2,'0')}:00\n場地：${b.court}\n集合：${MEET}\n費用：場地 NT$1,000${b.ai?'＋AI 遊戲 NT$199':''}\n預約代碼：${b.code}`;
-  if(!canSend()){S.gsent=true;toast('預覽模式：在 LINE 裡開啟才會把預約傳到聊天室');return;}
-  try{await liff.sendMessages([{type:'text',text:txt}]);S.gsent=true;toast('預約已傳到聊天室');}
-  catch(e){toast('傳送失敗：'+(e.message||e));}
+  if(await toChat([{type:'text',text:txt}],txt,'預約已存到 LINE 聊天室')){S.gsent=true;render();}
 }
 function drawQR(){
   const el=document.getElementById('cardqr');if(!el)return;
@@ -1093,7 +1109,7 @@ function bind(){
   on('#tobook',()=>go(2));
   all('[data-date]',b=>{S.date=b.dataset.date;S.time=null;render();});
   all('[data-time]',b=>{S.time=b.dataset.time;render();});
-  on('#book',()=>{S.booking=code();S.sent=false;render();});
+  on('#book',()=>{S.booking=code();S.sent=false;render();sendBooking();});
   on('#rebook',()=>{S.booking=null;render();});
   on('#sendbk',sendBooking);
   all('[data-aside]',b=>{if(!S.ab){S.aSide=b.dataset.aside;render();}});
