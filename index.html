@@ -6,7 +6,7 @@
 <title>NAPA 麗寶店 LINE 測拍導購</title>
 <script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Barlow+Condensed:wght@600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&family=Barlow+Condensed:wght@600;700&display=swap">
 <style>
 /* Layout: 手機尺寸的單欄 App，上方步驟列、中間畫面、下方店員/數據備註與導覽。
    Palette: court 球場綠、ball 螢光黃（只用在重點）、偏綠的中性色。 */
@@ -321,6 +321,107 @@ body.staff .brand .logo{background:var(--ball);color:var(--ball-ink)}
   .foot{max-width:900px}
 }
 @media (min-width:1280px){.screen [role="radiogroup"].games,.games{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* ===== 系統介面外觀：參考 NAPA 官網（白底、黑字、黑色主按鈕、綠→藍漸層點綴） ===== */
+:root,:root:not([data-theme="light"]),:root[data-theme="dark"]{
+  color-scheme:light;
+  --bg:#f4f5f7; --surface:#ffffff; --ink:#111318; --muted:#6b7280; --line:#e5e7eb;
+  --court:#111318; --court-ink:#ffffff; --ball:#c6e36b; --ball-ink:#111318;
+  --soft:#f1f5f9; --grey-bar:#c4c9d0; --good:#2563a8; --warn:#b45309; --info:#2563a8;
+  --gold:#4fb3c8; --chat:#a7bdd8; --cream:#f8fafc; --cream-ink:#334155;
+  --grad:linear-gradient(100deg,#b8d36a 0%,#7cc3a6 45%,#4fb0c9 100%);
+  --f-body:'Inter','Noto Sans TC','PingFang TC','Microsoft JhengHei',system-ui,sans-serif;
+  --f-num:'Inter','Noto Sans TC',system-ui,sans-serif;
+}
+body{font-size:15px;letter-spacing:.01em}
+.topbar{border-top:0;border-bottom:1px solid var(--line);background:#fff}
+.brand .logo{background:none;color:#111318;font-family:'Inter',sans-serif;font-weight:800;font-size:24px;letter-spacing:-.02em;padding:0;text-transform:lowercase}
+.brand .bt{border-left:1px solid var(--line);padding-left:10px}
+.brand .bt b{font-size:13.5px;font-weight:700}.brand .bt small{font-size:10.5px;letter-spacing:.04em}
+body.staff .topbar{border-top:0;background:#111318;border-bottom-color:#111318}
+body.staff .brand .logo{background:none;color:#fff}
+body.staff .brand .bt b{color:#fff}body.staff .brand .bt small{color:#9ca3af}body.staff .brand .bt{border-color:#374151}
+.screen{border-radius:12px;border:1px solid var(--line);box-shadow:0 1px 2px rgba(17,19,24,.04);padding:20px 18px}
+.screen h2{font-size:20px;font-weight:800;letter-spacing:-.01em}
+.lbl{color:var(--muted);font-weight:600;letter-spacing:.02em;font-size:12px}
+.btn{border-radius:8px;font-weight:600;font-size:15px;padding:13px 16px;letter-spacing:.02em}
+.btn.ghost{border-color:#d1d5db;background:#fff}
+.btn.ball{background:#111318;color:#fff}
+.btn.line{background:#06c755}
+.chip{border-radius:6px;border-color:#d1d5db;font-size:13px;padding:6px 12px}
+.chip[aria-pressed="true"]{background:#111318;color:#fff;border-color:#111318;font-weight:600}
+.opt{border-radius:8px;border-color:#e5e7eb}
+.opt[aria-checked="true"]{border-color:#111318;background:#fff;box-shadow:inset 0 0 0 1px #111318}
+.opt[aria-checked="true"] .dot{border-color:#111318;background:#111318}
+.opt[aria-checked="true"] .dot::after{background:#fff}
+.badge{background:var(--grad);color:#111318;border-radius:4px}
+.card,.srccard,.addf,.pick,.fs,.ab .side,.venue-card{border-radius:10px}
+.card.rx,.score{border:1px solid #111318;border-radius:12px}
+.rx .head,.score .top,.ticket,.status,.share{background:#111318}
+.rx .head{position:relative;padding-top:16px}
+.rx .head::before,.score .top::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--grad)}
+.score .top{position:relative}
+.rx .head small,.score .top small{color:#c6e36b}
+.rxm div,.aihud div{background:#f4f5f7;color:#111318;border:1px solid var(--line);border-radius:8px}
+.rxm small,.aihud small{color:var(--muted)}
+.rxm b,.aihud b{color:#111318}.rxm b span{color:var(--muted)}
+.score .top .big{color:#fff}
+.ticket{border-radius:12px;position:relative;overflow:hidden}
+.ticket::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--grad)}
+.ticket .amt{color:#fff}
+.status .big{color:#fff}
+.off75{background:var(--grad);color:#111318;border-radius:10px}
+.ok{background:#f1f5f9;border-radius:8px;border-left:3px solid #2563a8}
+.note{background:#f8fafc;border:1px solid var(--line);border-radius:8px}
+.notes{border-radius:10px;border-style:solid;background:#fff}
+.notes b{color:#111318}
+.prog{height:4px}.prog i{background:#111318}
+.ab .side.b{border-color:#111318}.ab .side.b b{color:#111318}
+.ab .vs{background:var(--grad);color:#111318}
+.fs.done{border-color:#e5e7eb}.fs.done .k{background:#111318;border-color:#111318}
+.fs.now{border-color:#111318;background:#fff}
+.quote{border-left-color:#4fb0c9}
+.day[aria-pressed="true"]{background:#111318}
+.slots .chip[aria-pressed="true"]{background:#111318;border-color:#111318}
+.msg .av{background:#111318}
+.msg .bb.card2 .h{background:#111318}
+.msg .bb.card2 .r b,.msg .bb.card2 .lk,.rx111 b{color:#2563a8}
+.lbr.me{background:#f1f5f9}.lbr.me .k{color:#111318}
+.vbtn.pri{background:#111318;border-color:#111318}
+.vmore{color:#111318;border-radius:8px}
+.entry button{border-radius:10px}
+.coupon{border-color:#111318;border-radius:10px}.coupon b{color:#111318}
+.tbl td{font-family:var(--f-num)}
+.pick .n{color:#111318}
+.steps button{border-radius:8px}
+.steps button.on{background:#111318;border-color:#111318}
+.steps button.on b{color:#c6e36b}
+.steps button.done:not(.on){border-color:#111318;color:#111318}.steps button.done:not(.on) b{color:#111318}
+.modes{border-radius:10px;border-color:var(--line)}
+.modes button{border-radius:7px;font-weight:600}
+.modes button[aria-selected="true"]{background:#111318;color:#fff}
+.modes button svg{display:none}
+/* 手機：分頁改成底部導覽列，像一般 App */
+@media (max-width:1023px){
+  body{padding-bottom:84px}
+  .tb-in{padding-bottom:10px}
+  #toast{bottom:96px!important}
+  .modes{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:1fr;gap:0;background:#fff;border:0;border-top:1px solid var(--line);border-radius:0;padding:6px max(8px,env(safe-area-inset-left,0px)) max(8px,env(safe-area-inset-bottom,0px))}
+  .modes button{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;padding:4px 2px;background:none!important;color:#9ca3af!important;border-radius:0}
+  .modes button svg{display:block;width:22px;height:22px}
+  .modes button[aria-selected="true"]{color:#111318!important}
+  body.staff .modes{background:#111318;border-top-color:#111318}
+  body.staff .modes button{color:#6b7280!important}
+  body.staff .modes button[aria-selected="true"]{color:#c6e36b!important}
+}
+@media (min-width:1024px){
+  .modes button{padding:8px 16px;border-radius:6px}
+  body.staff .modes button{color:#9ca3af}
+  body.staff .modes button[aria-selected="true"]{background:#fff;color:#111318}
+  body.staff .modes button:not([aria-selected="true"]):hover{background:#1f2937;color:#fff}
+  .screen{padding:28px 32px}
+  .steps button{border-radius:8px}
+}
 </style>
 </head>
 <body>
@@ -394,6 +495,8 @@ const PLACE='麗寶寵物區二樓 NAPA 專賣店／中央球場';
 /* ===== 資料 ===== */
 const MODES=IS_STAFF?[['test','測拍'],['checkout','結帳'],['card','發成績卡'],['admin','後台']]:[['flow','找好拍'],['game','AI 遊戲'],['borrow','借體驗拍']];
 const FOOT_STAFF=`拍價依 NAPA 官網（2026/12/2 查詢）：Firstlight、Sunrise 初階 NT$2,500，ForeverGrace 中階 NT$5,000，TIMELESS A1、B1 高階 NT$9,000。麗寶店內 75 折、免費 AI 測拍、週末 AI 遊戲場（場地 NT$1,000／小時，加 NT$199 玩 AI 遊戲）、NAPA 本店舊拍半價換高階拍、其他品牌舊拍免費回收、集點與遊戲獎勵皆為提案內容，須經百眾確認；門市售價以百眾為準。`;
+const ICONS={flow:'<path d="M5 20l6-6M14 4a6 6 0 1 1-4.2 10.2A6 6 0 0 1 14 4z"/>',game:'<rect x="3" y="7" width="18" height="11" rx="3"/><path d="M8 10v5M5.5 12.5h5M16 11.5h.01M18 13.5h.01"/>',borrow:'<path d="M4 12h12M12 8l4 4-4 4M20 5v14"/>',test:'<path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/>',checkout:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/>',card:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>',admin:'<path d="M4 20V10M10 20V4M16 20v-8M20 20H2"/>'};
+const ICON=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[k]||''}</svg>`;
 const CSTEPS=['加好友','測驗','預約','處方卡','會員'];
 const STEPS=[
   {n:'加好友',staff:'每個 QR code 都帶來源代碼，顧客不用下載 App。',data:'加入時自動記錄來源（哪支影片、哪個球場）；追蹤：各來源加入人數。'},
@@ -530,17 +633,17 @@ function rxFlex(forShare){
   const k=typeKey(),t=TYPES[k],r=prodById(recs()[0]),m=RXM[k];
   const rows=[['過網速度',m[0]+' km/h'],['離網高度',m[1]+' cm'],['進界結果',m[2]],['優點',t.plus],['待改善',t.minus],['推薦型號','NAPA '+r.name]];
   return {type:'flex',altText:`${L.name||'球友'}的球感處方卡`,contents:{type:'bubble',
-    header:{type:'box',layout:'vertical',backgroundColor:'#1f5a3a',contents:[
+    header:{type:'box',layout:'vertical',backgroundColor:'#111318',contents:[
       {type:'text',text:'NAPA 球感處方卡',color:'#d8e84a',weight:'bold',size:'xs'},
       {type:'text',text:`${L.name||'球友'}｜${t.name}`,color:'#f3f8f1',weight:'bold',size:'lg',wrap:true}]},
     body:{type:'box',layout:'vertical',spacing:'sm',contents:[
       ...rows.map(x=>({type:'box',layout:'baseline',spacing:'md',contents:[
-        {type:'text',text:x[0],size:'xs',color:'#2f7d4f',weight:'bold',flex:2},
+        {type:'text',text:x[0],size:'xs',color:'#2563a8',weight:'bold',flex:2},
         {type:'text',text:x[1],size:'sm',wrap:true,color:'#1b2a21',flex:5}]})),
       {type:'text',text:'麗寶店內買拍一律 75 折',size:'sm',weight:'bold',color:'#2a3300',margin:'md'},
       ...(forShare?[{type:'text',text:'朋友點下方按鈕，也能免費做球感測驗、預約 AI 測拍',wrap:true,size:'xs',color:'#5d6f63'}]:[])]},
     footer:{type:'box',layout:'vertical',contents:[
-      {type:'button',style:'primary',color:'#1f5a3a',action:{type:'uri',label:forShare?'我也要測球感':'預約免費 AI 測拍',uri:shareLink()}}]}}};
+      {type:'button',style:'primary',color:'#111318',action:{type:'uri',label:forShare?'我也要測球感':'預約免費 AI 測拍',uri:shareLink()}}]}}};
 }
 async function sendRx(){
   if(!canSend()){S.rxSent=true;toast('預覽模式：在 LINE 裡開啟才會把處方卡傳到聊天室');return;}
@@ -566,7 +669,7 @@ function canNext(){return S.step<4&&S.step<maxStep();}
 function go(i){if(IS_STAFF||i<0||i>maxStep())return;S.mode='flow';S.step=i;render();window.scrollTo({top:0,behavior:'smooth'});}
 function setMode(m){S.mode=m;render();window.scrollTo({top:0,behavior:'smooth'});}
 function stepsBar(){
-  $('#modes').innerHTML=MODES.map(m=>`<button role="tab" aria-selected="${S.mode===m[0]}" data-mode="${m[0]}">${m[1]}</button>`).join('');
+  $('#modes').innerHTML=MODES.map(m=>`<button role="tab" aria-selected="${S.mode===m[0]}" data-mode="${m[0]}">${ICON(m[0])}<span>${m[1]}</span></button>`).join('');
   $('#steps').classList.toggle('hide',IS_STAFF||S.mode!=='flow');
   $('#navbar').classList.toggle('hide',IS_STAFF||S.mode!=='flow');
   $('#notes').classList.toggle('hide',!IS_STAFF);
@@ -788,7 +891,7 @@ function scoreFlex(c){
   const d=cardData(c);
   const row=(k,v)=>({type:'box',layout:'baseline',spacing:'md',contents:[{type:'text',text:k,size:'xs',color:'#5d6f63',flex:2},{type:'text',text:String(v),size:'sm',color:'#1b2a21',wrap:true,flex:5}]});
   return {type:'flex',altText:`${d.n}的 NAPA AI 遊戲成績卡：${d.g.n} ${d.v}${d.g.of} ${d.g.unit}`,contents:{type:'bubble',
-    header:{type:'box',layout:'vertical',backgroundColor:'#16271d',paddingAll:'16px',contents:[
+    header:{type:'box',layout:'vertical',backgroundColor:'#111318',paddingAll:'16px',contents:[
       {type:'text',text:'NAPA AI GAME｜成績卡',color:'#d8e84a',weight:'bold',size:'xxs'},
       {type:'text',text:d.g.n,color:'#f3f8f1',weight:'bold',size:'lg'},
       {type:'box',layout:'baseline',contents:[
@@ -797,13 +900,13 @@ function scoreFlex(c){
     body:{type:'box',layout:'vertical',spacing:'sm',contents:[
       row('球友',d.n),row('日期',d.date),row('場次',d.s),...(d.rank?[row('當日最速榜',`第 ${d.rank} 名`)]:[]),
       {type:'separator',margin:'md'},
-      {type:'text',text:'適合你的拍',size:'xs',color:'#2f7d4f',weight:'bold',margin:'md'},
+      {type:'text',text:'適合你的拍',size:'xs',color:'#2563a8',weight:'bold',margin:'md'},
       {type:'text',text:`NAPA ${d.r.name}（${d.rt.name}）`,size:'sm',weight:'bold',wrap:true,color:'#1b2a21'},
       {type:'box',layout:'vertical',backgroundColor:'#d8e84a',cornerRadius:'8px',paddingAll:'10px',margin:'md',contents:[
         {type:'text',text:'麗寶店內買拍一律 75 折',size:'sm',weight:'bold',color:'#2a3300'},
         {type:'text',text:'想認真選拍？免費 AI 測拍',size:'xs',color:'#2a3300'}]}]},
     footer:{type:'box',layout:'vertical',spacing:'sm',contents:[
-      {type:'button',style:'primary',color:'#1f5a3a',height:'sm',action:{type:'uri',label:'預約免費 AI 測拍',uri:`https://liff.line.me/${LIFF_ID}?src=game`}},
+      {type:'button',style:'primary',color:'#111318',height:'sm',action:{type:'uri',label:'預約免費 AI 測拍',uri:`https://liff.line.me/${LIFF_ID}?src=game`}},
       {type:'button',style:'link',height:'sm',action:{type:'uri',label:'Google 地圖導航到麗寶',uri:MAPS}}]}}};
 }
 function staffCard(){return {g:S.sf.game,v:S.sf.score,n:S.sf.name.trim()||'球友',s:S.sf.session,d:new Date().toLocaleDateString('zh-TW')};}
