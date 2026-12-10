@@ -1104,22 +1104,22 @@ function vLane(){
   const ln=LANE_NAMES[S.lane]||'';
   if(!S.friend)return `<span class="lbl">AI 場地｜${ln}</span>
     <h2>先加 NAPA 好友，成績才傳得到你</h2>
-    <div class="note">加好友後按「我要上場」，打完 AI 會把成績卡直接傳到你的 LINE，不用找店員。</div>
+    <div class="note">加好友後按「我要上場」，打完 AI 會把成績卡傳到你的 LINE，下場拿給店員看，幫你挑最適合的拍。</div>
     <button class="btn line" id="addf">加入 NAPA LINE 好友</button>
     ${S.pendingFriend?'<span class="muted">加完好友回到這裡，會自動繼續。</span>':''}`;
   if(!S.laneIn)return `<span class="lbl">AI 場地｜${ln}</span>
     <h2>準備上場：${ln}</h2>
-    <div class="steps3"><div><b>1</b><span>按「我要上場」</span></div><div><b>2</b><span>照常打球，AI 自動記錄</span></div><div><b>3</b><span>成績卡自動傳到 LINE</span></div></div>
+    <div class="steps3"><div><b>1</b><span>按「我要上場」</span></div><div><b>2</b><span>照常打球，AI 自動記錄</span></div><div><b>3</b><span>收到成績卡，找店員試打推薦拍</span></div></div>
     <button class="btn" id="lanein">${S.laneBusy?'登記中…':'我要上場（'+ln+'）'}</button>
     <span class="muted" style="font-size:12px">登記後 30 分鐘內，這個場地的下一筆 AI 成績會傳給你。</span>`;
   if(!S.laneRes)return `<span class="lbl">AI 場地｜${ln}</span>
     <h2>已登記，開始打吧！</h2>
-    <div class="status"><span>${ln}｜登記時間</span><span>打完不用找店員，成績會自動傳到你的 LINE</span><span class="big">${hm(new Date(S.laneIn.t))}</span></div>
+    <div class="status"><span>${ln}｜登記時間</span><span>打完成績卡自動傳到 LINE，下場找店員免費試打推薦拍</span><span class="big">${hm(new Date(S.laneIn.t))}</span></div>
     <div class="wait"><i></i><span>${S.laneIn.demo?'預覽模式：在 LINE 裡開啟才會真的收到成績':'等待 AI 成績中…'}</span></div>
     <button class="btn ghost" id="lanere">換場地／重新登記</button>`;
   return `<span class="lbl">AI 場地｜${ln}</span>
     <h2>成績到了！</h2>
-    <span class="muted">同一張卡也已經傳到你的 LINE 聊天室。</span>
+    <div class="note">成績卡已傳到你的 LINE。<b>拿給店員看，現場免費試打推薦拍</b>，買拍 75 折。</div>
     ${resCardHtml(S.laneRes)}
     <button class="btn" id="lane2book">預約免費 AI 測拍</button>
     <button class="btn ghost" id="lanere">再玩一局</button>`;
@@ -1146,7 +1146,7 @@ function vAI(){
   const lanes=S.lanes?S.lanes.map(l=>`<div class="lane"><b>${l.name}</b><span>${l.waiting?`<i class="dot on"></i>${esc(l.waiting.name)}｜${l.waiting.min} 分鐘前上場`:'<i class="dot"></i>空場'}</span>${l.last?`<small>上一筆：${esc(l.last.name)}・${l.last.kind==='game'?esc(l.last.gameName)+' '+l.last.value+l.last.unit:'處方卡 '+esc(l.last.typeName)}</small>`:''}</div>`).join(''):'<span class="muted">按「更新場地狀態」看誰在場上</span>';
   return `<span class="lbl">店員｜AI 系統串接</span>
   <h2>AI 成績自動推播</h2>
-  <div class="note">客人上場前掃場邊 QR 登記 → AI 打完自動配對 → 成績卡直接推到客人 LINE。<b>店員不用輸入。</b></div>
+  <div class="note">客人上場前掃場邊 QR 登記 → AI 打完自動配對 → 成績卡直接推到客人 LINE。<b>店員不用輸入</b>，客人下場拿卡來，直接帶試打卡上的推薦拍。</div>
   <label class="fld"><span>店員密碼（只存在這支手機）</span><input id="skey" type="password" inputmode="numeric" autocomplete="off" value="${esc(skey())}" placeholder="輸入一次就記住"></label>
   <div class="lanes">${lanes}</div>
   ${S.laneErr?`<span class="muted" style="color:#b42318">${esc(S.laneErr)}</span>`:''}
