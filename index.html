@@ -469,6 +469,20 @@ details summary{cursor:pointer;font-weight:700;font-size:14px}
 .lbrow .tx b{font-size:16px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lbrow .tx span{font-size:13px;color:#d6e3dc;white-space:nowrap}
 .lbrow .lbtag{align-self:flex-start;margin-top:3px;font-size:11px;font-weight:700;color:#f2cf63;border:1px solid #c9a646;border-radius:999px;padding:2px 8px;white-space:nowrap;background:transparent}
 @media (min-width:1024px){.lbx{max-width:560px;width:100%;margin:0 auto}.lbx .av{width:88px;height:88px}.lbp.n1 .av{width:112px;height:112px}}
+/* ===== v28 客人名單 ===== */
+.priv{font-size:11.5px;color:var(--muted);line-height:1.5;margin:6px 2px 0}
+.ktiles{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.ktiles div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 4px;text-align:center;display:flex;flex-direction:column;gap:2px}
+.ktiles b{font-family:var(--f-num);font-size:20px}.ktiles span{font-size:11.5px;color:var(--muted)}
+.clist{display:flex;flex-direction:column}
+.clist .c{display:flex;flex-direction:column;gap:5px;padding:9px 0;border-bottom:1px solid var(--line)}
+.clist .c:last-child{border-bottom:0}
+.clist .n{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.clist .n span{font-size:12px;color:var(--muted)}
+.clist .tg{display:flex;flex-wrap:wrap;gap:5px}
+.clist .tg i{font-style:normal;font-size:11.5px;padding:2px 8px;border-radius:99px;background:var(--cream);color:var(--cream-ink)}
+.clist .tg i.s{background:var(--ball,#c8e36b);color:#1b2a21;font-weight:700}
+.cpick .chips{margin-top:6px}.cpick .chip small{color:var(--muted);font-size:11px}
 /* ===== v27 新版面（顏色不變） ===== */
 .screen{border:0!important;border-radius:20px!important;box-shadow:0 6px 24px rgba(17,19,24,.06)!important;gap:14px}
 .screen h2{font-size:24px!important;line-height:1.25;font-weight:900!important;letter-spacing:-.02em}
@@ -641,11 +655,11 @@ async function initLiff(){
     L.ready=true;L.inClient=liff.isInClient();L.loggedIn=liff.isLoggedIn();
     if(L.loggedIn){const p=await liff.getProfile();L.name=p.displayName;L.pic=p.pictureUrl||null;await checkFriend();}
   }catch(e){L.err='LIFF 初始化失敗：'+(e.message||e);}
-  readParams();lbar();render();
+  readParams();trackJoin();lbar();render();
 }
 async function checkFriend(){
   if(!OA_ID||!L.ready||!L.loggedIn)return;
-  try{const f=await liff.getFriendship();L.isFriend=!!f.friendFlag;if(L.isFriend&&!S.friend){S.friend=true;render();if(S.mode==='flow'&&S.step===0)setTimeout(()=>go(1),700);}}catch(e){}
+  try{const f=await liff.getFriendship();L.isFriend=!!f.friendFlag;if(L.isFriend&&L.name)setTimeout(trackJoin,0);if(L.isFriend&&!S.friend){S.friend=true;render();if(S.mode==='flow'&&S.step===0)setTimeout(()=>go(1),700);}}catch(e){}
 }
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkFriend();});
 function addFriend(){
@@ -700,7 +714,7 @@ const STEPS=[
 const MODE_NOTES={
   game:{staff:'不印紙本：客人先加好友，玩完由店員在「店員發卡」輸入成績，用 LINE 直接傳成績卡。',data:'成績卡帶來源代碼「AI 遊戲成績卡」；追蹤：發卡數 → 預約測拍；遊戲場預約數 × 時段使用率。'},
   borrow:{staff:'體驗拍拍柄貼 QR，掃碼登記才能借；限時歸還。',data:'每個球場一組來源代碼；追蹤：各球場借用數 → 到店 → 成交。'},
-  admin:{staff:'第 2 個月底依來源與球場檢查，決定要不要放量。',data:'以下數字為示意，正式版接 LINE 後台與門市 POS。'},
+  admin:{staff:'第 2 個月底依來源與球場檢查，決定要不要放量。',data:'載入名單後是真實數字：客人加好友、測驗、預約、上場、成交都會自動記到 Google 試算表。'},
   test:{staff:'只說「初階板面較硬、需要較大力量；中階以上較彈、出力輕鬆」，讓客人自己感受。處方卡先肯定一個優點，再點一個待改善，最後對應推薦型號；不做健康或療效宣稱。',data:'AI 辨識過網速度、離網高度、進界結果；處方卡用 LINE 傳給客人。'},
   checkout:{staff:'店內一律 75 折；NAPA 本店舊拍送檢確認無人為損壞，才能半價換高階拍。現場免費代纏握把布。',data:'結帳自動綁定 LINE 會員；追蹤：成交、舊拍換購與回收數。'},
   card:{staff:'不印紙本：客人先加好友，玩完輸入成績，用 LINE 直接傳成績卡。',data:'成績卡帶來源代碼「AI 遊戲成績卡」；追蹤：發卡數 → 預約測拍。'}
@@ -906,7 +920,7 @@ function v0(){
   <div class="addf deskonly">${qr(true)}<div class="tx"><b>用手機掃碼也可以</b><span class="muted">在 LINE 裡打開，加好友後開始測驗</span></div></div>
   ${S.friend?`<div class="ok">✓ 已加入好友，自動記錄來源：${srcLabel()}</div>`
     :S.pendingFriend?`<div class="note">加好友後回到這裡，會自動開始測驗。</div><button class="btn line" id="addf">還沒加？再開一次加好友畫面</button>`
-    :`<button class="btn line" id="addf">加入 NAPA 好友，開始測驗</button>`}`;
+    :`<button class="btn line" id="addf">加入 NAPA 好友，開始測驗</button><p class="priv">加好友即表示同意 NAPA 記錄你的 LINE 暱稱、測驗、預約與成績，只用來推薦球拍和提醒，不提供給第三方。</p>`}`;
 }
 function v1(){
   if(quizDone()&&S.qi>=QUIZ.length){
@@ -1030,6 +1044,7 @@ function v5(){
     ${b.old==='other'?'<div class="ok">舊拍已收下：堪用的經協會媒合捐給學校、社區；不堪用的回收處理。</div>':''}
     ${b.old==='napa'?'<div class="ok">NAPA 舊拍已送檢，確認無人為損壞後完成半價換購。</div>':''}
     <div class="card"><b>留下 Google 評論</b><span class="muted">分享你的測拍經驗，幫其他球友找到適合的拍。（評論不送贈品）</span><a class="btn ghost" href="${MAPS}" target="_blank" rel="noopener">到 Google 地圖寫評論</a></div>
+    ${S.ck?(S.soldOk===true?'<div class="ok">✓ 已記到客人名單（成交）</div>':S.soldOk===false?'<p class="warn">沒記到客人名單，請稍後到後台確認</p>':'<span class="muted">記錄到客人名單中…</span>'):''}
     <button class="btn ghost" id="redo">下一位客人</button>`;}
   if(S.declined)return `<h2>客人先不買</h2>
     <div class="ok">處方卡已在客人的 LINE。之後到麗寶店內買拍，一樣 75 折。（示意）</div>
@@ -1046,6 +1061,7 @@ function v5(){
   ${S.old==='napa'?`<span class="muted">先買入門，愛上再升級：NAPA 本店舊拍送檢確認「無人為損壞」，即可半價換高階拍。</span>
     <button class="opt" role="checkbox" aria-checked="${S.inspect}" id="inspect"><span class="dot"></span><span class="t"><b>店員已送檢：無人為損壞</b><small>未通過就改用店內 75 折</small></span></button>`:''}
   ${S.old==='other'?'<span class="muted">其他品牌舊拍免費回收：堪用的經協會媒合捐給學校、社區，不堪用的回收處理。</span>':''}
+  ${API?custPick():''}
   ${sumHtml(lines,t,'應付')}
   ${note?`<p class="warn">${note}</p>`:''}
   <button class="btn ball" id="buy" ${S.old==='napa'&&p.tier==='高階'&&!S.inspect?'disabled':''}>確認購買</button>
@@ -1265,6 +1281,9 @@ async function api(body){
   const j=await r.json();if(!j.ok)throw new Error(j.err||'後端錯誤');return j;
 }
 function idTok(){try{return L.ready&&liff.getIDToken();}catch(e){return null;}}
+/* 客人名單：加好友、測驗、預約自動寫進店內名單（只在 LINE 裡、已登入時） */
+function trackEv(ev,x){const t=idTok();if(IS_STAFF||!API||!t)return;api(Object.assign({action:'track',idToken:t,ev,name:L.name},x||{})).catch(()=>{});}
+function trackJoin(){if(!L.isFriend||S.joinSent)return;S.joinSent=true;trackEv('join',{src:S.src||'',consent:true});}
 function resCardHtml(r){
   if(r.kind==='game')return cardHtml({g:r.game,v:r.value,n:r.name,s:'shop',d:new Date(r.t).toLocaleDateString('zh-TW')});
   return `<div class="card rx"><div class="head"><small>NAPA PRESCRIPTION｜AI 自動記錄</small><b>球感處方卡</b><span>${esc(r.name)}｜${esc(r.typeName)}</span></div>
@@ -1333,6 +1352,27 @@ async function simSend(){
   catch(e){S.aiLast=null;toast(e.message||String(e));}
   S.aiBusy=false;refreshLanes();
 }
+async function loadCust(){
+  if(!API){toast('後端尚未設定');return;}
+  if(!skey()){toast('先輸入店員密碼');return;}
+  S.custBusy=true;render();
+  try{const j=await api({action:'customers',key:skey()});S.cust=j;S.custErr=null;}catch(e){S.custErr=e.message||String(e);}
+  S.custBusy=false;render();
+}
+async function markSold(p,amount){
+  if(!S.ck||!API)return;
+  try{await api({action:'sold',key:skey(),k:S.ck,prod:p,amount});S.soldOk=true;toast('已記到客人名單：成交');loadCust();}
+  catch(e){S.soldOk=false;toast(e.message||String(e));}
+  render();
+}
+function skeyFld(){return `<label class="fld"><span>店員密碼（只存在這支手機）</span><input id="skey" type="password" inputmode="numeric" autocomplete="off" value="${esc(skey())}" placeholder="輸入一次就記住"></label>`;}
+function custPick(){
+  const L2=S.cust?S.cust.list.slice(0,8):null;
+  return `<div class="card cpick"><b>這位客人是誰？</b><span class="muted">選了，成交會自動記到客人名單</span>
+  ${L2?(L2.length?`<div class="chips" role="radiogroup" aria-label="客人">${L2.map(c=>`<button class="chip" role="radio" aria-checked="${S.ck===c.k}" aria-pressed="${S.ck===c.k}" data-ck="${esc(c.k)}">${esc(c.name)}${c.type?`<small>・${esc(c.type)}</small>`:''}</button>`).join('')}</div>`:'<span class="muted">名單還沒有客人</span>')
+     :`${skey()?'':skeyFld()}<button class="btn ghost" id="loadc">${S.custBusy?'載入中…':'載入客人名單'}</button>`}
+  ${S.custErr?`<p class="warn">${esc(S.custErr)}</p>`:''}</div>`;
+}
 function laneQR(n){try{const q=qrcode(0,'M');q.addData(`https://liff.line.me/${LIFF_ID}?lane=${n}`);q.make();return q.createSvgTag(3,2);}catch(e){return '<span class="muted">QR 需連網產生</span>';}}
 function vAI(){
   const a=S.ai,g=gameById(a.game);
@@ -1385,15 +1425,36 @@ function vBorrow(){
 
 /* ===== 後台數據 ===== */
 function vAdmin(){
+  const c=S.cust;
+  const head=`<span class="lbl">後台｜客人名單</span><h2>導購漏斗</h2>
+  ${skeyFld()}
+  <button class="btn ghost" id="loadc">${S.custBusy?'載入中…':c?'重新整理':'載入最新名單'}</button>
+  ${S.custErr?`<p class="warn">${esc(S.custErr)}</p>`:''}`;
+  if(c){
+    const f=c.funnel,t=f.reduce((a,x)=>({join:a.join+x.join,quiz:a.quiz+x.quiz,book:a.book+x.book,visit:a.visit+x.visit,sold:a.sold+x.sold,amount:a.amount+x.amount}),{join:0,quiz:0,book:0,visit:0,sold:0,amount:0});
+    const tiles=[['好友',t.join],['做完測驗',t.quiz],['預約',t.book],['上場',t.visit],['成交',t.sold]];
+    return head+`<div class="ktiles">${tiles.map(x=>`<div><b>${x[1]}</b><span>${x[0]}</span></div>`).join('')}</div>
+    <span class="muted">成交金額合計 ${fmt(t.amount)}・好友 → 成交 ${t.join?Math.round(t.sold/t.join*100):0}%</span>
+    <div class="card"><b>各來源</b>
+    <table class="tbl"><thead><tr><th>來源</th><th>好友</th><th>測驗</th><th>預約</th><th>上場</th><th>成交</th></tr></thead>
+    <tbody>${f.map(x=>`<tr><td>${esc(x.src)}</td><td>${x.join}</td><td>${x.quiz}</td><td>${x.book}</td><td>${x.visit}</td><td>${x.sold}</td></tr>`).join('')||'<tr><td colspan="6">還沒有資料</td></tr>'}</tbody></table></div>
+    <div class="card"><b>最近的客人</b>
+    <div class="clist">${c.list.slice(0,30).map(x=>`<div class="c"><div class="n"><b>${esc(x.name)}</b><span>${esc(x.src)}・${esc(x.joined.slice(5))} 加入</span></div>
+      <div class="tg">${x.type?`<i>${esc(x.type)}</i>`:''}${x.slot?`<i>預約 ${esc(x.slot.slice(5))}</i>`:''}${x.visits?`<i>上場 ${x.visits} 次</i>`:''}${x.sold?`<i class="s">成交 ${esc(x.item)}</i>`:''}</div></div>`).join('')||'<span class="muted">還沒有客人</span>'}</div></div>
+    <a class="btn ghost" href="${esc(c.sheetUrl)}" target="_blank" rel="noopener">打開完整名單（Google 試算表）</a>
+    <span class="muted">名單只給店長和店員看，請勿轉傳。只記 LINE 暱稱與互動紀錄，不收電話、生日。</span>`;
+  }
+  return head+`<span class="muted">輸入店員密碼，按「載入最新名單」看真實數字。下面是開幕第 2 個月的目標示意。</span>`+vAdminDemo();
+}
+function vAdminDemo(){
   const rows=[['短影音',420,260,96,71,30],['網紅互惠影片',180,120,48,36,16],['Google 地圖',150,88,40,33,15],['合作球場體驗拍',210,140,62,50,24],['福容住客體驗券',60,30,10,8,3],['AI 遊戲成績卡',260,150,58,45,19],['店內 POP',120,95,44,40,21]];
   const sum=rows.reduce((a,r)=>a.map((v,i)=>i?v+r[i]:v),['合計',0,0,0,0,0]);
   const goals=[['LINE 好友',sum[1],1500],['到店體驗（人次）',1960,5200],['AI 測拍',sum[3],780],['成交',sum[5],328]];
-  return `<span class="lbl">後台｜示意數字</span>
-  <h2>導購漏斗（開幕第 2 個月）</h2>
+  return `<div class="card"><b>示意：導購漏斗（開幕第 2 個月）</b>
   <table class="tbl"><thead><tr><th>來源</th><th>加入</th><th>測驗</th><th>預約</th><th>到店</th><th>成交</th></tr></thead>
   <tbody>${rows.map(r=>`<tr><td>${r[0]}</td>${r.slice(1).map(v=>`<td>${v}</td>`).join('')}</tr>`).join('')}
   <tr><td><b>合計</b></td>${sum.slice(1).map(v=>`<td><b>${v}</b></td>`).join('')}</tr></tbody></table>
-  <span class="muted" style="font-size:12px">回購：已購會員 30 天內再消費 27%（場地、課程、耗材）。</span>
+  <span class="muted" style="font-size:12px">回購：已購會員 30 天內再消費 27%（場地、課程、耗材）。</span></div>
   <div class="card"><b>合作球場（體驗拍）</b>
   <table class="tbl"><thead><tr><th>球場</th><th>借用</th><th>加入</th><th>到店</th><th>成交</th></tr></thead>
   <tbody><tr><td>北區國民運動中心 C01</td><td>148</td><td>126</td><td>31</td><td>15</td></tr><tr><td>朝馬匹克王 C02</td><td>97</td><td>84</td><td>19</td><td>9</td></tr></tbody></table></div>
@@ -1411,13 +1472,13 @@ function bind(){
   all('[data-court]',b=>{S.court=b.dataset.court;render();});
   on('#addf',addFriend);
   all('[data-ans]',b=>{S.ans[Math.min(S.qi,QUIZ.length-1)]=+b.dataset.ans;render();});
-  on('#qnext',()=>{if(S.qi===1&&S.ans[1]!==null&&!S.ab)S.aSide=S.ans[1]<=1?'shop':'own';S.qi++;render();});
+  on('#qnext',()=>{if(S.qi===1&&S.ans[1]!==null&&!S.ab)S.aSide=S.ans[1]<=1?'shop':'own';S.qi++;render();if(S.qi===QUIZ.length)trackEv('quiz',{type:typeKey(),rec:recs()[0]});});
   on('#qprev',()=>{S.qi=Math.max(0,S.qi-1);render();});
   on('#requiz',()=>{S.qi=0;S.ans=[null,null,null,null,null];S.prod=null;render();});
   on('#tobook',()=>go(2));
   all('[data-date]',b=>{S.date=b.dataset.date;S.time=null;render();});
   all('[data-time]',b=>{S.time=b.dataset.time;render();});
-  on('#book',()=>{S.booking=code();S.sent=false;render();sendBooking();});
+  on('#book',()=>{S.booking=code();S.sent=false;render();sendBooking();trackEv('book',{slot:`${S.date} ${S.time}`,code:S.booking});});
   on('#rebook',()=>{S.booking=null;render();});
   on('#sendbk',sendBooking);
   all('[data-aside]',b=>{if(!S.ab){S.aSide=b.dataset.aside;render();}});
@@ -1432,9 +1493,9 @@ function bind(){
   all('[data-prod]',b=>{S.prod=b.dataset.prod;render();});
   all('[data-old]',b=>{S.old=b.dataset.old;S.inspect=false;render();});
   on('#inspect',()=>{S.inspect=!S.inspect;render();});
-  on('#buy',()=>{const t=total();S.bought={code:code(),lines:t.lines,t:t.t,old:S.old};S.declined=false;render();});
+  on('#buy',()=>{const t=total();S.bought={code:code(),lines:t.lines,t:t.t,old:S.old};S.declined=false;S.soldOk=null;render();markSold(t.p.id,t.t);});
   on('#decline',()=>{S.declined=true;render();});
-  on('#redo',()=>{S.bought=null;S.declined=false;render();});
+  on('#redo',()=>{S.bought=null;S.declined=false;S.ck=null;S.soldOk=null;render();});
   all('[data-venue]',b=>{S.venue=b.dataset.venue;S.vall=false;render();});
   on('#vmore',()=>{S.vall=!S.vall;render();});
   on('#restart',()=>{Object.assign(S,INIT());render();window.scrollTo({top:0,behavior:'smooth'});});
@@ -1461,6 +1522,8 @@ function bind(){
   on('#lanere',()=>{S.laneIn=null;S.laneRes=null;render();});
   on('#lane2book',()=>{S.mode='flow';go(quizDone()?2:1);});
   const sk=$('#skey');if(sk)sk.oninput=e=>setSkey(e.target.value.trim());
+  on('#loadc',loadCust);
+  all('[data-ck]',b=>{S.ck=S.ck===b.dataset.ck?null:b.dataset.ck;render();});
   on('#lanesref',refreshLanes);
   all('[data-ailane]',b=>{S.ai.lane=b.dataset.ailane;render();});
   all('[data-aikind]',b=>{S.ai.kind=b.dataset.aikind;render();});
@@ -1487,7 +1550,7 @@ function render(){
   $('#notes').innerHTML=st?`<span><b>店員：</b>${st.staff}</span><span><b>數據：</b>${st.data}</span>`:'';
   document.body.classList.toggle('staff',IS_STAFF);
   $('#bt').innerHTML=IS_STAFF?'<b>麗寶店 店員工具</b><small>STAFF・原型示意</small>':'<b>麗寶店</b><small>匹克球選拍・LINE</small>';
-  $('#foot').textContent=IS_STAFF?FOOT_STAFF:'拍價依 NAPA 官網（2026/12/2）。75 折、免費測拍等優惠為黑客松提案示意，以門市公告為準。';
+  $('#foot').textContent=IS_STAFF?FOOT_STAFF:'拍價依 NAPA 官網（2026/12/2）。75 折、免費測拍等優惠為黑客松提案示意，以門市公告為準。個資說明：加好友即表示同意 NAPA 記錄你的 LINE 暱稱、測驗、預約與成績，只用來推薦球拍和提醒，不提供給第三方。';
   $('#prev').disabled=S.step===0;
   $('#next').disabled=!canNext();
   $('#next').textContent=S.step===4?'已是最後一步':'下一步';
