@@ -422,6 +422,24 @@ body.staff .brand .bt b{color:#fff}body.staff .brand .bt small{color:#9ca3af}bod
   .screen{padding:28px 32px}
   .steps button{border-radius:8px}
 }
+/* 上場登記 × AI 推播 */
+.steps3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.steps3 div{background:var(--surface,#fff);border:1px solid var(--line,#e3e5df);border-radius:14px;padding:12px 10px;display:flex;flex-direction:column;gap:6px;font-size:13px;line-height:1.4}
+.steps3 b{width:26px;height:26px;border-radius:13px;background:#111318;color:#c6e36b;display:flex;align-items:center;justify-content:center;font-size:14px}
+.wait{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--muted,#5b6058)}
+.wait i{width:12px;height:12px;border-radius:6px;background:#2563a8;animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.25;transform:scale(.8)}50%{opacity:1;transform:scale(1.1)}}
+@media (prefers-reduced-motion:reduce){.wait i{animation:none}}
+.lanes{display:flex;flex-direction:column;gap:8px}
+.lane{border:1px solid var(--line,#e3e5df);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;background:var(--surface,#fff)}
+.lane b{font-size:15px}.lane span{font-size:14px;display:flex;align-items:center;gap:6px}.lane small{font-size:12px;color:var(--muted,#5b6058)}
+.dot{width:9px;height:9px;border-radius:5px;background:#c9ccc5;display:inline-block}.dot.on{background:#16a34a}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+details.qrs,details.manual{border:1px solid var(--line,#e3e5df);border-radius:14px;padding:12px;background:var(--surface,#fff)}
+details summary{cursor:pointer;font-weight:700;font-size:14px}
+.qrrow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px;text-align:center}
+.qrrow div{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:13px}.qrrow small{color:var(--muted,#5b6058);font-size:11px}
+.qrbox svg{width:100%;height:auto;max-width:120px;background:#fff}
 </style>
 </head>
 <body>
@@ -447,6 +465,9 @@ const LIFF_ID='2012595083-WPWNGeSj';
 const SHOP_URL='';
 /* NAPA 官方帳號 ID（@ 開頭）。填了之後，加好友按鈕會開官方帳號的加好友畫面，並自動檢查是否已是好友 */
 const OA_ID='@531xyvvh';
+/* AI 推播後端（Google Apps Script 網頁應用程式 /exec 網址） */
+const API='https://script.google.com/macros/s/AKfycbxbCYVxvRAX3Nz1NtdT51t4qTRylB3siUi9XosZWPKF-P7jpGPZUgkQhJVzhKJPhAei/exec';
+const LANE_NAMES={'1':'1 號場','2':'2 號場','3':'3 號場'};
 /* 來源參數：QR code 連結加上 ?src=代碼（球場再加 &court=代碼），例如
    https://liff.line.me/2012595083-WPWNGeSj?src=court&court=north */
 const L={ready:false,inClient:false,loggedIn:false,name:null,err:null};
@@ -473,7 +494,7 @@ function addFriend(){
     try{liff.openWindow({url,external:false});}catch(e){location.href=url;}
     S.pendingFriend=true;render();return;
   }
-  S.friend=true;render();setTimeout(()=>go(1),700);
+  S.friend=true;render();if(S.mode==='flow')setTimeout(()=>go(1),700);
 }
 function lbar(){
   const el=document.getElementById('lbar');if(!el)return;
@@ -596,7 +617,7 @@ const WD='日一二三四五六';
 function slotsFor(d){const w=d.getDay();if(w===5)return ['18:30','19:30','20:30'];if(w===6||w===0)return ['10:00','13:00','15:00','17:00'];return [];}
 
 /* ===== 狀態 ===== */
-const INIT=()=>({mode:IS_STAFF?'test':'flow',stype:null,step:0,toast:null,src:'sv12',court:'north',friend:false,qi:0,ans:[null,null,null,null,null],date:null,time:null,booking:null,sent:false,
+const INIT=()=>({ai:{lane:'1',kind:'game',game:'speed',value:58.3,speed:30.5,height:36.2,inb:'IN'},lanes:null,mode:IS_STAFF?'test':'flow',stype:null,step:0,toast:null,src:'sv12',court:'north',friend:false,qi:0,ans:[null,null,null,null,null],date:null,time:null,booking:null,sent:false,
   aSide:'own',ab:0,running:false,rxSent:false,share:false,consent:false,prod:null,old:'none',inspect:false,bought:null,declined:false,venue:'全部',vall:false,
   game:'speed',gtab:'card',custCard:null,gdate:null,gtime:null,gcourt:null,gai:true,gbook:null,gsent:false,gtaken:[],sf:{name:'',game:'speed',score:'',session:'shop'},sfSent:false,claimed:false,board:'speed',scoreSent:false,bcourt:'north',borrowed:null,returned:false,remindShown:false});
 const S=INIT();
@@ -646,6 +667,8 @@ function readParams(){
   if(src&&SOURCES.some(s=>s.id===src)&&!S.paramDone){S.src=src;if(!IS_STAFF&&src==='game')S.mode='game';if(!IS_STAFF&&src==='court')S.mode='borrow';}
   if(court&&COURTS.some(c=>c.id===court)&&!S.paramDone){S.court=court;S.bcourt=court;}
   if(!IS_STAFF&&q.get('card')==='1'&&!S.cardDone){S.cardDone=true;S.mode='game';S.gtab='card';S.custCard={g:q.get('g')||'speed',v:q.get('v')||'',n:q.get('n')||'球友',s:q.get('s')||'shop',d:q.get('d')||''};}
+  const lane=q.get('lane');
+  if(!IS_STAFF&&lane&&LANE_NAMES[lane]&&!S.laneDone){S.laneDone=true;S.lane=lane;S.mode='lane';}
   if(src||court)S.paramDone=true;
 }
 const offBox=(txt)=>`<div class="off75"><span class="n">75<small>折</small></span><span><b>麗寶店內買拍一律 75 折</b><br>${txt||'推薦款到店現場購買都適用'}</span></div>`;
@@ -1032,7 +1055,7 @@ function sfDyn(){
 }
 function vGStaff(){
   const g=gameById(S.sf.game);
-  return `<span class="lbl">店員｜傳送成績卡</span>
+  return vAI()+`<details class="manual"><summary>備用：AI 沒連上時，手動輸入成績</summary><div style="display:flex;flex-direction:column;gap:14px;margin-top:12px">
   <h2>輸入成績，用 LINE 傳給客人</h2>
   <label class="fld"><span>客人暱稱</span><input id="sfname" type="text" maxlength="16" placeholder="例如：小綠" value="${esc(S.sf.name)}"></label>
   <span class="muted">遊戲</span>
@@ -1041,14 +1064,105 @@ function vGStaff(){
   <span class="muted">場次</span>
   <div class="chips" role="radiogroup" aria-label="場次">${Object.entries(SESS).map(([k,v])=>`<button class="chip" role="radio" aria-pressed="${S.sf.session===k}" data-sfsess="${k}">${v}</button>`).join('')}</div>
   <div id="sfdyn" style="display:flex;flex-direction:column;gap:14px">${sfDyn()}</div>
-  <button class="btn ghost" id="sfnext">下一位客人</button>
-  <p class="muted" style="font-size:12px">原型用店員的 LINE 傳送；正式版接 LINE 官方帳號 Messaging API，由官方帳號推送給已加好友的客人。</p>`;
+  <button class="btn ghost" id="sfnext">下一位客人</button></div></details>`;
 }
 function bindStaff(){
   const on=(sel,fn)=>{const el=document.querySelector(sel);if(el)el.onclick=fn;};
   on('#sfshare',staffShare);on('#sfchat',staffChat);drawQR();
 }
 
+/* ===== 上場登記 × AI 自動推播 ===== */
+async function api(body){
+  if(!API)throw new Error('後端尚未設定');
+  const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)});
+  const j=await r.json();if(!j.ok)throw new Error(j.err||'後端錯誤');return j;
+}
+function idTok(){try{return L.ready&&liff.getIDToken();}catch(e){return null;}}
+function resCardHtml(r){
+  if(r.kind==='game')return cardHtml({g:r.game,v:r.value,n:r.name,s:'shop',d:new Date(r.t).toLocaleDateString('zh-TW')});
+  return `<div class="card rx"><div class="head"><small>NAPA PRESCRIPTION｜AI 自動記錄</small><b>球感處方卡</b><span>${esc(r.name)}｜${esc(r.typeName)}</span></div>
+    <div class="rxm"><div><span>過網速度</span><b>${r.speed}</b><small>km/h</small></div><div><span>離網高度</span><b>${r.height}</b><small>cm</small></div><div><span>進界結果</span><b>${esc(r.inb)}</b></div></div>
+    <div class="rx111"><div><span>一個優點</span><b>${esc(r.plus)}</b></div><div><span>一個待改善</span><b>${esc(r.minus)}</b></div><div><span>推薦型號</span><b>NAPA ${esc(r.rec)}</b></div></div>${offBox('憑這張處方卡到麗寶現場購買')}</div>`;
+}
+let lanePoll=null;
+function startPoll(){
+  clearInterval(lanePoll);
+  lanePoll=setInterval(async()=>{
+    if(S.mode!=='lane'||!S.laneIn||S.laneRes||S.laneIn.demo){clearInterval(lanePoll);return;}
+    try{const j=await api({action:'mine',idToken:idTok(),since:S.laneIn.t});if(j.results.length){S.laneRes=j.results[j.results.length-1];clearInterval(lanePoll);toast('AI 成績已傳到你的 LINE');}}catch(e){}
+  },5000);
+}
+async function laneCheckin(){
+  if(S.laneBusy)return;
+  if(!L.ready||!API){S.laneIn={t:Date.now(),demo:true,laneName:LANE_NAMES[S.lane]};render();return;}
+  S.laneBusy=true;render();
+  try{const j=await api({action:'checkin',idToken:idTok(),lane:S.lane,name:L.name});S.laneIn=j;S.laneRes=null;toast('已登記'+j.laneName+'，打完成績會自動傳到 LINE');startPoll();}
+  catch(e){toast('登記失敗：'+(e.message||e));}
+  S.laneBusy=false;render();
+}
+function vLane(){
+  const ln=LANE_NAMES[S.lane]||'';
+  if(!S.friend)return `<span class="lbl">AI 場地｜${ln}</span>
+    <h2>先加 NAPA 好友，成績才傳得到你</h2>
+    <div class="note">加好友後按「我要上場」，打完 AI 會把成績卡直接傳到你的 LINE，不用找店員。</div>
+    <button class="btn line" id="addf">加入 NAPA LINE 好友</button>
+    ${S.pendingFriend?'<span class="muted">加完好友回到這裡，會自動繼續。</span>':''}`;
+  if(!S.laneIn)return `<span class="lbl">AI 場地｜${ln}</span>
+    <h2>準備上場：${ln}</h2>
+    <div class="steps3"><div><b>1</b><span>按「我要上場」</span></div><div><b>2</b><span>照常打球，AI 自動記錄</span></div><div><b>3</b><span>成績卡自動傳到 LINE</span></div></div>
+    <button class="btn" id="lanein">${S.laneBusy?'登記中…':'我要上場（'+ln+'）'}</button>
+    <span class="muted" style="font-size:12px">登記後 30 分鐘內，這個場地的下一筆 AI 成績會傳給你。</span>`;
+  if(!S.laneRes)return `<span class="lbl">AI 場地｜${ln}</span>
+    <h2>已登記，開始打吧！</h2>
+    <div class="status"><span>${ln}｜登記時間</span><span>打完不用找店員，成績會自動傳到你的 LINE</span><span class="big">${hm(new Date(S.laneIn.t))}</span></div>
+    <div class="wait"><i></i><span>${S.laneIn.demo?'預覽模式：在 LINE 裡開啟才會真的收到成績':'等待 AI 成績中…'}</span></div>
+    <button class="btn ghost" id="lanere">換場地／重新登記</button>`;
+  return `<span class="lbl">AI 場地｜${ln}</span>
+    <h2>成績到了！</h2>
+    <span class="muted">同一張卡也已經傳到你的 LINE 聊天室。</span>
+    ${resCardHtml(S.laneRes)}
+    <button class="btn" id="lane2book">預約免費 AI 測拍</button>
+    <button class="btn ghost" id="lanere">再玩一局</button>`;
+}
+/* 店員端：AI 系統串接 */
+function skey(){try{return localStorage.getItem('napa_staff_key')||'';}catch(e){return S.skey||'';}}
+function setSkey(v){S.skey=v;try{localStorage.setItem('napa_staff_key',v);}catch(e){}}
+async function refreshLanes(){
+  try{const j=await api({action:'lanes',key:skey()});S.lanes=j.lanes;S.laneErr=null;}catch(e){S.laneErr=e.message||String(e);}
+  render();
+}
+async function simSend(){
+  const a=S.ai;if(S.aiBusy)return;
+  const body=a.kind==='game'?{action:'result',key:skey(),lane:a.lane,kind:'game',game:a.game,value:a.value}:{action:'result',key:skey(),lane:a.lane,kind:'test',speed:a.speed,height:a.height,inb:a.inb};
+  if(!API){toast('後端尚未設定');return;}
+  S.aiBusy=true;render();
+  try{const j=await api(body);S.aiLast=j;toast('已自動推播給 '+j.name+'（'+j.laneName+'）');}
+  catch(e){S.aiLast=null;toast(e.message||String(e));}
+  S.aiBusy=false;refreshLanes();
+}
+function laneQR(n){try{const q=qrcode(0,'M');q.addData(`https://liff.line.me/${LIFF_ID}?lane=${n}`);q.make();return q.createSvgTag(3,2);}catch(e){return '<span class="muted">QR 需連網產生</span>';}}
+function vAI(){
+  const a=S.ai,g=gameById(a.game);
+  const lanes=S.lanes?S.lanes.map(l=>`<div class="lane"><b>${l.name}</b><span>${l.waiting?`<i class="dot on"></i>${esc(l.waiting.name)}｜${l.waiting.min} 分鐘前上場`:'<i class="dot"></i>空場'}</span>${l.last?`<small>上一筆：${esc(l.last.name)}・${l.last.kind==='game'?esc(l.last.gameName)+' '+l.last.value+l.last.unit:'處方卡 '+esc(l.last.typeName)}</small>`:''}</div>`).join(''):'<span class="muted">按「更新場地狀態」看誰在場上</span>';
+  return `<span class="lbl">店員｜AI 系統串接</span>
+  <h2>AI 成績自動推播</h2>
+  <div class="note">客人上場前掃場邊 QR 登記 → AI 打完自動配對 → 成績卡直接推到客人 LINE。<b>店員不用輸入。</b></div>
+  <label class="fld"><span>店員密碼（只存在這支手機）</span><input id="skey" type="password" inputmode="numeric" autocomplete="off" value="${esc(skey())}" placeholder="輸入一次就記住"></label>
+  <div class="lanes">${lanes}</div>
+  ${S.laneErr?`<span class="muted" style="color:#b42318">${esc(S.laneErr)}</span>`:''}
+  <button class="btn ghost" id="lanesref">更新場地狀態</button>
+  <span class="lbl" style="margin-top:6px">模擬 AI 系統送出一局成績</span>
+  <div class="chips" role="radiogroup" aria-label="場地">${Object.entries(LANE_NAMES).map(([k,v])=>`<button class="chip" role="radio" aria-pressed="${a.lane===k}" data-ailane="${k}">${v}</button>`).join('')}</div>
+  <div class="chips" role="radiogroup" aria-label="類型"><button class="chip" role="radio" aria-pressed="${a.kind==='game'}" data-aikind="game">AI 遊戲成績卡</button><button class="chip" role="radio" aria-pressed="${a.kind==='test'}" data-aikind="test">AI 測拍處方卡</button></div>
+  ${a.kind==='game'?`<div class="chips" role="radiogroup" aria-label="遊戲">${GAMES.map(x=>`<button class="chip" role="radio" aria-pressed="${a.game===x.id}" data-aigame="${x.id}">${x.n}</button>`).join('')}</div>
+  <label class="fld"><span>AI 測到的成績（${g.unit}${g.of?'，滿分 '+g.of.slice(1):''}）</span><input id="aival" type="number" inputmode="decimal" step="0.1" value="${esc(a.value)}"></label>`
+  :`<div class="row2"><label class="fld"><span>過網速度 km/h</span><input id="aispd" type="number" inputmode="decimal" step="0.1" value="${esc(a.speed)}"></label><label class="fld"><span>離網高度 cm</span><input id="aihgt" type="number" inputmode="decimal" step="0.1" value="${esc(a.height)}"></label></div>
+  <div class="chips" role="radiogroup" aria-label="進界"><button class="chip" role="radio" aria-pressed="${a.inb==='IN'}" data-aiinb="IN">進界 IN</button><button class="chip" role="radio" aria-pressed="${a.inb==='OUT'}" data-aiinb="OUT">出界 OUT</button></div>`}
+  <button class="btn line" id="aisend">${S.aiBusy?'推播中…':'送出（模擬 AI 系統）→ 自動推到客人 LINE'}</button>
+  ${S.aiLast?`<div class="ok">已推播給 <b>${esc(S.aiLast.name)}</b>（${S.aiLast.laneName}）。</div>`:''}
+  <details class="qrs"><summary>場邊 QR code（印出貼在 1～3 號場）</summary><div class="qrrow">${Object.entries(LANE_NAMES).map(([k,v])=>`<div><div class="qrbox">${laneQR(k)}</div><b>${v}</b><small>上場前用 LINE 掃</small></div>`).join('')}</div></details>
+  <p class="muted" style="font-size:12px">正式版：AI 測拍系統每局結束呼叫同一個後端網址（action=result），就不需要這個模擬按鈕。</p>`;
+}
 /* ===== 體驗拍借用 ===== */
 function vBorrow(){
   const c=courtById(S.bcourt);
@@ -1149,6 +1263,19 @@ function bind(){
   on('#sfnext',()=>{S.sf={name:'',game:S.sf.game,score:'',session:S.sf.session};S.sfSent=false;render();});
   bindStaff();
   on('#g2quiz',()=>go(1));
+  on('#lanein',laneCheckin);
+  on('#lanere',()=>{S.laneIn=null;S.laneRes=null;render();});
+  on('#lane2book',()=>{S.mode='flow';go(quizDone()?2:1);});
+  const sk=$('#skey');if(sk)sk.oninput=e=>setSkey(e.target.value.trim());
+  on('#lanesref',refreshLanes);
+  all('[data-ailane]',b=>{S.ai.lane=b.dataset.ailane;render();});
+  all('[data-aikind]',b=>{S.ai.kind=b.dataset.aikind;render();});
+  all('[data-aigame]',b=>{S.ai.game=b.dataset.aigame;S.ai.value=gameById(b.dataset.aigame).v;render();});
+  all('[data-aiinb]',b=>{S.ai.inb=b.dataset.aiinb;render();});
+  const iv=$('#aival');if(iv)iv.oninput=e=>{S.ai.value=e.target.value;};
+  const is=$('#aispd');if(is)is.oninput=e=>{S.ai.speed=e.target.value;};
+  const ih=$('#aihgt');if(ih)ih.oninput=e=>{S.ai.height=e.target.value;};
+  on('#aisend',simSend);
   all('[data-bcourt]',b=>{S.bcourt=b.dataset.bcourt;render();});
   on('#borrow',()=>{S.borrowed=new Date();S.friend=true;S.src='court';S.court=S.bcourt;render();});
   on('#bremind',()=>{S.remindShown=true;render();});
@@ -1161,6 +1288,7 @@ function render(){
   let st;
   if(IS_STAFF){const V={test:vSTest,checkout:v5,card:vGStaff,admin:vAdmin};$('#screen').innerHTML=(V[S.mode]||vSTest)();st=MODE_NOTES[S.mode]||MODE_NOTES.test;}
   else if(S.mode==='flow'){$('#screen').innerHTML=VIEWS[S.step]();}
+  else if(S.mode==='lane'){$('#screen').innerHTML=vLane();}
   else{$('#screen').innerHTML=S.mode==='game'?vGame():vBorrow();}
   $('#notes').innerHTML=st?`<span><b>店員：</b>${st.staff}</span><span><b>數據：</b>${st.data}</span>`:'';
   document.body.classList.toggle('staff',IS_STAFF);
